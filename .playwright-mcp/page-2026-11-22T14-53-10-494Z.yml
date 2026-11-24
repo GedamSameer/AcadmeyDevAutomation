@@ -1,0 +1,50 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: T
+    - generic [ref=e6]:
+      - paragraph [ref=e7]: Traya
+      - paragraph [ref=e8]: Training Academy
+  - generic [ref=e9]:
+    - generic [ref=e11]:
+      - heading "Structured onboarding for India's frontline health workforce." [level=1] [ref=e12]
+      - paragraph [ref=e13]: From day one to certified agent in 14 days — covering product knowledge, SOPs, call scripts, QA rubrics and AI-scored practice.
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: 14 Days
+            - generic [ref=e41]: Induction programme
+          - generic [ref=e42]:
+            - generic [ref=e43]: 4 Tracks
+            - generic [ref=e44]: Role specialisations
+          - generic [ref=e45]:
+            - generic [ref=e46]: AI-Scored
+            - generic [ref=e47]: Mock call evaluation
+        - generic [ref=e48]:
+          - paragraph [ref=e49]: Role tracks
+          - list [ref=e50]:
+            - listitem [ref=e51]: Telecalling Coach
+            - listitem [ref=e53]: Caregiver
+            - listitem [ref=e55]: Dietitian
+            - listitem [ref=e57]: Doctor
+      - generic [ref=e59]:
+        - generic [ref=e60]: Traya Health · 2026
+        - generic [ref=e61]: ·
+        - generic [ref=e62]: Confidential — internal use only
+  - generic [ref=e138]:
+    - generic [ref=e139]:
+      - generic [ref=e140]:
+        - generic [ref=e141]: T
+        - generic [ref=e143]: Training Academy · Joey Donnelly
+      - button "Sign out" [ref=e144]
+    - heading "Enter your batch code." [level=2] [ref=e145]: Enter yourbatch code.
+    - paragraph [ref=e146]: It’s in the Training Academy email you received when you were added to a batch.
+    - generic [ref=e147]:
+      - textbox "Batch code" [disabled] [ref=e149]:
+        - /placeholder: E.G. B7KQ2M9XPD
+        - text: RGZ3NB
+      - button [disabled]
+      - button "Don't have a code? Email me my batch code" [ref=e150]
+  - alert [ref=e3]
+  - generic:
+    - region "Notifications"

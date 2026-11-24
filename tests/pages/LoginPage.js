@@ -8,6 +8,7 @@ const { expect } = require('@playwright/test');
 const { TRAINEE_TEMP_PASSWORD, LIMITS, TIMEOUTS } = require('../support/config');
 const { makeTraineePassword } = require('../support/data');
 const { BasePage } = require('./BasePage');
+const { EodFeedbackGate } = require('./EodFeedbackGate');
 
 class LoginPage extends BasePage {
   constructor(page) {
@@ -112,6 +113,9 @@ class LoginPage extends BasePage {
     await expect(this.notYourSpace, `${user.email} was refused the workspace: "This space isn't yours"`)
       .toBeHidden();
     await expect(nav).toBeVisible({ timeout: TIMEOUTS.NAV });
+    // Trainers are held at the EOD feedback modal until every trainee has today's RAG
+    // update — it sits over the walkthrough and everything else, so it goes first.
+    await new EodFeedbackGate(this.page).completeIfShown();
     await this.dismissWalkthrough();
   }
 
@@ -155,6 +159,18 @@ class LoginPage extends BasePage {
         trainee.password = candidate;
         if (onPasswordSet) await onPasswordSet(candidate);
       });
+    }
+
+    // After the reset, a "Unify your password" dialog (one password across brands) now
+    // sits over the workspace picker. It has a Skip for now; it doesn't show every time.
+    const unify = this.page.getByRole('dialog').filter({ hasText: /Unify your password/i });
+    const unifyShown = await unify
+      .waitFor({ state: 'visible', timeout: 10000 })
+      .then(() => true)
+      .catch(() => false);
+    if (unifyShown) {
+      await unify.getByRole('button', { name: 'Skip for now' }).click();
+      await expect(unify).toBeHidden({ timeout: TIMEOUTS.DIALOG });
     }
 
     await this.enterWorkspace.click();

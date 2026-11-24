@@ -1,0 +1,58 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: T
+    - generic [ref=e6]:
+      - paragraph [ref=e7]: Traya
+      - paragraph [ref=e8]: Training Academy
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic:
+        - heading "Structured onboarding for India's frontline health workforce." [level=1]
+        - paragraph: From day one to certified agent in 14 days — covering product knowledge, SOPs, call scripts, QA rubrics and AI-scored practice.
+    - generic [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e81]: Traya Academy
+        - heading "Welcome back, Joey Donnelly" [level=2] [ref=e132]
+        - paragraph [ref=e84]: You're all set. Select your workspace below to continue.
+      - generic [ref=e85]:
+        - generic [ref=e86]: “
+        - paragraph [ref=e87]: Your time is limited, so don't waste it living someone else's life.
+        - paragraph [ref=e88]: — Steve Jobs
+      - generic [ref=e89]:
+        - generic [ref=e90]:
+          - generic [ref=e91]: Your Workspaces (1)
+          - generic [ref=e92]: Click a workspace to launch
+        - button "T Traya Launch workspace" [disabled] [ref=e133]:
+          - generic [ref=e96]: T
+          - generic [ref=e101]:
+            - heading "Traya" [level=3] [ref=e134]
+            - paragraph [ref=e103]:
+              - generic [ref=e105]: Launch workspace
+      - button "← Sign in with another account" [disabled] [ref=e135]
+    - generic [ref=e35]:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 14 Days
+              - generic: Induction programme
+            - generic:
+              - generic: 4 Tracks
+              - generic: Role specialisations
+            - generic:
+              - generic: AI-Scored
+              - generic: Mock call evaluation
+          - generic:
+            - paragraph: Role tracks
+            - list:
+              - listitem: Telecalling Coach
+              - listitem: Caregiver
+              - listitem: Dietitian
+              - listitem: Doctor
+        - generic:
+          - generic: Traya Health · 2026
+          - generic: ·
+          - generic: Confidential — internal use only
+  - alert [ref=e3]
+  - generic:
+    - region "Notifications"

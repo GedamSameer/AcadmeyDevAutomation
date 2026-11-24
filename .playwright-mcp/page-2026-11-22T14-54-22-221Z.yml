@@ -1,0 +1,78 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e267]:
+    - generic [ref=e270]:
+      - generic [ref=e271]:
+        - generic [ref=e272]: T
+        - generic [ref=e273]:
+          - paragraph [ref=e274]: Traya
+          - paragraph [ref=e275]: Training Academy
+      - generic [ref=e276]:
+        - generic [ref=e278]:
+          - generic [ref=e279]: Traya
+          - button [disabled] [ref=e380]
+        - navigation [ref=e289]:
+          - link [ref=e381] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e296]: Home
+          - link [ref=e382] [cursor=pointer]:
+            - /url: /learn
+            - generic [ref=e303]: My Training
+        - generic [ref=e304]:
+          - generic [ref=e305]:
+            - button [ref=e383]
+            - button [ref=e384]
+          - generic [ref=e313]:
+            - generic [ref=e314]: J
+            - generic [ref=e315]:
+              - paragraph [ref=e316]: Joey Donnelly
+              - paragraph [ref=e317]: Trainee
+              - paragraph [ref=e318]: "Trainer: Trainer"
+            - generic [ref=e319]:
+              - button [ref=e385]
+              - button [ref=e386]
+    - generic [ref=e325]:
+      - banner [ref=e327]
+      - main [ref=e337]:
+        - generic [ref=e339]:
+          - generic [ref=e343]:
+            - tab "Overview" [ref=e344]
+            - tab "My Training" [selected] [ref=e345]
+            - tab "Performance" [ref=e346]
+            - tab "Practice & QA" [ref=e347]
+          - generic [ref=e389]:
+            - complementary [ref=e390]:
+              - generic [ref=e392]:
+                - button "1 Welcome to Traya, Hair Science, English Evaluation & Org Overview 6 documents" [ref=e393]:
+                  - generic [ref=e394]: "1"
+                  - generic [ref=e395]:
+                    - paragraph [ref=e397]: Welcome to Traya, Hair Science, English Evaluation & Org Overview
+                    - paragraph [ref=e398]: 6 documents
+                - generic [ref=e401]:
+                  - button "Training Rules (Traya Onboarding Training)" [ref=e402]
+                  - button "Welcome To Traya" [ref=e410]
+                  - button "Reading Material Booklet" [ref=e418]
+                  - button "Hair Science" [ref=e426]
+                  - button "Profiling" [ref=e434]
+                  - button "Spoken English Test" [ref=e508]
+            - main [ref=e439]:
+              - generic [ref=e512]:
+                - generic [ref=e513]:
+                  - generic [ref=e517]:
+                    - paragraph [ref=e518]: PKT
+                    - paragraph [ref=e519]: Spoken English Test
+                  - button [ref=e521]
+                - generic [ref=e523]:
+                  - heading "Spoken English Assessment" [level=1] [ref=e524]
+                  - generic [ref=e525]:
+                    - paragraph [ref=e526]: Before you start
+                    - list [ref=e527]:
+                      - listitem [ref=e528]: • This is a **kiosk-mode PKT test**. It must be completed in **fullscreen**.
+                      - listitem [ref=e529]: • Leaving fullscreen or switching tabs will be tracked.
+                      - listitem [ref=e530]: • You get **one attempt**. There is no retake.
+                      - listitem [ref=e531]: • You will record your voice for each question. Make sure your microphone is working and you are in a quiet room.
+                      - listitem [ref=e532]: • Questions appear **one at a time**. Once you submit an answer, you cannot go back.
+                    - button "Start test" [ref=e534]
+                - button "Previous" [ref=e539]
+  - alert [ref=e3]: Trainee · Traya Training
+  - generic:
+    - region "Notifications"

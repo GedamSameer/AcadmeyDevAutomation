@@ -1,0 +1,73 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e267]:
+    - complementary [ref=e268]:
+      - generic [ref=e270]:
+        - generic [ref=e271]:
+          - generic [ref=e272]: T
+          - generic [ref=e273]:
+            - paragraph [ref=e274]: Traya
+            - paragraph [ref=e275]: Training Academy
+        - generic [ref=e276]:
+          - generic [ref=e278]:
+            - generic [ref=e279]: Traya
+            - button "Switch workspace" [disabled] [ref=e285]
+          - navigation [ref=e289]:
+            - link "Home" [ref=e292] [cursor=pointer]:
+              - /url: /
+            - link "My Training" [ref=e299] [cursor=pointer]:
+              - /url: /learn
+          - generic [ref=e304]:
+            - generic [ref=e305]:
+              - button "Switch to Dark Mode" [ref=e306]
+              - button "Collapse Sidebar" [ref=e309]
+            - generic [ref=e313]:
+              - generic [ref=e314]: J
+              - generic [ref=e315]:
+                - paragraph [ref=e316]: Joey Donnelly
+                - paragraph [ref=e317]: Trainee
+                - paragraph [ref=e318]: "Trainer: Trainer"
+              - generic [ref=e319]:
+                - button "Clear cache & hard refresh" [ref=e320]
+                - button "Sign out" [ref=e324]
+    - generic [ref=e325]:
+      - banner [ref=e327]:
+        - button "Tasks" [ref=e330]
+      - main [ref=e337]:
+        - generic [ref=e339]:
+          - generic [ref=e343]:
+            - tab "Overview" [selected] [ref=e344]
+            - tab "My Training" [ref=e345]
+            - tab "Performance" [ref=e346]
+            - tab "Practice & QA" [ref=e347]
+          - generic [ref=e349]:
+            - generic [ref=e351]:
+              - heading "Today's focus" [level=2] [ref=e353]
+              - paragraph [ref=e354]: Day 1 — Welcome to Traya, Hair Science, English Evaluation & Org Overview
+              - list [ref=e355]:
+                - listitem [ref=e356]:
+                  - generic [ref=e357]: ✓
+                  - generic [ref=e358]: Training Rules (Traya Onboarding Training)
+                - listitem [ref=e359]:
+                  - generic [ref=e360]: ✓
+                  - generic [ref=e361]: Welcome To Traya
+                - listitem [ref=e362]:
+                  - generic [ref=e363]: ✓
+                  - generic [ref=e364]: Reading Material Booklet
+                - listitem [ref=e365]:
+                  - generic [ref=e366]: ✓
+                  - generic [ref=e367]: Hair Science
+                - listitem [ref=e368]:
+                  - generic [ref=e369]: •
+                  - generic [ref=e370]: Profiling
+                - listitem [ref=e371]:
+                  - generic [ref=e372]: •
+                  - generic [ref=e373]: Spoken English Test
+              - button "Continue to Profiling" [ref=e375]
+            - generic [ref=e377]:
+              - img "Your progress, shown as a growing 3D forest" [ref=e378]
+              - generic:
+                - heading "Your growth" [level=2]
+                - paragraph: See your forest grow as you learn 🌱
+  - alert [ref=e3]: Trainee · Traya Training
+  - generic:
+    - region "Notifications"

@@ -1,0 +1,4 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e3]
+  - generic:
+    - region "Notifications"

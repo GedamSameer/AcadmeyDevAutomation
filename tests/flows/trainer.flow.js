@@ -60,6 +60,12 @@ async function addTraineeAndStartBatch(page, flow, { expectedExisting = TRAINEE_
 
   // Kick the batch off — the trainee can't do any training until it's started.
   await batches.startBatch();
+  // The card's status badge is no longer refreshed client-side after starting — it keeps
+  // saying "Not Started" until the list is refetched. Reload and re-open if it lags.
+  const started = await expect(card).toContainText('Ongoing', { timeout: TIMEOUTS.DIALOG })
+    .then(() => true)
+    .catch(() => false);
+  if (!started) await batches.reloadBatch(flow.batchName);
   await expect(card).toContainText('Ongoing', { timeout: TIMEOUTS.LIST });
 
   // The code is minted with the batch, but re-read it in case this phase ran standalone.

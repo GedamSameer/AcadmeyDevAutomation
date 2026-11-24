@@ -1,0 +1,53 @@
+- generic [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: T
+    - generic [ref=e6]:
+      - paragraph [ref=e7]: Traya
+      - paragraph [ref=e8]: Training Academy
+  - generic [ref=e9]:
+    - generic [ref=e11]:
+      - heading "Structured onboarding for India's frontline health workforce." [level=1] [ref=e12]
+      - paragraph [ref=e13]: From day one to certified agent in 14 days — covering product knowledge, SOPs, call scripts, QA rubrics and AI-scored practice.
+    - generic [ref=e15]:
+      - generic [ref=e17]:
+        - heading "Enter your code" [level=1] [ref=e63]
+        - paragraph [ref=e19]: Enter the code sent via SMS to tr***u@partner.traya.health.
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]: Verification code
+          - generic [ref=e67]:
+            - textbox "Digit 1 of verification code" [active] [ref=e68]: "4"
+            - textbox "Digit 2 of verification code" [ref=e69]: "5"
+            - textbox "Digit 3 of verification code" [ref=e70]: "8"
+            - textbox "Digit 4 of verification code" [ref=e71]: "6"
+            - textbox "Digit 5 of verification code" [ref=e72]: "4"
+            - textbox "Digit 6 of verification code" [ref=e73]: "7"
+          - paragraph [ref=e74]: Dev environment — code pre-filled (458647), never available in production.
+        - button "Verify" [ref=e75]
+        - button "← Use a different account" [ref=e77]
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: 14 Days
+            - generic [ref=e41]: Induction programme
+          - generic [ref=e42]:
+            - generic [ref=e43]: 4 Tracks
+            - generic [ref=e44]: Role specialisations
+          - generic [ref=e45]:
+            - generic [ref=e46]: AI-Scored
+            - generic [ref=e47]: Mock call evaluation
+        - generic [ref=e48]:
+          - paragraph [ref=e49]: Role tracks
+          - list [ref=e50]:
+            - listitem [ref=e51]: Telecalling Coach
+            - listitem [ref=e53]: Caregiver
+            - listitem [ref=e55]: Dietitian
+            - listitem [ref=e57]: Doctor
+      - generic [ref=e59]:
+        - generic [ref=e60]: Traya Health · 2026
+        - generic [ref=e61]: ·
+        - generic [ref=e62]: Confidential — internal use only
+  - alert [ref=e3]
+  - generic:
+    - region "Notifications"

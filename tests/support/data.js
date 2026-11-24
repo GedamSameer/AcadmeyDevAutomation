@@ -72,7 +72,27 @@ function makeFormTrainee() {
   };
 }
 
-const csvCell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v);
+/**
+ * Answers for the trainee's Day 1 Profiling form, keyed by question text as the form shows
+ * it (without the number). Employee ID and mobile come from the trainee record.
+ */
+function makeProfilingAnswers(trainee = {}) {
+  return {
+    'Employee ID': trainee.employeeId || `TRA${faker.string.numeric(6)}`,
+    'Mobile No.': trainee.phone || `9${faker.string.numeric(9)}`,
+    'Educational Qualification': 'Graduate',
+    'Previous Experience': 'Fresher',
+    'Past Experience in Detail': 'Fresher — no previous work experience',
+    'Where do you Reside?': faker.helpers.arrayElement(['Mumbai', 'Pune', 'Bengaluru', 'Delhi', 'Hyderabad', 'Kolkata']),
+    'Areas of Strength': 'Communication and customer handling',
+    'Areas of Improvement': 'Product knowledge',
+    'Where do you see yourself in 1 year / 2 years in Traya?': 'Senior coach in 1 year, team lead in 2 years',
+    'What will be your Plan of Action to achieve your goal?': 'Complete every module, practise calls daily and act on QA feedback',
+    'State your suggestion or concern, if any': 'None',
+  };
+}
+
+const csvCell =(v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v);
 
 /** Write the given makeCsvTrainee() rows as an onboarding sheet. */
 function writeCsvRows(filePath, trainees) {
@@ -94,6 +114,7 @@ module.exports = {
   makeTraineePassword,
   makeCsvTrainee,
   makeFormTrainee,
+  makeProfilingAnswers,
   writeCsvRows,
   writeBulkCsv,
 };

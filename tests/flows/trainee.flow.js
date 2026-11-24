@@ -1,13 +1,14 @@
 // tests/flows/trainee.flow.js
 //
 // Phase 3 — the trainee the trainer just added does a first-time login (temp password ->
-// new password), joins the batch with its code, and works through Day 1 until a test is
-// available.
+// new password), joins the batch with its code, does the daily check-in, and works through
+// Day 1 (including the Profiling form) until a test is available.
 
 const { expect } = require('@playwright/test');
 
 const { LIMITS } = require('../support/config');
 const { saveRun, saveCredentials } = require('../support/state');
+const { makeProfilingAnswers } = require('../support/data');
 const { LoginPage } = require('../pages/LoginPage');
 const { TrainingPage } = require('../pages/TrainingPage');
 
@@ -40,6 +41,10 @@ async function traineeJoinsBatch(page, flow) {
   });
 
   await training.joinBatch(flow.batchCode);
+
+  // The daily check-in popup that greets the trainee on landing: "Good Morning", then
+  // "Check in & start the day". Skipped (and logged) if it doesn't show.
+  await training.checkIn('Good Morning');
   console.log(`${flow.trainee.email} joined "${flow.batchName}" and started training`);
 
   return training;
@@ -53,7 +58,8 @@ async function traineeJoinsBatch(page, flow) {
  * @param {object} flow
  */
 async function traineeWorksThroughDayOne(training, flow) {
-  const startTest = await training.workThroughTraining();
+  // Day 1 includes the Profiling form, filled from the trainee's own record on the way.
+  const startTest = await training.workThroughTraining(makeProfilingAnswers(flow.trainee));
   expect(startTest, `a test within ${LIMITS.MAX_TRAINING_STEPS} resources`).not.toBeNull();
 
   await expect(startTest, 'Start test button').toBeVisible();
