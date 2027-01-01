@@ -1,0 +1,577 @@
+{
+ "batch-2bcc5301": {
+  "id": "batch-2bcc5301",
+  "tenantId": "traya",
+  "trackId": "imp-offline-male",
+  "name": "QA-RF3 TA-Solo-02",
+  "startDate": "2026-12-04T09:26:23.610Z",
+  "createdBy": "admin2@traya.health",
+  "originalStartDate": "2026-12-04T09:26:23.610Z",
+  "dateRevisions": [],
+  "batchNumber": "9132",
+  "unlockedSessions": {
+   "imp-offline-male-s1": {
+    "by": "admin2@traya.health",
+    "at": "2026-12-04T09:38:31.228079833Z"
+   },
+   "imp-offline-male-s2": {
+    "by": "admin2@traya.health",
+    "at": "2026-12-04T09:39:09.179969455Z"
+   },
+   "imp-offline-male-s10": {
+    "by": "admin2@traya.health",
+    "at": "2026-12-04T09:39:12.180476251Z"
+   },
+   "imp-offline-male-s12": {
+    "by": "admin2@traya.health",
+    "at": "2026-12-04T09:39:15.242524128Z"
+   }
+  },
+  "type": "induction",
+  "members": [],
+  "color": "#16a34a",
+  "trainer": "Trainer1",
+  "traineeIds": [
+   "tr-6234c5db"
+  ],
+  "weeklyScores": [],
+  "code": "TQFRAY",
+  "house": "In-house",
+  "reportingManager": "qa.refresher.s-trn@internal.traya.health",
+  "teamLeader": "qa.refresher.s-adm@internal.traya.health",
+  "dailyUnlock": {
+   "2026-12-04": "skipped"
+  },
+  "reportingManagerId": "71177d20-37b6-45b2-8ca2-fbfea6418eb7",
+  "teamLeaderId": "f8d7a547-03fb-4845-a929-ae9908d3948b",
+  "startedAt": "2026-12-04T09:38:31.212Z",
+  "startedBy": "admin2@traya.health",
+  "status": "ongoing",
+  "qaAssignment": {
+   "batchId": "batch-2bcc5301",
+   "buddyUpDate": "2026-12-04",
+   "requiredQaCount": 1,
+   "assignedQaIds": [
+    "77001bce-2f1d-46d2-83e4-b018c9fc9563"
+   ],
+   "moduleType": "buddy_up",
+   "targetDate": "2026-12-04",
+   "callsPerQa": 4,
+   "assignedQas": [
+    {
+     "id": "77001bce-2f1d-46d2-83e4-b018c9fc9563",
+     "name": "QA Refresher QA1",
+     "email": "qa.refresher.s-qa1@internal.traya.health"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slot-batch-2bcc5301-1",
+     "batchId": "batch-2bcc5301",
+     "batchName": "QA-RF3 TA-Solo-02",
+     "qaId": "77001bce-2f1d-46d2-83e4-b018c9fc9563",
+     "qaName": "QA Refresher QA1",
+     "qaEmail": "qa.refresher.s-qa1@internal.traya.health",
+     "traineeId": "tr-6234c5db",
+     "traineeName": "QA Refresher RThree PNine",
+     "traineeEmail": "qa.refresher.r3-p09@internal.traya.health",
+     "slotIndex": 0,
+     "startTime": "10:00 AM",
+     "endTime": "10:25 AM",
+     "durationMinutes": 25,
+     "cooldownMinutes": 5,
+     "scheduledDate": "2026-12-04",
+     "meetingId": "qa-meet-tr-6234c5db",
+     "status": "scheduled",
+     "moduleType": "buddy_up"
+    }
+   ],
+   "slotDurationMinutes": 25,
+   "breakDurationMinutes": 5,
+   "firstSlotStartTime": "10:00 AM",
+   "assignedAt": "2026-12-04T09:40:13.605Z"
+  },
+  "qaAssignments": {
+   "buddy_up": {
+    "batchId": "batch-2bcc5301",
+    "buddyUpDate": "2026-12-04",
+    "requiredQaCount": 1,
+    "assignedQaIds": [
+     "77001bce-2f1d-46d2-83e4-b018c9fc9563"
+    ],
+    "moduleType": "buddy_up",
+    "targetDate": "2026-12-04",
+    "callsPerQa": 4,
+    "assignedQas": [
+     {
+      "id": "77001bce-2f1d-46d2-83e4-b018c9fc9563",
+      "name": "QA Refresher QA1",
+      "email": "qa.refresher.s-qa1@internal.traya.health"
+     }
+    ],
+    "slots": [
+     {
+      "id": "slot-batch-2bcc5301-1",
+      "batchId": "batch-2bcc5301",
+      "batchName": "QA-RF3 TA-Solo-02",
+      "qaId": "77001bce-2f1d-46d2-83e4-b018c9fc9563",
+      "qaName": "QA Refresher QA1",
+      "qaEmail": "qa.refresher.s-qa1@internal.traya.health",
+      "traineeId": "tr-6234c5db",
+      "traineeName": "QA Refresher RThree PNine",
+      "traineeEmail": "qa.refresher.r3-p09@internal.traya.health",
+      "slotIndex": 0,
+      "startTime": "10:00 AM",
+      "endTime": "10:25 AM",
+      "durationMinutes": 25,
+      "cooldownMinutes": 5,
+      "scheduledDate": "2026-12-04",
+      "meetingId": "qa-meet-tr-6234c5db",
+      "status": "scheduled",
+      "moduleType": "buddy_up"
+     }
+    ],
+    "slotDurationMinutes": 25,
+    "breakDurationMinutes": 5,
+    "firstSlotStartTime": "10:00 AM",
+    "assignedAt": "2026-12-04T09:40:13.605Z"
+   },
+   "certificate": {
+    "batchId": "batch-2bcc5301",
+    "buddyUpDate": "2026-12-04",
+    "requiredQaCount": 1,
+    "assignedQaIds": [
+     "1217ee16-c4f4-4b70-a6c4-a87e0fc7967f"
+    ],
+    "moduleType": "certificate",
+    "targetDate": "2026-12-04",
+    "callsPerQa": 4,
+    "assignedQas": [
+     {
+      "id": "1217ee16-c4f4-4b70-a6c4-a87e0fc7967f",
+      "name": "QA Refresher QA2",
+      "email": "qa.refresher.s-qa2@internal.traya.health"
+     }
+    ],
+    "slots": [
+     {
+      "id": "slot-batch-2bcc5301-1",
+      "batchId": "batch-2bcc5301",
+      "batchName": "QA-RF3 TA-Solo-02",
+      "qaId": "1217ee16-c4f4-4b70-a6c4-a87e0fc7967f",
+      "qaName": "QA Refresher QA2",
+      "qaEmail": "qa.refresher.s-qa2@internal.traya.health",
+      "traineeId": "tr-6234c5db",
+      "traineeName": "QA Refresher RThree PNine",
+      "traineeEmail": "qa.refresher.r3-p09@internal.traya.health",
+      "slotIndex": 1,
+      "startTime": "10:00 AM",
+      "endTime": "10:25 AM",
+      "durationMinutes": 25,
+      "cooldownMinutes": 5,
+      "scheduledDate": "2026-12-04",
+      "meetingId": "qa-meet-tr-6234c5db-cert",
+      "status": "scheduled",
+      "moduleType": "certificate",
+      "conflictNote": "Trainee already booked in an earlier slot. Shifted to Slot 2"
+     }
+    ],
+    "slotDurationMinutes": 25,
+    "breakDurationMinutes": 5,
+    "firstSlotStartTime": "10:00 AM",
+    "assignedAt": "2026-12-04T09:41:25.778Z"
+   }
+  },
+  "createdAt": "2026-12-04T09:26:23.778Z",
+  "updatedAt": "2026-12-07T06:43:37.461Z"
+ },
+ "batch-726bb2b7": {
+  "id": "batch-726bb2b7",
+  "tenantId": "traya",
+  "trackId": "imp-offline",
+  "name": "Traya Bangalore Offline 9209",
+  "startDate": "2026-12-10T00:00:00.000Z",
+  "createdBy": "refresheradmin1@traya.health",
+  "type": "induction",
+  "partnerName": "Traya",
+  "house": "Outsource",
+  "trainer": "Refresher Trainer1",
+  "reportingManagerId": "b319ac93-addd-42cc-921b-c0a64cca044f",
+  "teamLeader": "refreshertrainer1@traya.health",
+  "teamLeaderId": "b319ac93-addd-42cc-921b-c0a64cca044f",
+  "reportingManager": "refreshertrainer1@traya.health",
+  "location": "Bangalore",
+  "batchNumber": "9209",
+  "group": "Offline",
+  "originalStartDate": "2026-12-10T00:00:00.000Z",
+  "members": [],
+  "traineeIds": [
+   "tr-fbbb8489"
+  ],
+  "weeklyScores": [],
+  "code": "8NALVC",
+  "createdAt": "2026-12-09T06:57:15.440Z",
+  "updatedAt": "2026-12-09T06:57:16.648Z",
+  "status": "not_started"
+ },
+ "batch-ca1fbc0d": {
+  "id": "batch-ca1fbc0d",
+  "tenantId": "traya",
+  "trackId": "imp-offline-male",
+  "name": "QA-RF TA-Bulk-03",
+  "startDate": "2026-12-03T00:00:00.000Z",
+  "createdBy": "shubham@traya.health",
+  "originalStartDate": "2026-12-03T00:00:00.000Z",
+  "dateRevisions": [],
+  "batchNumber": "9103",
+  "unlockedSessions": {
+   "imp-offline-male-s1": {
+    "by": "shubham@traya.health",
+    "at": "2026-12-03T10:02:02.145262197Z"
+   },
+   "imp-offline-male-s2": {
+    "by": "shubham@traya.health",
+    "at": "2026-12-03T10:02:25.446037483Z"
+   },
+   "imp-offline-male-s10": {
+    "by": "shubham@traya.health",
+    "at": "2026-12-03T10:02:37.104837778Z"
+   },
+   "imp-offline-male-s12": {
+    "by": "shubham@traya.health",
+    "at": "2026-12-03T10:02:48.807394910Z"
+   },
+   "cms-mwbyvun4-0aqg1": {
+    "by": "shubham@traya.health",
+    "at": "2026-12-10T03:13:09.344017101Z"
+   }
+  },
+  "members": [],
+  "color": "#dc2626",
+  "trainer": "Shubham",
+  "traineeIds": [],
+  "weeklyScores": [],
+  "code": "2HRH9P",
+  "house": "In-house",
+  "location": "NA",
+  "dailyUnlock": {
+   "2026-12-09": "skipped",
+   "2026-12-10": "unlocked"
+  },
+  "reportingManager": "shubham@traya.health",
+  "reportingManagerId": "b606ec3c-0fdc-4b73-ba15-52f1e660d6bd",
+  "teamLeader": "shubham@traya.health",
+  "teamLeaderId": "b606ec3c-0fdc-4b73-ba15-52f1e660d6bd",
+  "group": "Offline - Male",
+  "startedAt": "2026-12-03T10:02:02.118Z",
+  "startedBy": "shubham@traya.health",
+  "type": "induction",
+  "status": "ongoing",
+  "createdAt": "2026-12-03T09:14:45.319Z",
+  "updatedAt": "2026-12-10T03:13:09.349Z"
+ },
+ "batch-eeaee316": {
+  "id": "batch-eeaee316",
+  "tenantId": "traya",
+  "trackId": "cms-mxfniss1-t5n6m",
+  "name": "Ileads Dehradun QA - Refresher Probeg 9209",
+  "startDate": "2026-12-09T00:00:00.000Z",
+  "createdBy": "refresheronboarding@traya.health",
+  "type": "mixed",
+  "partnerName": "Ileads",
+  "house": "Outsource",
+  "trainer": "Refresher Trainer1",
+  "reportingManagerId": "b319ac93-addd-42cc-921b-c0a64cca044f",
+  "teamLeader": "refreshertrainer1@traya.health",
+  "teamLeaderId": "b319ac93-addd-42cc-921b-c0a64cca044f",
+  "reportingManager": "refreshertrainer1@traya.health",
+  "location": "Dehradun",
+  "batchNumber": "9209",
+  "group": "QA - Refresher Probeg",
+  "originalStartDate": "2026-12-09T00:00:00.000Z",
+  "members": [],
+  "traineeIds": [
+   "tr-dc67227b",
+   "tr-f71c0b6b",
+   "tr-50d2e54d",
+   "tr-828971ca",
+   "tr-1f61378b",
+   "tr-1ceffa9a",
+   "tr-45a5e87a",
+   "tr-b3cd0347",
+   "tr-fb2efdf2",
+   "tr-7b25ebcb"
+  ],
+  "weeklyScores": [],
+  "code": "JPG959",
+  "dateRevisions": [],
+  "unlockedSessions": {},
+  "dailyUnlock": {},
+  "createdAt": "2026-12-09T08:03:11.620Z",
+  "updatedAt": "2026-12-09T08:06:30.641Z",
+  "status": "not_started"
+ },
+ "outline": {
+  "id": "imp-offline-male",
+  "name": "Offline - Male",
+  "cohort": "",
+  "sessionCount": 5,
+  "sessions": [
+   {
+    "order": 1,
+    "title": "Welcome To Traya + English Evaluation",
+    "topics": [
+     "Traya philosophy",
+     "Training roadmap",
+     "English evaluation"
+    ],
+    "resourceCount": 2,
+    "testCount": 0,
+    "mode": "both"
+   },
+   {
+    "order": 2,
+    "title": "Hair Science",
+    "topics": [
+     "Hair growth cycle",
+     "Types of hair loss"
+    ],
+    "resourceCount": 1,
+    "testCount": 0,
+    "mode": "both"
+   },
+   {
+    "order": 3,
+    "title": "QA Buddy Up",
+    "topics": [
+     "Call Listening + QA Buddy Up + Share Observation & Feedback"
+    ],
+    "resourceCount": 1,
+    "testCount": 0,
+    "mode": "both"
+   },
+   {
+    "order": 4,
+    "title": "Certification",
+    "topics": [
+     "Final certification with QA as customer"
+    ],
+    "resourceCount": 1,
+    "testCount": 0,
+    "mode": "assisted"
+   },
+   {
+    "order": 5,
+    "title": "ReCertification",
+    "topics": [],
+    "resourceCount": 1,
+    "testCount": 0,
+    "mode": "self"
+   }
+  ]
+ },
+ "programs": {
+  "ok": true,
+  "component": "certificate",
+  "totalPages": 1,
+  "total": 3,
+  "limit": 50,
+  "page": 1,
+  "programs": [
+   {
+    "tenantId": "traya",
+    "id": "pcm-cert",
+    "name": "PC Male Certification",
+    "subtitle": "Doctor PC / Sales Male 3-Call Certification",
+    "category": "Sales › Male",
+    "formIds": [
+     "form_pc_male_07_calibration",
+     "form_month1_v2_cert",
+     "form_month2_v2_cert"
+    ],
+    "requiredPassCount": 3,
+    "formLimit": null,
+    "component": "certificate",
+    "createdAt": 1793616510049,
+    "updatedAt": 1793616510049
+   },
+   {
+    "tenantId": "traya",
+    "id": "proberg-female-cert",
+    "name": "Proberg Female Certification",
+    "subtitle": "Doctor PC / Proberg Female 3-Call Certification",
+    "category": "Support › Female",
+    "formIds": [
+     "form_month1_v2_cert",
+     "form_month2_v2_cert",
+     "form_month3_v2_cert"
+    ],
+    "requiredPassCount": 3,
+    "formLimit": null,
+    "component": "certificate",
+    "createdAt": 1793616510049,
+    "updatedAt": 1793616510049
+   },
+   {
+    "tenantId": "traya",
+    "id": "doc-presales-cert",
+    "name": "Doctor Presales Certification",
+    "subtitle": "Medical Presales Consultant 3-Call Certification",
+    "category": "Presales",
+    "formIds": [
+     "form_month2_v2_cert",
+     "form_month3_v2_cert",
+     "form_month4_v2_cert"
+    ],
+    "requiredPassCount": 3,
+    "formLimit": null,
+    "component": "certificate",
+    "createdAt": 1793616510049,
+    "updatedAt": 1793616510049
+   }
+  ]
+ },
+ "mc": [
+  {
+   "tenantId": "traya",
+   "id": "mc_exit_001",
+   "type": "TRAINEE_EXIT",
+   "traineeId": "tr-9ae7b855",
+   "traineeName": "Subodh Gedam",
+   "traineeEmail": "samgedam0@partner.traya.health",
+   "batchId": "batch-be4578b3",
+   "batchName": "Nagpur Probeg 9",
+   "requestedBy": {
+    "id": "u_trainer_tippu",
+    "name": "Tippu Sultan",
+    "role": "trainer",
+    "email": "sultantippu@traya.health"
+   },
+   "requestedAt": 1793643527031,
+   "payload": {
+    "exitType": "PERFORMANCE",
+    "exitReason": "Consecutive absences on core CRM and SOP assessment modules.",
+    "deactivate": false
+   },
+   "holdOwned": null,
+   "status": "PENDING",
+   "claimedAt": null,
+   "resolution": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewNotes": null,
+   "createdAt": null,
+   "updatedAt": null
+  },
+  {
+   "tenantId": "traya",
+   "id": "mc_recert_002",
+   "type": "RECERT_DENIAL",
+   "traineeId": "tr-fa32bc11",
+   "traineeName": "Priya Nair",
+   "traineeEmail": "priya.nair@partner.traya.health",
+   "batchId": "batch-856602d6",
+   "batchName": "Fusion Cx Banglore PC 9",
+   "requestedBy": {
+    "id": "u_trainer_sam",
+    "name": "Samridhi Lal",
+    "role": "trainer",
+    "email": "samridhilal@traya.health"
+   },
+   "requestedAt": 1793557127031,
+   "payload": {
+    "denialReason": "Failed 2nd attempt on Medical Science Rubric (score 42%).",
+    "certScore": 42,
+    "certTotalPossible": 100,
+    "certPercentage": 42
+   },
+   "holdOwned": null,
+   "status": "APPROVED",
+   "claimedAt": null,
+   "resolution": null,
+   "reviewedBy": {
+    "id": "u_admin_ksa",
+    "name": "Karthik Subramaniam",
+    "role": "super_admin"
+   },
+   "reviewedAt": 1793643527031,
+   "reviewNotes": "Approved as per academy standard operating procedure.",
+   "createdAt": null,
+   "updatedAt": null
+  },
+  {
+   "tenantId": "traya",
+   "id": "mc_a4698bc3f5614ea2954ba9efd1ab7bf5",
+   "type": "TRAINEE_EXIT",
+   "traineeId": "tr-07652cb9",
+   "traineeName": "QA Refresher P41",
+   "traineeEmail": "qa.refresher.p41@internal.traya.health",
+   "batchId": "batch-27b5c4d3",
+   "batchName": "QA-RF TA-Induction-06",
+   "requestedBy": {
+    "id": "b606ec3c-0fdc-4b73-ba15-52f1e660d6bd",
+    "email": "shubham@traya.health",
+    "name": "Shubham",
+    "role": "super_admin"
+   },
+   "requestedAt": 1796293840119,
+   "payload": {
+    "exitType": "BREAK",
+    "exitReason": "Personal break",
+    "deactivate": false
+   },
+   "holdOwned": true,
+   "status": "APPROVED",
+   "claimedAt": 1796362765230,
+   "resolution": "EXITED",
+   "reviewedBy": {
+    "id": "74e49558-0953-4903-a3bc-5c8885e5b008",
+    "email": "admin2@traya.health",
+    "name": "Admin2",
+    "role": "academy_admin"
+   },
+   "reviewedAt": 1796362766261,
+   "reviewNotes": null,
+   "createdAt": 1796293840119,
+   "updatedAt": 1796362766261
+  }
+ ],
+ "fixtureMeetings": [
+  {
+   "meetingId": "qa-meet-tr-6234c5db",
+   "tenantId": "traya",
+   "traineeId": "tr-6234c5db",
+   "traineeName": "QA Refresher RThree PNine",
+   "trainerId": "77001bce-2f1d-46d2-83e4-b018c9fc9563",
+   "trainerName": "QA Refresher QA1",
+   "title": "Buddy Up Review: QA Refresher RThree PNine",
+   "scheduledFor": "2026-12-04T04:30:00.000Z",
+   "durationMinutes": 25,
+   "targetDayOrder": 5,
+   "targetSessionId": "buddy-up",
+   "joinPath": "/meet/qa-meet-tr-6234c5db",
+   "status": "scheduled",
+   "traineeRsvp": "pending",
+   "trainerRsvp": "yes",
+   "createdAt": 1796377214071
+  },
+  {
+   "meetingId": "qa-meet-tr-6234c5db-cert",
+   "tenantId": "traya",
+   "traineeId": "tr-6234c5db",
+   "traineeName": "QA Refresher RThree PNine",
+   "trainerId": "1217ee16-c4f4-4b70-a6c4-a87e0fc7967f",
+   "trainerName": "QA Refresher QA2",
+   "title": "Certificate Review: QA Refresher RThree PNine",
+   "scheduledFor": "2026-12-04T04:30:00.000Z",
+   "durationMinutes": 25,
+   "targetDayOrder": 5,
+   "targetSessionId": "certificate",
+   "joinPath": "/meet/qa-meet-tr-6234c5db-cert",
+   "status": "scheduled",
+   "traineeRsvp": "pending",
+   "trainerRsvp": "yes",
+   "createdAt": 1796377286639
+  }
+ ]
+}

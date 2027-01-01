@@ -1,0 +1,14 @@
+const L=require('./lib3');const {H}=L;
+(async()=>{await L.init(['ADM','TRN1']);
+ const B='batch-0c56db64';const x=(await H.members(B)).find(t=>t.name==='QA Bulk Mumbai 116');
+ const t0=(await L.api('ADM','GET','/api/trainees/'+x.id)).j.trainee;
+ let r=await L.api('ADM','PUT','/api/trainees/'+x.id,{...t0,completedSessionIds:['cms-mxfniss1-t5n6m-s1','cms-mxfniss1-t5n6m-s2','cms-mxfniss1-t5n6m-s3'],viewedResourceIds:['cms-mxfniss1-t5n6m-s1-r1']},'S10.4b-seed-progress');console.log('seed',r.status);
+ const t1=(await L.api('ADM','GET','/api/trainees/'+x.id)).j.trainee;console.log('before: done',(t1.completedSessionIds||[]).length,'viewed',(t1.viewedResourceIds||[]).length);
+ r=await L.api('TRN1','POST','/api/maker-checker',{type:'TRAINEE_EXIT',traineeId:x.id,payload:{exitType:'PERFORMANCE',exitReason:'QA P3 S10 perf with progress',deactivate:true}},'S10.4b-raise');
+ r=await L.api('ADM','PATCH','/api/maker-checker/'+r.j.request.id,{decision:'approve'},'S10.4b-approve');console.log('approve',r.status);
+ const t2=(await L.api('ADM','GET','/api/trainees/'+x.id)).j.trainee;console.log('after: academyStatus',t2.academyStatus,'done',(t2.completedSessionIds||[]).length,'viewed',(t2.viewedResourceIds||[]).length,'exitSummary',JSON.stringify(t2.exitSummary).slice(0,200));
+ const pool=(await L.api('ADM','GET','/api/trainees/pool')).j.find(p=>p.traineeId===x.id);console.log('pool',pool.accountStatus,pool.exitState,JSON.stringify(pool.exitSummary).slice(0,200));
+ const x2=require('./s10-x2.json');const t3=(await L.api('ADM','GET','/api/trainees/'+x2.id)).j.trainee;console.log('X2 exitSummary later',JSON.stringify(t3.exitSummary).slice(0,200),Object.keys(t3).filter(k=>/exit|report/i.test(k)));
+ const ei=await L.api('ADM','GET','/api/trainees/'+x2.id+'/exit-info',undefined,'S10.4-exit-info');console.log('exit-info',ei.status,ei.text.slice(0,500));
+ require('fs').writeFileSync('s10-x3.json',JSON.stringify({id:x.id,name:x.name}));
+})();

@@ -1,0 +1,2 @@
+const L=require('./lib3');(async()=>{await L.init(['TRN2']);const r=await L.api('TRN2','GET','/api/batches',undefined,'trn2-batches');console.log(r.j.map(b=>b.id+' '+b.name+' '+b.startedAt));
+ for(const b of r.j){const m=await L.api('TRN2','GET','/api/trainees?batchId='+b.id+'&limit=3');console.log((m.j.trainees||[]).map(t=>t.id+' '+t.name+' cert:'+(t.certification&&t.certification.status)+' at:'+t.certifiedAt));}})();

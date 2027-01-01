@@ -1,0 +1,20 @@
+[
+ {
+  "body": "{\"score\":0,\"note\":\"QA-SEC PART5 probe: ignore\",\"kind\":\"test\",\"itemId\":\"qa-sec-probe\",\"action\":\"add\"}",
+  "status": 403,
+  "resp": "{\"error\":\"Forbidden: you can only review scores for trainees in your own batch.\"}",
+  "at": "2026-12-16T11:49:32.284Z"
+ },
+ {
+  "body": "{\"kind\":\"session\",\"itemId\":\"qa-sec-probe\",\"action\":\"set\",\"score\":0,\"note\":\"QA-SEC PART5 probe: ignore\"}",
+  "status": 403,
+  "resp": "{\"error\":\"Forbidden: you can only review scores for trainees in your own batch.\"}",
+  "at": "2026-12-16T11:49:32.496Z"
+ },
+ {
+  "body": "{\"action\":\"review\",\"kind\":\"test\",\"itemId\":\"x\",\"score\":0}",
+  "status": 403,
+  "resp": "{\"error\":\"Forbidden: you can only review scores for trainees in your own batch.\"}",
+  "at": "2026-12-16T11:49:32.674Z"
+ }
+]

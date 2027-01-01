@@ -1,0 +1,5 @@
+const I=require('../part2/ids');const {L,bid,members,rowFromTrainee,sheet}=I;Object.assign(bid,{9407:'batch-3b07d5c3'});const key=r=>r[1].slice(-10);
+(async()=>{await L.init();const m=(await members(9407)).find(x=>x.name.includes('Rohan268'));const g=async()=>(await L.api('ADM','GET','/api/trainees/'+m.id)).j.trainee;
+ const t0=await g();const row=rowFromTrainee(m);row[0]=m.name+' Edited';row[5]='QAP3-EMP-EDIT';row[8]='9';row[10]='01-01-1991';
+ const r=await sheet('ADM',9407,[row],{rowDecisions:{[key(row)]:'update'}},'S12.5-update2');console.log(r.status,JSON.stringify(r.j.report&&r.j.report[0]).slice(0,300));
+ const t1=await g();const d=(a,b)=>Object.keys({...a,...b}).filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]));console.log('changed top-level',d(t0,t1).join(','),'| roster diff',JSON.stringify(d(t0.roster||{},t1.roster||{}).map(k=>[k,(t0.roster||{})[k],(t1.roster||{})[k]])),'| name',t1.name,'| done',(t1.completedSessionIds||[]).length,t1.certification&&t1.certification.status);})()

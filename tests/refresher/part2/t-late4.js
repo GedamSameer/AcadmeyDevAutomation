@@ -1,0 +1,15 @@
+const {L,bid,TRACK,crm,addExisting,members,trainee,formAdd,csvAdd,reenter}=require('./ids');
+const sh=r=>r.status+' '+JSON.stringify(r.j).slice(0,300);
+(async()=>{await L.init();
+ let p=L.newPerson('late-form-ADM');
+ let r=await formAdd('ADM',9316,p,{},'2.2-form-ADM-noconfirm');console.log('2.2 form no-override',sh(r));
+ r=await formAdd('ADM',9316,p,{lateJoinOverride:true},'2.2-form-ADM-override');console.log('2.2 form override',sh(r));
+ p=L.newPerson('late-csv-ADM');
+ r=await csvAdd('ADM',9316,p,{},'2.2-csv-ADM-noconfirm');console.log('2.2 csv no-override',sh(r));
+ r=await csvAdd('ADM',9316,p,{lateJoinOverride:true},'2.2-csv-ADM-override');console.log('2.2 csv override',sh(r));
+ const pool=(await L.api('ADM','GET','/api/trainees/pool',undefined,'pool')).j;const p142=pool.find(x=>x.name==='QA Bulk Mumbai 142');
+ r=await reenter('ADM',p142.traineeId,9316,{},'2.2-reenter-ADM-noconfirm');console.log('2.2 reenter no-override',sh(r));
+ r=await reenter('ADM',p142.traineeId,9316,{lateJoinOverride:true},'2.2-reenter-ADM-override');console.log('2.2 reenter override',sh(r));
+ const m=await members(9316);
+ for(const x of m)console.log(x.name,'|',x.trainingTag,'|',(x.auditHistory||[]).map(a=>a.action+(a.lateJoinOverride?'+override by '+a.lateJoinOverrideBy:'')).join(','));
+})();

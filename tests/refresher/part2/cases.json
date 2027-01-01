@@ -1,0 +1,783 @@
+[
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.1-A",
+  "title": "Late window closed: trainer and onboarding use Add existing",
+  "way": "W4 Add existing",
+  "person": "LIVE (QA Bulk Mumbai 101)",
+  "expected": "Refuse with \"late-entry window has closed. Ask an academy admin.\" No confirm option.",
+  "actual": "Trainer and onboarding both got 409 LATE_JOIN_CLOSED, confirmable:false: \"late entries close 0h after kick-off. Ask an academy admin.\" Sending lateJoinOverride:true as either role gave 403 \"Only academy admins can pull someone out of a running batch or add them after the late-entry window.\"",
+  "verdict": "Pass",
+  "notes": "Window was set to 0h on the module in CMS to close it at once (restored to 48 after). Wording differs slightly from the plan text but the meaning is the same.",
+  "evidence": [
+   "2.1-addExisting-TRN1",
+   "2.1-addExisting-ONB",
+   "2.1-addExisting-override-TRN1",
+   "2.1-addExisting-override-ONB"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.1-F",
+  "title": "Late window closed: trainer and onboarding use New trainee (form)",
+  "way": "W1 New trainee form",
+  "person": "NEW",
+  "expected": "Refuse, no confirm option",
+  "actual": "409 LATE_JOIN_CLOSED, confirmable:false: \"its late-entry window (0h) has closed. Ask an academy admin.\" for both roles. Nobody was created.",
+  "verdict": "Pass",
+  "notes": "",
+  "evidence": [
+   "2.1-form-TRN1",
+   "2.1-form-ONB"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.1-C",
+  "title": "Late window closed: trainer and onboarding Upload CSV",
+  "way": "W2 Upload CSV",
+  "person": "NEW",
+  "expected": "Refuse, no confirm option",
+  "actual": "409 LATE_JOIN_CLOSED, confirmable:false: \"…Ask an academy admin, or use a new batch.\"",
+  "verdict": "Pass",
+  "notes": "",
+  "evidence": [
+   "2.1-csv-TRN1",
+   "2.1-csv-ONB"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.1-R",
+  "title": "Late window closed: trainer and onboarding Re-enter from Pool",
+  "way": "W7 Pool re-enter",
+  "person": "Exited (break) QA Bulk Mumbai 142",
+  "expected": "Refuse, no confirm option",
+  "actual": "Trainer: 409 LATE_JOIN_CLOSED, confirmable:false. Onboarding: 403 \"Trainee details belong to the trainer / academy admin.\" (role check comes first).",
+  "verdict": "Pass",
+  "notes": "Onboarding never gets as far as the window check, which is fine because they cannot re-enter anyone.",
+  "evidence": [
+   "2.1-reenter-TRN1",
+   "2.1-reenter-ONB"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.2-A",
+  "title": "Late window closed: admin uses Add existing",
+  "way": "W4 Add existing",
+  "person": "LIVE (QA Bulk Mumbai 101)",
+  "expected": "Confirm asked (\"Move anyway?\"). After confirming the person is added and history shows the override and admin name.",
+  "actual": "Without the flag: 409 confirmable:true (\"Continue?\"). With lateJoinOverride:true: 200, tag Refresher (1). auditHistory has lateJoinOverride:true and lateJoinOverrideBy refresheradmin2@traya.health.",
+  "verdict": "Pass",
+  "notes": "Checked in the API data. The history row in the UI was not opened.",
+  "evidence": [
+   "2.2-addExisting-ADM-noconfirm",
+   "2.2-addExisting-ADM-override"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.2-F",
+  "title": "Late window closed: admin uses New trainee (form)",
+  "way": "W1 New trainee form",
+  "person": "NEW",
+  "expected": "Confirm, then add, with override and admin name in history",
+  "actual": "409 confirmable:true (\"Add this person anyway?\"); with override 200 created:1; auditHistory shows the override and refresheradmin2.",
+  "verdict": "Pass",
+  "notes": "",
+  "evidence": [
+   "2.2-form-ADM-noconfirm",
+   "2.2-form-ADM-override"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.2-C",
+  "title": "Late window closed: admin uses Upload CSV",
+  "way": "W2 Upload CSV",
+  "person": "NEW",
+  "expected": "Confirm, then add, with override and admin name in history",
+  "actual": "409 confirmable:true (\"Add these people anyway?\"); with override 200 and an onboarding job; auditHistory shows the override and refresheradmin2.",
+  "verdict": "Pass",
+  "notes": "",
+  "evidence": [
+   "2.2-csv-ADM-noconfirm",
+   "2.2-csv-ADM-override"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.2-R",
+  "title": "Late window closed: admin uses Re-enter from Pool",
+  "way": "W7 Pool re-enter",
+  "person": "Exited (break) QA Bulk Mumbai 142",
+  "expected": "Confirm, then add, with override and admin name in history",
+  "actual": "409 confirmable:true (\"Re-enter anyway?\"); with override 200, tag Refresher (1); history REENTER + BATCH_ASSIGN with override by refresheradmin2.",
+  "verdict": "Pass",
+  "notes": "",
+  "evidence": [
+   "2.2-reenter-ADM-noconfirm",
+   "2.2-reenter-ADM-override"
+  ]
+ },
+ {
+  "group": "Late-join window",
+  "bug": "",
+  "id": "2.3",
+  "title": "QA role cannot bulk-add people",
+  "way": "W1/W2",
+  "person": "NEW",
+  "expected": "Refused",
+  "actual": "QA (refresherqa2) got 403 \"Bulk onboarding belongs to the onboarding specialist / academy admin.\" on both the CSV and form calls.",
+  "verdict": "Pass",
+  "notes": "The plan notes QA has no CSV upload in the UI. The API refuses too.",
+  "evidence": [
+   "2.3-csv-QA2",
+   "2.3-form-QA2"
+  ]
+ },
+ {
+  "id": "N1",
+  "group": "NEW people",
+  "way": "W1 New trainee (form)",
+  "person": "NEW",
+  "expected": "Account created. CRM is_active=false, no all-break. Badge Induction.",
+  "actual": "Account created in the batch. CRM user: is_active=false, role chat (the track role), no break-day settings. Trainee tag Induction.",
+  "verdict": "Pass",
+  "evidence": [
+   "W1-NEW"
+  ],
+  "bug": "",
+  "notes": "CRM state read through the academy /api/crm-users. The CRM ERP screen itself was not opened (its search only finds pages).",
+  "shot": ""
+ },
+ {
+  "id": "N2",
+  "group": "NEW people",
+  "way": "W2 Upload CSV",
+  "person": "NEW",
+  "expected": "Same as above",
+  "actual": "Job completed, trainee enrolled. CRM is_active=false, role chat, tag Induction.",
+  "verdict": "Pass",
+  "evidence": [
+   "W2-NEW"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "N3",
+  "group": "NEW people",
+  "way": "W5 Master sheet",
+  "person": "NEW",
+  "expected": "Same as above",
+  "actual": "created: 1. Tag Induction, CRM inactive.",
+  "verdict": "Pass",
+  "evidence": [
+   "W5-NEW"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "N4",
+  "group": "NEW people",
+  "way": "Batch of 35 (master sheet UI)",
+  "person": "NEW x35",
+  "expected": "Batch \"QA - Refresher Probeg\" with 35 people, all inactive in CRM, tag Induction.",
+  "actual": "Batch 9301 \"Traya Bangalore QA - Refresher Probeg 9301\" created from /onboarding as the onboarding user: 35 trainees, all Induction, CRM is_active=false, role chat. (9203 was already used in Phase 1, so 9301 was used with your OK.)",
+  "verdict": "Pass",
+  "evidence": [],
+  "bug": "",
+  "notes": "Evidence: tests/test-data/refresher/evidence/p2_new35_*",
+  "shot": ""
+ },
+ {
+  "id": "N5",
+  "group": "NEW people",
+  "way": "W3 Start wizard / W4 Add existing / W6 Admin Move batch / W7 Pool re-enter",
+  "person": "NEW",
+  "expected": "n/a",
+  "actual": "A NEW person has no CRM account, so Add existing and the wizard cannot find them. They are not in the pool, so re-enter does not apply. Move batch needs an existing record: tested with a person already in a batch (see W6 rows).",
+  "verdict": "Pass",
+  "evidence": [],
+  "bug": "",
+  "notes": "Not applicable by design.",
+  "shot": ""
+ },
+ {
+  "id": "N6",
+  "group": "NEW people",
+  "way": "W1 New trainee (form)",
+  "person": "NEW form with email/phone of an existing CRM user (LIVE QA Bulk Mumbai 106)",
+  "expected": "Block: \"This person already has a CRM account — use Add existing.\" plus an Add existing button.",
+  "actual": "Exactly that message and an \"Add existing\" button appear in the form (UI).",
+  "verdict": "Pass",
+  "evidence": [
+   "W1-LIVE-validate"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": "form_live_02_result"
+ },
+ {
+  "id": "G1",
+  "group": "GRAD (certified)",
+  "way": "W4 Add existing",
+  "person": "GRAD",
+  "expected": "Badge Refresher batch (n). Previous Batches holds the old batch, status COMPLETED, with cert date.",
+  "actual": "Trainer: refused (409 IN_LIVE_BATCH, ask an admin). Admin: confirm, then moved. Tag Refresher (1). previousBatches: 9320, COMPLETED, cert date 2026-12-16T08:02Z. Adding again: \"already in this batch\".",
+  "verdict": "Pass",
+  "evidence": [
+   "GRAD-W4-TRN1",
+   "GRAD-W4-ADM",
+   "GRAD-W4-ADM-confirm",
+   "GRAD-W4-again"
+  ],
+  "bug": "",
+  "notes": "GRAD people were made with API shortcuts (see the Notes tab): the 3 trainees are certification.status=passed.",
+  "shot": ""
+ },
+ {
+  "id": "G2",
+  "group": "GRAD (certified)",
+  "way": "W6 Admin Move batch",
+  "person": "GRAD",
+  "expected": "Same",
+  "actual": "Admin move: tag Refresher (1), previous batch COMPLETED with cert date, progress and certification kept.",
+  "verdict": "Pass",
+  "evidence": [
+   "GRAD-W6-ADM"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "G3",
+  "group": "GRAD (certified)",
+  "way": "W5 Master sheet",
+  "person": "GRAD",
+  "expected": "Same",
+  "actual": "Decision \"move\" by admin: updated, tag Refresher (1), previous batch COMPLETED with cert date.",
+  "verdict": "Pass",
+  "evidence": [
+   "GRAD-W5-ADM"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "G4",
+  "group": "GRAD (certified)",
+  "way": "W1/W2/W3/W7",
+  "person": "GRAD (certification passed)",
+  "expected": "Same as G1: Refresher badge, old batch COMPLETED with cert date.",
+  "actual": "W1 form: validate says the person already has a CRM account / is already a trainee; onboarding without a decision skips the row and the trainee is unchanged. W2 CSV: accepted as a job, the trainee stayed in their batch. W3 (same call as Add existing, trainer): moved with \"Progress and certification were kept\", tag Refresher (1), old batch kept in history. W7: a certified trainee was exited (exit needs maker-checker approval), onboarding got 403, trainer re-entered them with tag Refresher (1); old batch COMPLETED with cert date, earlier certification archived (progress restarts); calling again gives \"not in the pool\".",
+  "verdict": "Pass",
+  "evidence": [
+   "RT-G4-W1-form",
+   "RT-G4-W2",
+   "RT-G4-W3",
+   "RT-G4-exit-request",
+   "RT-G4-exit-approve",
+   "RT-G4-W7-ONB",
+   "RT-G4-W7-TRN1",
+   "RT-G4-W7-again"
+  ],
+  "bug": "",
+  "notes": "The W3 wizard was tested through the API call it uses, not the UI. W2 job result was not read (job endpoint returned 404); judged from the trainee staying in place.",
+  "shot": ""
+ },
+ {
+  "id": "L1",
+  "group": "LIVE agents",
+  "way": "W4 Add existing",
+  "person": "LIVE",
+  "expected": "Badge Refresher batch (1), not Induction. CRM stays active. CRM role = track role (chat).",
+  "actual": "Trainer and onboarding both added them. Tag Refresher (1). CRM is_active=true, role changed to chat.",
+  "verdict": "Pass",
+  "evidence": [
+   "W4-LIVE",
+   "W4-LIVE-ONB"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "L2",
+  "group": "LIVE agents",
+  "way": "W3 Start wizard",
+  "person": "LIVE",
+  "expected": "Same, through the Start wizard (before start)",
+  "actual": "Wizard search found the agent, \"Add to refresher batch\" gave toast \"Added to refresher batch\", counts moved to Refresher batch 6. Tag Refresher (1), CRM active, role chat.",
+  "verdict": "Pass",
+  "evidence": [],
+  "bug": "",
+  "notes": "",
+  "shot": "wiz_04_added"
+ },
+ {
+  "id": "L3",
+  "group": "LIVE agents",
+  "way": "W2 Upload CSV",
+  "person": "LIVE (In-house batch, internal email)",
+  "expected": "Same",
+  "actual": "Tag Refresher (1), CRM active, role chat.",
+  "verdict": "Pass",
+  "evidence": [
+   "W2inh-LIVE"
+  ],
+  "bug": "",
+  "notes": "In an Out Source batch the CSV refuses a Traya internal email (400, \"use the partner login\"), which is correct.",
+  "shot": ""
+ },
+ {
+  "id": "L4",
+  "group": "LIVE agents",
+  "way": "W5 Master sheet",
+  "person": "LIVE",
+  "expected": "Tag Refresher (1). CRM active. CRM role = track role (chat).",
+  "actual": "Retest 2026-12-16: QA Bulk Mumbai 108 and 109 (both medical_coach) added through the sheet by onboarding. Tag Refresher (1), CRM active, CRM role now chat. BUG-014 is fixed.",
+  "verdict": "Pass",
+  "evidence": [
+   "RT-L4-clean-108",
+   "RT-L4-clean-109",
+   "W5-LIVE"
+  ],
+  "bug": "",
+  "notes": "First run failed (BUG-014). Fixtures 195-199 already have an unassigned trainee record, so the sheet tags them Induction; that is a fixture issue, not a bug.",
+  "shot": ""
+ },
+ {
+  "id": "L5",
+  "group": "LIVE agents",
+  "way": "W1 New trainee (form)",
+  "person": "LIVE data in the form",
+  "expected": "Blocked, use Add existing",
+  "actual": "Validate says \"already has a CRM account\"; the UI blocks the form (see N6).",
+  "verdict": "Pass",
+  "evidence": [
+   "W1-LIVE-validate"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": "form_live_02_result"
+ },
+ {
+  "id": "R1",
+  "group": "Person in a running batch",
+  "way": "W4 Add existing",
+  "person": "Trainee in a running batch",
+  "expected": "A confirm \"Pull them out of a running batch?\" before the request. Admin can confirm and the move happens. Trainer and onboarding are refused.",
+  "actual": "Admin UI shows \"Pull them out of a running batch?\" (Transfer / Cancel). API: no flag = 409 confirmable for admin; 409 non-confirmable for trainer and onboarding; confirmMove from them = 403. Admin + confirm = moved, progress kept, previous batch TRANSFERRED.",
+  "verdict": "Pass",
+  "evidence": [
+   "W4-RUN-TRN1",
+   "W4-RUN-confirm-TRN1",
+   "W4-RUN-ONB",
+   "W4-RUN-ADM",
+   "W4-RUN-ADM-confirm"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": "sel_run_03_confirm"
+ },
+ {
+  "id": "R2",
+  "group": "Person in a running batch",
+  "way": "W5 Master sheet",
+  "person": "Trainee in a running batch",
+  "expected": "Same",
+  "actual": "Onboarding and trainer: only \"Skip\" is offered, and a \"move\" decision gives 403. Admin: \"Move / Skip\" offered, move works and the transfer is recorded.",
+  "verdict": "Pass",
+  "evidence": [
+   "W5-running-validate-ADM-validate",
+   "W5-RUN-move-ONB",
+   "W5-RUN-move-TRN1",
+   "W5-running-move-ADM"
+  ],
+  "bug": "",
+  "notes": "Observation: a new hire moved out of a running batch becomes \"Refresher (1)\". The plan says only returning, certified and live people get that tag. Please confirm this is intended.",
+  "shot": ""
+ },
+ {
+  "id": "R3",
+  "group": "Person in a running batch",
+  "way": "W6 Admin Move batch",
+  "person": "Trainee in a running batch",
+  "expected": "Confirm before the move. Admin only.",
+  "actual": "Trainer and onboarding: 403 \"belongs to admin roles\". Admin: the API moved the person at once with no force flag, so no server-side confirm on this path. The UI dialog for Move batch was not opened.",
+  "verdict": "Observation",
+  "evidence": [
+   "W6-RUN-TRN1",
+   "W6-RUN-ONB",
+   "W6-RUN-ADM"
+  ],
+  "bug": "BUG-017",
+  "notes": "Needs a look at the Move batch dialog in the UI.",
+  "shot": ""
+ },
+ {
+  "id": "R4",
+  "group": "Person in a running batch",
+  "way": "W2 Upload CSV",
+  "person": "Trainee in another batch",
+  "expected": "Row skipped: \"Not added: … already a trainee in <batch>. Use Add existing…\"",
+  "actual": "Exactly that text for a running batch and for a not-started batch.",
+  "verdict": "Pass",
+  "evidence": [
+   "W2-RUN",
+   "W2-OTHERBATCH"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "R5",
+  "group": "Person in a running batch",
+  "way": "W1 New trainee (form)",
+  "person": "Trainee in a running batch",
+  "expected": "Cannot be pulled out by trainer",
+  "actual": "Row is skipped (\"Needs a decision … Choose Move or Skip\"); only Skip is offered to a trainer.",
+  "verdict": "Pass",
+  "evidence": [
+   "W1-RUN-validate",
+   "W1-RUN"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "R6",
+  "group": "Person in a running batch",
+  "way": "W4 Add existing",
+  "person": "Trainee in a not-started batch",
+  "expected": "Move with a transfer note",
+  "actual": "Moved with \"Progress and certification were kept\", previous batch TRANSFERRED. No admin needed.",
+  "verdict": "Pass",
+  "evidence": [
+   "W4-OTHERNS"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "S1",
+  "group": "Already in this batch",
+  "way": "W4 Add existing / W3 Start wizard",
+  "person": "Already in the batch",
+  "expected": "\"Already in this batch — nothing will change.\"",
+  "actual": "200 alreadyInBatch: \"is already in this batch. Nothing was changed.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W4-SAME"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "S2",
+  "group": "Already in this batch",
+  "way": "W2 Upload CSV",
+  "person": "Already in the batch",
+  "expected": "Nothing changes",
+  "actual": "Skipped: \"already in this batch — nothing changed\".",
+  "verdict": "Pass",
+  "evidence": [
+   "W2-SAME"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "S3",
+  "group": "Already in this batch",
+  "way": "W5 Master sheet / W1 New trainee (form)",
+  "person": "Already in the batch",
+  "expected": "Nothing changes",
+  "actual": "Not changed without a decision (\"Choose Update or Skip\"). With Update the details are merged and progress is kept.",
+  "verdict": "Pass",
+  "evidence": [
+   "W1-SAME",
+   "W5-SAME-nodecision",
+   "W5-SAME-update"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "S4",
+  "group": "Already in this batch",
+  "way": "W6 Admin Move batch",
+  "person": "Already in the batch",
+  "expected": "Nothing changes",
+  "actual": "409 \"already in … Nothing was changed.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W6-RUN-ADM-force"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "P1",
+  "group": "Exited (in pool)",
+  "way": "W4 Add existing",
+  "person": "Exited (break and performance)",
+  "expected": "409. \"Re-enter into this batch\" for trainer/admin. Onboarding sees \"Ask a trainer or academy admin…\"",
+  "actual": "API: 409 TRAINEE_IN_POOL for trainer and admin. UI: admin gets a \"Re-enter into this batch\" button; onboarding gets \"Ask a trainer or academy admin to re-enter them from the Trainee Pool.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W4-POOL-BREAK-TRN1",
+   "W4-POOL-BREAK-ADM",
+   "W4-POOL-PERF-DEACT-TRN1"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": "sel_pool_02_after-click,sel_pool_onb_02_after-click"
+ },
+ {
+  "id": "P2",
+  "group": "Exited (in pool)",
+  "way": "W7 Pool re-enter",
+  "person": "Exited, break",
+  "expected": "Trainer/admin can re-enter; onboarding refused",
+  "actual": "Trainer re-entered: Refresher (1), CRM active, role chat. Onboarding and QA: 403. Calling again: 400 \"not in the pool\".",
+  "verdict": "Pass",
+  "evidence": [
+   "W7-BREAK-ONB",
+   "W7-BREAK-QA2",
+   "W7-BREAK-TRN1",
+   "W7-BREAK-again"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "P3",
+  "group": "Exited (in pool)",
+  "way": "W7 Pool re-enter",
+  "person": "Exited, performance, CRM still active",
+  "expected": "Re-enter works",
+  "actual": "Re-entered into a refresher-type batch: Refresher (2).",
+  "verdict": "Pass",
+  "evidence": [
+   "W7-PERF-ACTIVE",
+   "W7-BREAK-ADM"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "P4",
+  "group": "Exited (in pool)",
+  "way": "W7 Pool re-enter",
+  "person": "Performance exit and CRM deactivated",
+  "expected": "409 \"Reactivate this trainee before assigning a batch\"",
+  "actual": "Trainer and admin both: 409 exactly that text.",
+  "verdict": "Pass",
+  "evidence": [
+   "W7-PERF-DEACT-TRN1",
+   "W7-PERF-DEACT-ADM"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "P5",
+  "group": "Exited (in pool)",
+  "way": "W5 Master sheet",
+  "person": "Performance exit and CRM deactivated, or break exit",
+  "expected": "Row Blocked, with a Trainee Pool link",
+  "actual": "422 \"roster has validation issues\": \"has exited and is in the Trainee Pool — return them through the Trainee Pool, or remove this row.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W5-POOL-BREAK",
+   "W5-POOL-PERF-DEACT",
+   "W1-POOL-PERF-DEACT-validate"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "P4b",
+  "group": "Exited (in pool)",
+  "way": "W2 Upload CSV",
+  "person": "Exited",
+  "expected": "Not added",
+  "actual": "Skipped: \"has exited and is in the Trainee Pool. Return them through the Trainee Pool.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W2inh-POOL-BREAK",
+   "W2inh-POOL-PERF-DEACT"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "P5b",
+  "group": "Exited (in pool)",
+  "way": "W6 Admin Move batch",
+  "person": "Exited",
+  "expected": "Not added",
+  "actual": "409 TRAINEE_IN_POOL \"Re-enter them from the Pool.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W6-POOL-ADM"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "D1",
+  "group": "Other deactivated CRM account",
+  "way": "W5 Master sheet",
+  "person": "Deactivated account, no decision (QA Test)",
+  "expected": "Offer Reactivate / Skip. Nothing is activated without Reactivate.",
+  "actual": "Retest: validate offers Reactivate / Skip. With NO decision the row is skipped: \"Needs a decision: the CRM account is deactivated. Choose Reactivate or Skip.\" An explicit skip gives \"Skipped.\" In both cases nobody is enrolled and the CRM account stays inactive. BUG-015 is fixed.",
+  "verdict": "Pass",
+  "evidence": [
+   "RT-D1-nodecision",
+   "RT-D1-skip",
+   "W5-DEACT-nodecision-QA Test"
+  ],
+  "bug": "",
+  "notes": "Fixture: TestTrainee (deactivated, medical_rep). The UI Skip button was not clicked, but the API no longer enrols without a decision, so the UI path is safe either way.",
+  "shot": ""
+ },
+ {
+  "id": "D2",
+  "group": "Other deactivated CRM account",
+  "way": "W5 Master sheet",
+  "person": "Deactivated staff account (bhaumik)",
+  "expected": "Reactivate / Skip, or blocked as staff",
+  "actual": "Blocked: \"matches an existing staff CRM account … cannot be enrolled as a trainee.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W5-DEACT-nodecision-bhaumik"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "D3",
+  "group": "Other deactivated CRM account",
+  "way": "W4 Add existing",
+  "person": "Deactivated staff account (role admin)",
+  "expected": "Same protection as the master sheet",
+  "actual": "Retest: Add existing with the deactivated \"Dummy Inline Agent\" (support role) is refused for admin and trainer: 409 ACCOUNT_DEACTIVATED \"Not added: … CRM account is deactivated. Reactivate them from the master sheet (Onboarding) instead.\" Nobody added, account unchanged. BUG-016 is fixed.",
+  "verdict": "Pass",
+  "evidence": [
+   "RT-D3-ADM",
+   "RT-D3-TRN1",
+   "W4-DEACT-OTHER"
+  ],
+  "bug": "",
+  "notes": "The message talks about reactivation, not \"staff\". The deactivated admin-role account \"bhaumik\" was not retried because it is already a trainee from the first run.",
+  "shot": ""
+ },
+ {
+  "id": "D4",
+  "group": "Other deactivated CRM account",
+  "way": "W5 Reactivate",
+  "person": "Deactivated account, decision Reactivate",
+  "expected": "Account activated",
+  "actual": "Retest with TestTrainee (deactivated, non-staff): decision Reactivate (sent by the trainer; the onboarding run did not happen) reused the account and enrolled it in batch 9313 (tag PIP). The CRM email changed to the trainee login, role chat, and is_active is false (same as other new inductees until the batch starts).",
+  "verdict": "Pass",
+  "evidence": [
+   "RT-D4-TRN1"
+  ],
+  "bug": "",
+  "notes": "Please confirm \"Account activated\" in the plan means this (reused, inactive until induction). Also: a trainer's reactivate decision was accepted; confirm that is allowed.",
+  "shot": ""
+ },
+ {
+  "id": "M1",
+  "group": "Admin Move batch",
+  "way": "W6 Admin Move batch",
+  "person": "Not-started batch, same module",
+  "expected": "Admin only. Progress kept.",
+  "actual": "Trainer, onboarding: 403 \"belongs to admin roles\". Admin: moved, progress kept. Moving back works.",
+  "verdict": "Pass",
+  "evidence": [
+   "W6-NEW-ONB",
+   "W6-NEW-TRN1",
+   "W6-SAME",
+   "W6-NEW-ADM-back"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "M2",
+  "group": "Admin Move batch",
+  "way": "W6 Admin Move batch",
+  "person": "Cross-track move",
+  "expected": "Progress restarts and is archived",
+  "actual": "Admin move to \"Offline\" batch: crossCohort, progressReset, \"earlier progress and certification are archived\".",
+  "verdict": "Pass",
+  "evidence": [
+   "W6-CROSS-ADM"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "C1",
+  "group": "CSV",
+  "way": "W2 Upload CSV",
+  "person": "Out Source batch with an internal email",
+  "expected": "Refused",
+  "actual": "400 \"Email … is a Traya employee address; an Out Source batch uses the partner login.\"",
+  "verdict": "Pass",
+  "evidence": [
+   "W2-LIVE"
+  ],
+  "bug": "",
+  "notes": "",
+  "shot": ""
+ },
+ {
+  "id": "T1",
+  "group": "Late-join window",
+  "way": "Config",
+  "person": "Per-track window",
+  "expected": "TA and TB 48h, TC 72h. Editable by an admin.",
+  "actual": "Config shows Offline - Male / Female 48h and Offline 72h. The CMS v2 module panel has \"Late entries allowed for (hours after batch start)\". Set to 0 for the tests, then back to 48.",
+  "verdict": "Pass",
+  "evidence": [],
+  "bug": "",
+  "notes": "Last state: 48 (verified).",
+  "shot": "window_before_48"
+ }
+]

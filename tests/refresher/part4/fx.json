@@ -1,0 +1,139 @@
+{
+ "cohort": "56bb4f88-c322-4592-b2e8-971c5ce67541",
+ "tenants": "[{\"code\":\"traya\",\"enabled\":true,\"isTrainer\":false}]",
+ "lockT": "bf26d9ec-5417-421d-bb50-a801f0d92a38",
+ "arch": "b5840b2a-7848-4852-812b-660b551c2204",
+ "r3": "94a9304d-e90d-4f2d-ad01-198c279ff1cb",
+ "cors": "403 allow-origin=null methods=null",
+ "pool": [
+  "82f7ba17-cae1-4d8a-8a8a-c62145db4d4c",
+  "8ff1996c-c813-410a-a7f8-92382e74c1a0",
+  "dcfa6e3c-b814-4a22-9d7d-a67a9185eb88",
+  "814a738f-39fd-4dc4-bbcc-6725de909845",
+  "584950a2-717c-48ab-9cb1-fb326684247c",
+  "04055070-0f7c-4ede-832c-1a9fea3f6876",
+  "8bdaf4d5-5552-449b-a4fe-64e86aa1031e",
+  "4c75a0b9-5e9b-4ae7-98fa-59d53db81322",
+  "0bd98f1a-ec07-4237-a661-239ccab26729",
+  "4ebe8469-559b-4af0-923b-f8c76d41b2c2",
+  "bf6f3033-eee2-492b-a73b-06d61aef9f76"
+ ],
+ "empty": "f80f4730-2584-48c1-8107-fbee6856cf96",
+ "r4": "f2db100b-1322-41bf-91d3-a75e17b350ea",
+ "big": "e39bc199-ec72-4d69-94ca-f09732947aec",
+ "cohortCoach": "5e715c16-f13c-4c9b-b4c1-7330d9906563",
+ "coachIds": [
+  "9ebd0345-0c8c-4a7e-b8d5-74825d6f849e",
+  "5fc36080-440f-40bc-adf0-aae285835732",
+  "afcd170b-ff13-4420-801f-8ff85c44c9ad",
+  "650138e3-96d2-4c64-816b-23f272ea634a"
+ ],
+ "cpA": "1d7ca04d-fa1a-428a-bbec-ea4b854b12d3",
+ "cpU": "20d538d7-272a-43dc-bbcc-ec1bebda961c",
+ "r49": "7f2becec-a0f8-42b0-80ca-adc3a2da794a",
+ "S1": "2026-12-16T08:45:34.840Z",
+ "r49res": {
+  "ch": {
+   "queued": 0,
+   "pending": 0,
+   "failed": 2,
+   "skippedNoEmail": 0,
+   "skippedInactive": 0,
+   "kind": "live"
+  },
+  "rm": {
+   "queued": 0,
+   "pending": 0,
+   "failed": 2,
+   "skippedNoEmail": 0,
+   "skippedInactive": 0,
+   "kind": "live"
+  },
+  "after": "165[s2]=failed 162[s2]=failed 166[s1]=null"
+ },
+ "rc": "1ffb5609-bb85-4b8d-89f3-f3291585f520",
+ "m2": {
+  "assignmentId": "11c4111a-2cd9-4f3c-b543-a2e01b75a80e",
+  "acknowledgedAt": "2026-12-16T08:44:23.878Z",
+  "acknowledgedVersion": 1,
+  "contentVersion": 1,
+  "contentUpdatedSinceAck": false,
+  "attendance": null,
+  "firstOpenedAt": null,
+  "training": {
+   "id": "1ffb5609-bb85-4b8d-89f3-f3291585f520",
+   "title": "QA-P4 Coach read check",
+   "objective": "QA-P4 R4.8/R5: coach side. QA fixtures only.",
+   "cohortName": "QA-P4 Coach login cohort",
+   "status": "published",
+   "live": {
+    "required": false,
+    "sessions": [
+     {
+      "id": "s1",
+      "label": null,
+      "trainerName": null,
+      "scheduledAt": null,
+      "meetLink": null
+     }
+    ],
+    "mySession": null,
+    "trainerName": null,
+    "scheduledAt": null,
+    "meetLink": null
+   },
+   "materials": [
+    {
+     "id": "a4e113ec-19e2-4c29-870f-7f0d1dce69c5",
+     "kind": "link",
+     "title": "QA read link (renamed again, Yes re-ack)",
+     "fileName": null,
+     "contentType": null,
+     "viewUrl": null,
+     "url": "https://example.com/qa-p4-read",
+     "available": true
+    },
+    {
+     "id": "c8f3a67e-9217-4d7c-8143-f2c20032f254",
+     "kind": "link",
+     "title": "QA second link",
+     "fileName": null,
+     "contentType": null,
+     "viewUrl": null,
+     "url": "https://example.com/qa-p4-two",
+     "available": true
+    }
+   ]
+  }
+ },
+ "ar": "9c049566-e58e-4eec-ae3e-4d69810aea2c",
+ "csv": [
+  "\"assignmentId\",\"trainingId\",\"trainingTitle\",\"trainingStatus\",\"cohortId\",\"cohortName\",\"contentVersion\",\"crmUserId\",\"agentName\",\"email\",\"employeeId\",\"location\",\"roleName\",\"reason\",\"reasonNote\",\"assignedAt\",\"assignedBy\",\"emailStatus\",\"firstOpenedAt\",\"acknowledgedAt\",\"acknowledgedVersion\",\"attendance\",\"attendedSessionId\",\"sessionScheduledAt\",\"trainerName\",\"attendanceMarkedBy\",\"attendanceMarkedAt\",\"removedAt\",\"batchName\",\"trackName\",\"trainingTag\"",
+  "\"8e952ca8-a859-41e3-a613-3d037e7b35aa\",\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"QA-P4 R4 Assign and email\",\"published\",\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"QA-P4 Cohort Mumbai\",\"1\",\"4c75a0b9-5e9b-4ae7-98fa-59d53db81322\",\"QA Bulk Mumbai 167\",\"qa.refresher.bulk-mum-167@internal.traya.health\",,\"Mumbai\",\"medical_coach\",\"content_update\",,\"2026-12-16 14:12\",\"refreshertrainer1@traya.health\",\"failed\",,,,\"present\",\"s1\",\"2026-12-16 14:15\",\"Refresher Trainer1\",\"refreshertrainer1@traya.health\",\"2026-12-16 14:13\",,,,",
+  "\"46df51a9-7f61-44c5-8acc-c1d8297e5184\",\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"QA-P4 R4 Assign and email\",\"published\",\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"QA-P4 Cohort Mumbai\",\"1\",\"8bdaf4d5-5552-449b-a4fe-64e86aa1031e\",\"QA Bulk Mumbai 168\",\"qa.refresher.bulk-mum-168@internal.traya.health\",,\"Mumbai\",\"medical_coach\",\"content_update\",,\"2026-12-16 14:12\",\"refreshertrainer1@traya.health\",\"failed\",,,,\"absent\",\"s1\",\"2026-12-16 14:15\",\"Refresher Trainer1\",\"refreshertrainer1@traya.health\",\"2026-12-16 14:13\",,,,"
+ ],
+ "csvInfo": {
+  "status": 200,
+  "type": "text/csv;charset=utf-8",
+  "bom": false,
+  "rows": 9
+ },
+ "r14": {
+  "tenants": [
+   {
+    "code": "traya",
+    "enabled": true,
+    "isTrainer": false
+   }
+  ],
+  "sel": "403 {\"error\":\"TENANT_NOT_ALLOWED\",\"message\":\"User does not have access to this brand.\"}",
+  "hdr": [
+   200,
+   "{\"trainings\":[{\"tenantId\":\"traya\",\"id\":\"9c049566-e58e-4eec-ae3e-4d69810aea2c\",\"version\":5,\"cohortId\":\"5e715c16-f13c-4c9b",
+   200,
+   400
+  ]
+ },
+ "bb": "6e38b43a-4f66-4bc7-8bd4-6a2be9465ebc",
+ "pd": "673af83a-5859-4a44-bb93-a683a4ec3a6d"
+}

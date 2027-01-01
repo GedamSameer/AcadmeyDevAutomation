@@ -1,0 +1,11 @@
+const {L,reenter,bid}=require('../ids');
+(async()=>{await L.init();
+ const Y='tr-d75e3125';
+ const full=(await L.api('ADM','GET','/api/trainees/'+Y,undefined,'rt-g')).j;
+ const t=full.trainee||full;
+ console.log('keys',Object.keys(t).filter(k=>/status|exit|batch|cert/i.test(k)).join(','));
+ const body={...t,academyStatus:'EXITED_BREAK',status:'EXITED_BREAK',exitedAt:new Date().toISOString()};
+ const p=await L.api('ADM','PUT','/api/trainees/'+Y,body,'RT-G4-exit-PUT');console.log('PUT',p.status,p.text.slice(0,300));
+ const pool=await L.api('ADM','GET','/api/trainees/pool',undefined,'rt-pool');const arr=Array.isArray(pool.j)?pool.j:(pool.j.trainees||pool.j.pool||[]);console.log('in pool?',arr.some(x=>x.id===Y),arr.length);
+ const a=(await L.api('ADM','GET','/api/trainees/'+Y,undefined,'rt-g')).j;const x=a.trainee||a;console.log('after',x.academyStatus,x.status,x.batchId,x.certification&&x.certification.status);
+})();

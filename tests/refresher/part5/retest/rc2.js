@@ -1,0 +1,7 @@
+const fs=require('fs');const {login}=require('../lib');(async()=>{const T1=await login('refreshertrainer1@traya.health'),A=await login('refresheradmin2@traya.health'),Q=JSON.parse(fs.readFileSync('qas.json','utf8')),B='batch-322f9daf';
+const trs=(await A.call('GET','/api/trainees?batchId='+B)).json.trainees;const b=(await T1.call('GET','/api/batches/'+B)).json.batch;const date=b.qaAssignments.buddy_up.targetDate;const qa=Q.QA4;
+const slots=trs.map((t,i)=>({id:`slot-${B}-recertificate-${i+1}`,batchId:B,batchName:b.name,qaId:qa.id,qaName:qa.name,qaEmail:qa.email,traineeId:t.id,traineeName:t.name,traineeEmail:t.email,slotIndex:i,startTime:'02:00 PM',endTime:'02:25 PM',durationMinutes:25,cooldownMinutes:5,scheduledDate:date,meetingId:'qa-meet-'+t.id+'-recert1',status:'scheduled',moduleType:'recertificate',recertRound:1}));
+const a={batchId:B,buddyUpDate:date,requiredQaCount:1,assignedQaIds:[qa.id],assignedQas:[{id:qa.id,name:qa.name,email:qa.email}],moduleType:'recertificate',targetDate:date,callsPerQa:4,slots,slotDurationMinutes:25,breakDurationMinutes:5,firstSlotStartTime:'02:00 PM',assignedAt:new Date().toISOString(),recertRound:1};
+let r=await T1.call('PATCH','/api/batches/'+B,{qaAssignments:{...b.qaAssignments,recertificate:a}});console.log('patch',r.status,r.text.slice(0,150));
+const g=(await A.call('GET','/api/batches/'+B)).json.batch;console.log(Object.keys(g.qaAssignments));
+r=await T1.call('POST','/api/buddy-up/sync-slots',{tenantId:'traya',batchId:B,slots});console.log('sync',r.status,r.text.slice(0,200));})();

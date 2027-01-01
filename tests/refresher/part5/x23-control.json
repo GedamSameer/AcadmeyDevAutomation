@@ -1,0 +1,32 @@
+[
+ {
+  "step": "ADM creates review call",
+  "status": 201,
+  "mid": "bbb5e1af-986d-4944-a07f-88e0bea05bf6",
+  "resp": "{\"meetingId\":\"bbb5e1af-986d-4944-a07f-88e0bea05bf6\",\"joinPath\":\"/meet/bbb5e1af-986d-4944-a07f-88e0bea05bf6\",\"traineeName\":\"QA Bulk Mumbai 202\",\"scheduledMeeting\":{\"meetingId\":\"bbb5e1af-986d-4944-a07f-"
+ },
+ {
+  "step": "ADM token",
+  "status": 200,
+  "resp": "{\"meetingId\":\"bbb5e1af-986d-4944-a07f-88e0bea05bf6\",\"token\":\"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJvcmdJZCI6Ijg2YzI1YjA1LTMzYmQtNDBhZC05NDk4LWQ5MGNlN2VlMzM2YS"
+ },
+ {
+  "step": "QA2 token",
+  "status": 403,
+  "resp": "{\"error\":\"You are not a participant in this call.\"}"
+ },
+ {
+  "step": "QA2 submits on a call it is not part of",
+  "status": 400,
+  "resp": "{\"error\":\"score and totalPossible must be non-negative numbers\"}",
+  "at": "2026-12-14T05:25:47.160Z"
+ },
+ {
+  "step": "ADM ends call",
+  "status": 200
+ },
+ {
+  "step": "submissions on that call",
+  "count": 0
+ }
+]

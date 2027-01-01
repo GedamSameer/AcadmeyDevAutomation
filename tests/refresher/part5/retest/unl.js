@@ -1,0 +1,10 @@
+const fs=require('fs');const {login}=require('../lib');(async()=>{const F=JSON.parse(fs.readFileSync('fixtures2.json','utf8')),B=F.batch;
+const A=await login('refresheradmin2@traya.health'),Q3=await login(F.qa.QA3.email);const mid='qa-meet-'+F.trainees[0].id+'-cert';
+let r=await A.call('GET',`/api/meetings/${mid}/token`);const j=r.json;delete j.token;console.log('ADMIN',JSON.stringify(j));
+r=await Q3.call('GET',`/api/meetings/${mid}/token`);const k=r.json;delete k.token;console.log('QA3',JSON.stringify(k));
+const b=(await A.call('GET','/api/batches/'+B)).json.batch;
+const o=(await A.call('GET','/api/tracks/'+b.trackId+'/outline')).json;
+const flat=JSON.stringify(o);console.log('outline len',flat.length);
+const ses=[];(function w(x){if(x&&typeof x==='object'){if(x.id&&(x.title||x.name)&&/cert/i.test(JSON.stringify({t:x.title,n:x.name,ty:x.type,k:x.kind})))ses.push({id:x.id,title:x.title||x.name,type:x.type,kind:x.kind,day:x.day});Object.values(x).forEach(w)}})(o);console.log(JSON.stringify(ses.slice(0,10)));
+console.log('keys',Object.keys(o));
+})();

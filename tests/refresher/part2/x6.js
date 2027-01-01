@@ -1,0 +1,11 @@
+const L=require('./lib2');
+(async()=>{await L.init();
+ const bs=(await L.api('ADM','GET','/api/batches',undefined,'probe')).j;
+ const b=bs.find(x=>/ 9311$/.test(x.name));console.log(b.id,b.name,b.type,b.status);
+ const u=(await L.api('TRN1','GET','/api/crm-users?search=QA%20Bulk%20Mumbai%20100',undefined,'probe')).j.users[0];
+ const r=await L.api('TRN1','POST','/api/onboard-existing',{crmUserId:u.id,name:u.first_name,email:u.email,batchId:b.id,trackId:b.trackId,details:{kind:'refresher',phone_number:u.phone_number.replace('+91','')},resetProgress:false},'W4-LIVE');
+ console.log(r.status,JSON.stringify(r.j).slice(0,800));
+ const t=(await L.api('ADM','GET','/api/trainees?batchId='+b.id+'&limit=50',undefined,'probe')).j.trainees;
+ for(const x of t)console.log(x.name,'|',x.trainingTag,'|',x.refresherCount,'|',JSON.stringify(x.previousBatches),'|',x.common&&x.common.account&&JSON.stringify(x.common.account));
+ const c=(await L.api('TRN1','GET','/api/crm-users?search=QA%20Bulk%20Mumbai%20100',undefined,'probe')).j.users[0];console.log('CRM after',c.is_active,c.role_name,JSON.stringify(c.meta));
+})();

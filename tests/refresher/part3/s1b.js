@@ -1,0 +1,11 @@
+const L=require('./lib3');
+const sh=o=>JSON.stringify(o).slice(0,900);
+(async()=>{await L.init(['ADM','TRN1','ONB']);
+ const B='batch-698e4065';
+ let m=await L.api('ADM','GET','/api/trainees?batchId='+B+'&limit=100',undefined,'members');console.log('members',m.status,(m.j.trainees||[]).length);
+ const ps=Array.from({length:6},()=>L.newPerson('S1c'));
+ const cands=ps.map(p=>({name:p.name,email:p.emp.toLowerCase()+'trba@partner.traya.health',phone:p.phone,employeeId:p.emp,role:'Trainee',trainingRole:'trainee',gender:p.gender,dob:p.dob,versantScore:p.score,versantTin:p.tin,language:'HINDI'}));
+ let r=await L.api('ONB','POST',`/api/batches/${B}/onboard-csv`,{candidates:cands,partnerCode:'TR',cityCode:'BA'},'S1.3-csv6');console.log('csv',r.status,sh(r.j));
+ m=await L.api('ADM','GET','/api/trainees?batchId='+B+'&limit=100',undefined,'members');console.log('members',m.status,(m.j.trainees||[]).length,(m.j.trainees||[]).map(t=>t.name+':'+t.status).join(', ').slice(0,500));
+ const bs=(await L.api('ADM','GET','/api/batches')).j;console.log(sh(bs.filter(x=>x.id===B).map(x=>({s:x.status,n:x.traineeIds.length,u:x.unlockedSessions,t:x.type}))));
+})();

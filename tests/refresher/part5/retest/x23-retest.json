@@ -1,0 +1,93 @@
+[
+ {
+  "x": "X2",
+  "role": "QA2",
+  "account": "refresherqa2@traya.health",
+  "what": "Submit cert result for a call assigned to another QA (cert QA is QA3)",
+  "method": "POST",
+  "path": "/api/cms/forms/form_month1_v2_cert/submissions",
+  "status": 403,
+  "response": "{\"error\":\"You are not the QA assigned to this call.\"}",
+  "evidence": "join token 403 {\"error\":\"You are not the QA assigned to this call.\"}; submissions 0 -> 0",
+  "verdict": "Pass",
+  "at": "2026-12-16T09:38:18.656Z"
+ },
+ {
+  "x": "X2",
+  "role": "QA4",
+  "account": "refresherqa4@traya.health",
+  "what": "Submit cert result for a call assigned to another QA (cert QA is QA3)",
+  "method": "POST",
+  "path": "/api/cms/forms/form_month1_v2_cert/submissions",
+  "status": 403,
+  "response": "{\"error\":\"You are not the QA assigned to this call.\"}",
+  "evidence": "join token 403 {\"error\":\"You are not the QA assigned to this call.\"}; submissions 0 -> 0",
+  "verdict": "Pass",
+  "at": "2026-12-16T09:38:18.920Z"
+ },
+ {
+  "x": "X2",
+  "role": "ONB",
+  "account": "refresheronboarding@traya.health",
+  "what": "Submit cert result for a call assigned to another QA (cert QA is QA3)",
+  "method": "POST",
+  "path": "/api/cms/forms/form_month1_v2_cert/submissions",
+  "status": 403,
+  "response": "{\"error\":\"Your role can't record QA results.\"}",
+  "evidence": "join token 403 {\"error\":\"Forbidden: not your meeting.\"}; submissions 0 -> 0",
+  "verdict": "Pass",
+  "at": "2026-12-16T09:38:19.147Z"
+ },
+ {
+  "x": "X2",
+  "role": "TRN2",
+  "account": "refreshertrainer2@traya.health",
+  "what": "Submit cert result for a call assigned to another QA (cert QA is QA3)",
+  "method": "POST",
+  "path": "/api/cms/forms/form_month1_v2_cert/submissions",
+  "status": 403,
+  "response": "{\"error\":\"Forbidden: not your meeting.\"}",
+  "evidence": "join token 403 {\"error\":\"Forbidden: not your meeting.\"}; submissions 0 -> 0",
+  "verdict": "Pass",
+  "at": "2026-12-16T09:38:19.394Z"
+ },
+ {
+  "x": "X3",
+  "role": "ADM",
+  "account": "refresheradmin2@traya.health",
+  "what": "Admin submits cert result on a QA call",
+  "method": "POST",
+  "path": "/api/cms/forms/form_month1_v2_cert/submissions",
+  "status": 403,
+  "response": "{\"error\":\"Only the QA assigned to this call can record its result.\"}",
+  "evidence": "submissions 0 -> 0",
+  "verdict": "Pass",
+  "at": "2026-12-16T09:38:19.551Z"
+ },
+ {
+  "x": "X3",
+  "role": "ADM",
+  "account": "refresheradmin2@traya.health",
+  "what": "Admin joins the QA call (token role)",
+  "method": "GET",
+  "path": "/api/meetings/qa-meet-tr-4f3da8bf-cert/token",
+  "status": 200,
+  "response": "{\"keys\":[\"meetingId\",\"token\",\"role\",\"peerName\",\"userRole\",\"observer\"],\"jwtClaims\":{\"presetId\":\"5253671a-fa3e-4c37-a937-05d988981fbc\"}}",
+  "evidence": "assigned QA3 token claims: {\"presetId\":\"5253671a-fa3e-4c37-a937-05d988981fbc\"}; json keys admin=meetingId,token,role,peerName,userRole,observer qa3=meetingId,token,role,peerName,userRole",
+  "verdict": "Review",
+  "at": "2026-12-16T09:38:21.475Z"
+ },
+ {
+  "x": "X2",
+  "role": "QA3",
+  "account": "refresherqa3@traya.health",
+  "what": "CONTROL: assigned cert QA submits on own call",
+  "method": "POST",
+  "path": "/api/cms/forms/form_month1_v2_cert/submissions",
+  "status": 200,
+  "response": "{\"ok\":true,\"submission\":{\"id\":\"sub_0e5ed9a9-8a18-46ee-958f-6f67779dc98d\",\"formId\":\"form_month1_v2_cert\",\"meetingId\":\"qa-meet-tr-36e500fa-cert\",\"traineeId\":\"tr-36e500fa\",\"traineeName\":\"QA RT5 Sec Aarav642\",\"auditorId\":\"u-8684ee17a1ff\",\"auditorName\":\"Refresher Q",
+  "evidence": "submissions 0 -> 1",
+  "verdict": "Control",
+  "at": "2026-12-16T09:38:24.749Z"
+ }
+]

@@ -1,0 +1,10 @@
+const L=require('./lib3');const R=L.rec;
+const c=(id,verdict,title,ev,extra={})=>R({id,verdict,title,evidence:ev,...extra});
+c('S1.1','Pass','Induction batch from master sheet with 0 rows','Master sheet validate and onboard with 0 rows are both refused with 400 "No rows to validate." / "No rows to onboard." No batch is created (matches the dev note "You can\'t create a batch with no rows").',{batch:'—',shots:['api']});
+c('S1.2','Pending','Start batch on an empty batch','');
+c('S1.3','Pass','2 people via Add trainee + 6 via CSV land in the same batch','Batch 9401 created with 2 people (sheet), then CSV job job-291000b4 added 6 (successCount 6, failed 0). Roster shows 8 in one batch; no second batch was created.',{batch:'9401'});
+c('S1.4','Pass','Start wizard step 1 counts','Wizard shows "(8 trainees) 8 Induction / 0 Refresher batch". Note: the "Restart from Day 1" box is ticked by default.',{batch:'9401',shots:['s14_02_wizard.png']});
+c('S1.5','Pass','Confirm & Start Batch (8)','Button text "Confirm & Start Batch (8)"; POST /start 200 {emailed:8,total:8}; dialog "Batch Started Successfully — 8/8 welcome notification emails dispatched."; Start button gone; only Day 1 unlocked.',{batch:'9401',shots:['s15_05_after-start.png']});
+c('S1.6','Out of Scope','Welcome email content in the inbox','No mailbox on dev (agreed with the user). The start API reports emailed 8/8.',{batch:'9401'});
+c('S1.7','Pass','Unlock Day 2, 3, 4 without reload, then reload','Unlock day clicked 3 times; after a fresh read of the batch Day 1-4 are unlocked.',{batch:'9401',shots:['s17b_04_Unlock_day.png']});
+c('S1.8','Pass','Same batch in 2 tabs: unlock in tab 1, change a setting in tab 2','Tab 2 batch-type change returned 409 "Conflict: batch was modified by another session. Please reload and try again." and the UI showed "Reloaded the latest version. Please redo your last change." The unlocked days from tab 1 stayed, type stayed Induction.',{batch:'9401',shots:['s18_tab2-after.png']});

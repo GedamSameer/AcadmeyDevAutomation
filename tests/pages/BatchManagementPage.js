@@ -147,13 +147,12 @@ class BatchManagementPage extends BasePage {
       .toBeVisible({ timeout: TIMEOUTS.LIST });
     await start.click();
 
-    // Confirmation dialog, if there is one — the confirm button usually repeats the verb.
-    const confirm = this.page
-      .getByRole('button', { name: /^\s*(Start batch|Start|Confirm|Yes)\s*$/i })
-      .last();
-    if (await confirm.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await confirm.click();
-    }
+    // Two-step "Start Batch" wizard: review the roster, then launch & confirm.
+    const wizard = this.page.getByRole('dialog', { name: /Start Batch/i });
+    await expect(wizard).toBeVisible({ timeout: TIMEOUTS.DIALOG });
+    await wizard.getByRole('button', { name: /Proceed to Launch/i }).click();
+    await wizard.getByRole('button', { name: /Confirm\s*&\s*Start Batch/i }).click();
+    await expect(wizard).toBeHidden({ timeout: TIMEOUTS.LIST });
 
     // The button only exists while the batch is Not Started, so it going away is the signal.
     await expect(start).toBeHidden({ timeout: TIMEOUTS.LIST });

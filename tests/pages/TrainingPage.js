@@ -14,7 +14,8 @@ class TrainingPage extends BasePage {
     this.verifyAndStart = page.getByRole('button', { name: 'Verify & start training' });
     this.continueTraining = page.getByRole('link', { name: /Continue Training/i }).first();
     // The daily check-in popup. Traya shows it as soon as the trainee lands in the workspace.
-    this.checkInRemark = page.locator("//textarea[@id='checkin-remark']");
+    // Now a "What are you planning to do today?" textbox (the old #checkin-remark id is gone).
+    this.checkInRemark = page.getByRole('textbox', { name: /what are you planning to do today/i });
     this.checkInAndStart = page.getByRole('button', { name: /^\s*Check in (&|and) start (the )?day\s*$/i });
     // The Day 1 "Profiling" questionnaire: numbered questions ("1. Employee ID"), each a
     // free-text box or a row of choice buttons, and one Submit at the bottom. The boxes

@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path');const {test}=require('@playwright/test');
+const AUTH=path.join(__dirname,'..','..','test-data','.auth','refadmin1.json');const OUT=path.join(__dirname,'..','..','test-data','refresher','p2');
+test('cms explore',async({browser})=>{test.setTimeout(150000);fs.mkdirSync(OUT,{recursive:true});
+ const ctx=await browser.newContext({storageState:AUTH,viewport:{width:1500,height:1000}});const page=await ctx.newPage();
+ const net=[];page.on('request',r=>{if(/\/api\//.test(r.url())&&r.method()!=='GET')net.push([r.method(),r.url(),(r.postData()||'').slice(0,300)]);});
+ await page.goto('https://traya-academy.dev.hav-g.in/admin/cms');await page.waitForTimeout(3000);
+ const dump=async n=>{fs.writeFileSync(path.join(OUT,n+'.yml'),await page.locator('body').ariaSnapshot());await page.screenshot({path:path.join(OUT,n+'.png')});};
+ await page.getByRole('button',{name:'Expand Online'}).click();await page.waitForTimeout(600);
+ await page.getByRole('button',{name:'Open Probeg'}).click();await page.waitForTimeout(1500);await dump('cms2');
+ const card=page.getByText('QA - Refresher Probeg').first();console.log('cards',await card.count());
+ await card.dblclick().catch(async()=>{await card.click();});await page.waitForTimeout(2000);await dump('cms3');
+ fs.writeFileSync(path.join(OUT,'cms_net.json'),JSON.stringify(net));
+});

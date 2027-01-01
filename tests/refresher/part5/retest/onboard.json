@@ -1,0 +1,56 @@
+{
+ "status": 200,
+ "res": {
+  "summary": {
+   "created": 3,
+   "existing": 0,
+   "failed": 0,
+   "warnings": 0,
+   "skipped": 0
+  },
+  "report": [
+   {
+    "partnerEmail": "qart576462trba@partner.traya.health",
+    "accountEmail": "qart576462trba@partner.traya.health",
+    "account": "created",
+    "onboarded": "created",
+    "reason": null,
+    "warning": null,
+    "batchAssigned": true,
+    "batchId": "batch-322f9daf",
+    "traineeId": null,
+    "fromBatchId": null,
+    "qaOutcomeCleared": false,
+    "clearedRecertRounds": 0
+   },
+   {
+    "partnerEmail": "qart533845trba@partner.traya.health",
+    "accountEmail": "qart533845trba@partner.traya.health",
+    "account": "created",
+    "onboarded": "created",
+    "reason": null,
+    "warning": null,
+    "batchAssigned": true,
+    "batchId": "batch-322f9daf",
+    "traineeId": null,
+    "fromBatchId": null,
+    "qaOutcomeCleared": false,
+    "clearedRecertRounds": 0
+   },
+   {
+    "partnerEmail": "qart531056trba@partner.traya.health",
+    "accountEmail": "qart531056trba@partner.traya.health",
+    "account": "created",
+    "onboarded": "created",
+    "reason": null,
+    "warning": null,
+    "batchAssigned": true,
+    "batchId": "batch-322f9daf",
+    "traineeId": null,
+    "fromBatchId": null,
+    "qaOutcomeCleared": false,
+    "clearedRecertRounds": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "role": "TRN2",
+  "detail": 200,
+  "detailEmail": true,
+  "detailPhone": true,
+  "search": 200,
+  "searchRows": 13,
+  "searchWithPhone": 6,
+  "searchBatches": [
+   "Traya Bangalore Offline 9203",
+   "Traya Bangalore Offline 9204",
+   "Traya Bangalore Offline 9205",
+   "Traya Bangalore Offline 9206"
+  ],
+  "members": 403,
+  "at": "2026-12-14T05:27:08.205Z"
+ },
+ {
+  "role": "QA2",
+  "detail": 200,
+  "detailEmail": true,
+  "detailPhone": true,
+  "search": 200,
+  "searchRows": 13,
+  "searchWithPhone": 6,
+  "searchBatches": [
+   "Traya Bangalore Offline 9203",
+   "Traya Bangalore Offline 9204",
+   "Traya Bangalore Offline 9205",
+   "Traya Bangalore Offline 9206"
+  ],
+  "members": 200,
+  "at": "2026-12-14T05:27:08.450Z"
+ },
+ {
+  "role": "ONB",
+  "detail": 200,
+  "detailEmail": true,
+  "detailPhone": true,
+  "search": 200,
+  "searchRows": 13,
+  "searchWithPhone": 6,
+  "searchBatches": [
+   "Traya Bangalore Offline 9203",
+   "Traya Bangalore Offline 9204",
+   "Traya Bangalore Offline 9205",
+   "Traya Bangalore Offline 9206"
+  ],
+  "members": 200,
+  "at": "2026-12-14T05:27:09.422Z"
+ },
+ {
+  "role": "TRAINEE",
+  "detail": 403,
+  "detailEmail": false,
+  "detailPhone": false,
+  "search": 403,
+  "searchRows": 0,
+  "searchWithPhone": 0,
+  "searchBatches": [],
+  "members": 403,
+  "at": "2026-12-14T05:27:10.246Z"
+ }
+]

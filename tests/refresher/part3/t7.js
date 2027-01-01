@@ -1,0 +1,1 @@
+const L=require('./lib3');(async()=>{await L.init(['ADM']);const b=await L.H.batch('batch-3fe8ad83');for(const [k,a] of Object.entries(b.qaAssignments||{}))console.log(k,a.assignedQas.map(x=>x.email).join(','),'slots',a.slots.length,a.slots.map(s=>s.traineeName+' '+s.startTime+'-'+s.endTime).join(' | '));})();

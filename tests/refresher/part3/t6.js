@@ -1,0 +1,2 @@
+const L=require('./lib3');(async()=>{await L.init(['ADM']);const b=await L.H.batch('batch-698e4065');console.log(b.status,Array.isArray(b.unlockedSessions),Object.keys(b.unlockedSessions).filter(k=>/recert/.test(k)),JSON.stringify(b.unlockedSessions['recert-day']));
+const l=(await L.H.batchList()).find(x=>x.id==='batch-698e4065');console.log(l.status,Object.keys(l.unlockedSessions||{}).length);})();

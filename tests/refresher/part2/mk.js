@@ -1,0 +1,10 @@
+const L=require('./lib2');
+(async()=>{await L.init();
+ const [no,type,n,track]=[process.argv[2],process.argv[3]||'induction',+process.argv[4]||2,process.argv[5]||'cms-mxfniss1-t5n6m'];
+ const ps=Array.from({length:n},(_,i)=>L.newPerson('B'+no));
+ const rows=ps.map(L.rowOf);const h=L.header(no,track,type);
+ let v=await L.api('ONB','POST','/api/bulk-data/validate',{rows,header:h,codes:{partnerCode:'TR',cityCode:'BA',house:'Outsource'}},'mk-validate');
+ console.log('validate',v.status,JSON.stringify(v.j&&v.j.issues).slice(0,500));
+ let o=await L.api('ONB','POST','/api/bulk-data/onboard',{rows,header:h,allowExistingBatch:false,asJob:false},'mk-onboard');
+ console.log('onboard',o.status,JSON.stringify(o.j).slice(0,800));
+})();

@@ -1,0 +1,42 @@
+{
+ "r25": {
+  "usage": [
+   200,
+   "{\"usedBy\":15,\"trainings\":[{\"id\":\"33a7de83-4b65-4d2d-bbea-490049e8b483\",\"title\":\"QA-P4 RT upload check\",\"status\":\"draft\"},{\"id\":\"007a8dbd-fd74-49e3-911c-9fcc5b021dd9\",\"title\":\"QA-P4 RT cohort lock check\",\"status\":\"draft\"},{\"id\":\"673af83a-5859-4a44-bb93-a683a4ec3a6d\",\"title\":\"QA-P4 R4 Publish dialog ("
+  ],
+  "noConfirm": [
+   409,
+   "{\"error\":\"This cohort is used by 15 refresher(s). Existing assignments stay; confirm to save.\",\"type\":\"ApiException\",\"detail\":\"This cohort is used by 15 refresher(s). Existing assignments stay; confirm to save.\",\"usedBy\":15,\"code\":\"COHORT_IN_USE\",\"trainings\":[{\"id\":\"33a7de83-4b65-4d2d-bbea-490049e8b"
+  ],
+  "confirm": [
+   200,
+   "",
+   "{\"cohort\":{\"tenantId\":\"traya\",\"id\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"name\":\"QA-P4 Cohort Mumbai\",\"nameKey\":\"qa p4 "
+  ],
+  "restore": 200
+ },
+ "r42": {
+  "assignees": 4,
+  "beforeEmail": [
+   "failed:broker_rejected",
+   "failed:broker_rejected",
+   "failed:broker_rejected",
+   "failed:broker_rejected"
+  ],
+  "unpublish": [
+   200,
+   "{\"training\":{\"tenantId\":\"traya\",\"id\":\"1ffb5609-bb85-4b8d-89f3-f3291585f520\",\"version\":8,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\""
+  ],
+  "publish1": [
+   200,
+   "{\"training\":{\"tenantId\":\"traya\",\"id\":\"1ffb5609-bb85-4b8d-89f3-f3291585f520\",\"version\":9,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"QA-P4 Coach r"
+  ],
+  "afterEmail": [
+   "failed:broker_rejected:publish_error sentAt=null",
+   "failed:broker_rejected:publish_error sentAt=null",
+   "failed:broker_rejected:publish_error sentAt=null",
+   "failed:broker_rejected:publish_error sentAt=null"
+  ],
+  "status": "published"
+ }
+}

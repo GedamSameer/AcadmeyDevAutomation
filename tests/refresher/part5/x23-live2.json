@@ -1,0 +1,52 @@
+[
+ {
+  "step": "ADM creates review call for QA-EVIL-CC A 9185 trainee",
+  "status": 201,
+  "mid": "bbb8ce92-b697-4ede-88a8-61f548ec00ab",
+  "resp": "{\"meetingId\":\"bbb8ce92-b697-4ede-88a8-61f548ec00ab\",\"joinPath\":\"/meet/bbb8ce92-b697-4ede-88a8-61f548ec00ab\",\"traineeName\":\"QA Bulk Mumbai 202\",\"scheduledMeeting"
+ },
+ {
+  "step": "ADM (host) token",
+  "status": 200
+ },
+ {
+  "x": "X2",
+  "role": "QA2",
+  "account": "refresherqa2@traya.health",
+  "token": "403 {\"error\":\"You are not a participant in this call.\"}",
+  "submit": 409,
+  "resp": "{\"error\":\"A certification form result is taken only on the trainee's certification or recertification meeting.\"}",
+  "before": 0,
+  "after": 0,
+  "at": "2026-12-14T05:26:46.603Z",
+  "newSub": null
+ },
+ {
+  "x": "X2",
+  "role": "ONB",
+  "account": "refresheronboarding@traya.health",
+  "token": "403 {\"error\":\"You are not a participant in this call.\"}",
+  "submit": 403,
+  "resp": "{\"error\":\"Your role can't record QA results.\"}",
+  "before": 0,
+  "after": 0,
+  "at": "2026-12-14T05:26:47.924Z",
+  "newSub": null
+ },
+ {
+  "x": "X2",
+  "role": "TRN2",
+  "account": "refreshertrainer2@traya.health",
+  "token": "403 {\"error\":\"You are not a participant in this call.\"}",
+  "submit": 409,
+  "resp": "{\"error\":\"A certification form result is taken only on the trainee's certification or recertification meeting.\"}",
+  "before": 0,
+  "after": 0,
+  "at": "2026-12-14T05:26:49.303Z",
+  "newSub": null
+ },
+ {
+  "step": "ADM ends call",
+  "status": 200
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "step": "before",
+  "name": "QA Bulk Mumbai 202",
+  "spokenTest": null,
+  "completedSessions": 0
+ },
+ {
+  "step": "QA2 PUT name change",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "at": "2026-12-14T05:24:25.165Z",
+  "nameAfter": "QA Bulk Mumbai 202",
+  "spokenAfter": null,
+  "persisted": false
+ },
+ {
+  "step": "ONB PUT name change",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "at": "2026-12-14T05:24:25.630Z",
+  "nameAfter": "QA Bulk Mumbai 202",
+  "spokenAfter": null,
+  "persisted": false
+ }
+]

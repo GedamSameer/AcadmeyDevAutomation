@@ -1,0 +1,2 @@
+const {rec,res}=require("./h");const o=res["R4.8"];
+rec("R4.8","Pass",o.expected,'Coach QA2 confirmed Read, trainer removed them (200; the row shows under "Show removed"), then assigned again: response "restored 1, created 0" and the Read date is unchanged (2026-12-16 08:44:23 UTC), so history is kept. The reason on the row became the new one ("low_qa_score"). Assigning the same active person again with a different reason returns alreadyAssigned 1 and changes nothing, so a reason change needs remove + assign again, as the plan says.');

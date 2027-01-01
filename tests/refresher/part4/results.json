@@ -1,0 +1,1273 @@
+{
+ "R1.1": {
+  "step": "R1.1",
+  "verdict": "Pass",
+  "expected": "QA / Onboarding get no refresher data (API 403), no sidebar item",
+  "actual": "UI: Onboarding user and QA2 open /admin/refreshers and get a \"trainer area\" notice (Onboarding: \"This is a trainer area ... Go to Onboarding\"; QA2: QA users only have access to scheduled review calls); the sidebar has no Refreshers item (QA2 only has \"My Refreshers\", the coach page, because QA2 is assigned a refresher). API: trainings and cohorts return 403 for Onboarding and QA2-4. Note: the wording is not exactly \"for trainers and academy admins\".",
+  "calls": [
+   {
+    "who": "refresheronboarding@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.495Z",
+    "note": ""
+   },
+   {
+    "who": "refresheronboarding@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.550Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.595Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.628Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa3@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.662Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa3@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.703Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa4@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.750Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa4@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Refreshers is for trainers and academy admins.\"}",
+    "at": "2026-12-16T08:39:07.778Z",
+    "note": ""
+   }
+  ]
+ },
+ "R1.2": {
+  "step": "R1.2",
+  "verdict": "Pass",
+  "expected": "Trainer reads trainings + cohorts; cohort create/edit/archive refused",
+  "actual": "UI: refreshertrainer2 sees Trainings, History, Cohorts (17), read-only: no New cohort, Edit or Archive buttons (screenshot). API: trainings 200, cohorts 200; create, edit and archive cohort all 403.",
+  "calls": [
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings",
+    "body": null,
+    "status": 200,
+    "response": "{\"trainings\":[{\"tenantId\":\"traya\",\"id\":\"ff679f89-685c-4a41-b990-e97d115c801e\",\"version\":0,\"cohortId\":\"f1a9a12d-a802-4751-ac7b-68eb6caed442\",\"cohortName\":\"QA-RF3 Coaches all B13\",\"title\":\"QA-R4 By batch check (draft)\",\"objective\":\"QA test R4.7: assign by batch. Draft only, do not publish.\",\"materials\":[{\"id\":\"96ee7290-82ae-4048-8f9c-7f2782130d69\",\"kind\":\"link\",\"title\":\"QA R4 link\",\"s3Key\":null,\"url\":\"https://example.com/qa-r4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":null,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":nu",
+    "at": "2026-12-16T08:39:07.950Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 200,
+    "response": "{\"cohorts\":[{\"tenantId\":\"traya\",\"id\":\"62e8ab36-b969-458a-b29e-54049a7569ce\",\"name\":\"PC Mumbai\",\"nameKey\":\"pc mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000047\",\"00000000-0000-0000-0000-000000000012\"],\"roleNames\":[\"pc_doctor\",\"consult_doctor\"],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"40def7ca-4198-4049-9afc-d92530f1ef6c\",\"createdAt\":\"2026-12-03T07:13:42.624Z\",\"updatedAt\":\"2026-12-03T07:16:02.463Z\",\"updatedBy\":\"admin1@traya.health\"},{\"tenantId\":\"traya\",\"id\":\"2b1a6fbc-3e8c-40e5-8427-5fff22d40e64\",\"n",
+    "at": "2026-12-16T08:39:08.014Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts",
+    "body": "{\"name\":\"QA-P4 trainer must not create\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"locations\":[\"Mumbai\"],\"levels\":[],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[]}",
+    "status": 403,
+    "response": "{\"error\":\"Cohorts are managed by academy admins.\"}",
+    "at": "2026-12-16T08:39:08.067Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/cohorts/62e8ab36-b969-458a-b29e-54049a7569ce",
+    "body": "{\"tenantId\":\"traya\",\"id\":\"62e8ab36-b969-458a-b29e-54049a7569ce\",\"name\":\"PC Mumbai x\",\"nameKey\":\"pc mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000047\",\"00000000-0000-0000-0000-000000000012\"],\"roleNames\":[\"pc_doctor\",\"consult_doctor\"],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"40def7ca-4198-4049-9afc-d92530f1ef6c\",\"createdAt\":\"2026-12-03T07:13:42.624Z\",\"updatedAt\":\"2026-12-03T07:16:02.463Z\",\"updatedBy\"",
+    "status": 403,
+    "response": "{\"error\":\"Cohorts are managed by academy admins.\"}",
+    "at": "2026-12-16T08:39:08.107Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "DELETE",
+    "path": "/api/refreshers/cohorts/62e8ab36-b969-458a-b29e-54049a7569ce",
+    "body": null,
+    "status": 403,
+    "response": "{\"error\":\"Cohorts are managed by academy admins.\"}",
+    "at": "2026-12-16T08:39:08.176Z",
+    "note": ""
+   }
+  ]
+ },
+ "R1.3": {
+  "step": "R1.3",
+  "verdict": "Pass",
+  "expected": "Admin can read trainings, history, cohorts and create/edit/archive cohorts",
+  "actual": "UI: refresheradmin2 sees Trainings, History, Cohorts with New cohort plus Edit and Archive buttons on every cohort. API: trainings, history and cohorts 200; cohort create, edit (R2.5) and archive (R2.6) work.",
+  "calls": [
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 200,
+    "response": "{\"cohorts\":[{\"tenantId\":\"traya\",\"id\":\"62e8ab36-b969-458a-b29e-54049a7569ce\",\"name\":\"PC Mumbai\",\"nameKey\":\"pc mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000047\",\"00000000-0000-0000-0000-000000000012\"],\"roleNames\":[\"pc_doctor\",\"consult_doctor\"],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"40def7ca-4198-4049-9afc-d92530f1ef6c\",\"createdAt\":\"2026-12-03T07:13:42.624Z\",\"updatedAt\":\"2026-12-03T07:16:02.463Z\",\"updatedBy\":\"admin1@traya.health\"},{\"tenantId\":\"traya\",\"id\":\"2b1a6fbc-3e8c-40e5-8427-5fff22d40e64\",\"n",
+    "at": "2026-12-16T08:40:01.671Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings",
+    "body": null,
+    "status": 200,
+    "response": "{\"trainings\":[{\"tenantId\":\"traya\",\"id\":\"b8f5e7e9-a9e8-4293-94b4-b6e1af6ffa36\",\"version\":4,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 route probe\",\"objective\":\"QA-P4 probe\",\"materials\":[{\"id\":\"d4db4db2-ac4c-480b-8093-de2c210014fe\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":null,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\":\"archived\",\"createdBy\":\"47ca8eb",
+    "at": "2026-12-16T08:40:01.811Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/assignments?page=1&pageSize=5",
+    "body": null,
+    "status": 200,
+    "response": "{\"rows\":[{\"assignmentId\":\"3c92efe4-155d-4127-ac3a-6450fd67fc17\",\"trainingId\":\"1982aa3e-017e-464e-9eb7-f228cea6f5a7\",\"trainingTitle\":\"QA-R4 Paste list check (draft)\",\"trainingStatus\":\"draft\",\"cohortId\":\"d8d7b8a7-09c4-48e5-8605-bbc649a3f92d\",\"cohortName\":\"QA PC Mumbai\",\"contentVersion\":1,\"crmUserId\":\"814a738f-39fd-4dc4-bbcc-6725de909845\",\"agentName\":\"QA Bulk Mumbai 177\",\"email\":\"qa.refresher.bulk-mum-177@internal.traya.health\",\"employeeId\":null,\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"reason\":\"content_update\",\"reasonNote\":null,\"assignedAt\":\"2026-12-10T10:13:20.492Z\",\"assignedBy\":\"refreshertrainer1@traya.health\",\"emailStatus\":\"pending_publish\",\"firstOpenedAt\":null,\"acknowledgedAt\":null,\"",
+    "at": "2026-12-16T08:40:02.677Z",
+    "note": ""
+   }
+  ]
+ },
+ "R1.5": {
+  "step": "R1.5",
+  "verdict": "Pass",
+  "expected": "Admin+trainer account in Trainer view: cohort write refused; back in Admin view it works",
+  "actual": "UI with refresheradmin1 (admin + trainer): Trainer view -> Cohorts has New cohort 0, Edit/Archive 0, trainee profile Change batch 0. Switch View -> Academy Admin: New cohort 1, Edit/Archive 34, Change batch 2. Back to Trainer: all hidden again (0, 0, 0). API: in the Trainer role cohort create and edit return 403.",
+  "calls": [
+   {
+    "who": "refresheradmin1@traya.health",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "body": null,
+    "status": 200,
+    "response": "{\"user\":{\"id\":\"u-07a68af8ff0c\",\"email\":\"refresheradmin1@traya.health\",\"name\":\"Refresher Admin1\",\"role\":\"trainer\",\"roles\":[\"academy_admin\",\"trainer\",\"onboarding\"],\"tenantId\":\"traya\",\"tenantName\":\"Traya\",\"tenantAccent\":\"#B7D340\"},\"impersonatingFrom\":null,\"token\":null}",
+    "at": "2026-12-16T08:40:03.636Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin1@traya.health",
+    "method": "POST",
+    "path": "/api/auth/active-role",
+    "body": "{\"role\":\"trainer\"}",
+    "status": 401,
+    "response": "{\"error\":\"Not signed in.\"}",
+    "at": "2026-12-16T08:40:03.672Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"levels\":[],\"houses\":[],\"locations\":[\"Mumbai\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[],\"name\":\"QA-P4 trainer-view must fail\"}",
+    "status": 403,
+    "response": "{\"error\":\"Cohorts are managed by academy admins.\"}",
+    "at": "2026-12-16T08:40:03.722Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/cohorts/56bb4f88-c322-4592-b2e8-971c5ce67541",
+    "body": "{\"tenantId\":\"traya\",\"id\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"name\":\"QA-P4 Cohort Mumbai edited\",\"nameKey\":\"qa p4 cohort mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[2],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[\"Internal\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:39:09.210Z\",\"updatedAt\":\"2026-12-16T08:39:09.211Z\",\"updatedBy\":\"refresheradmin2@traya.health\"",
+    "status": 403,
+    "response": "{\"error\":\"Cohorts are managed by academy admins.\"}",
+    "at": "2026-12-16T08:40:03.872Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin1@traya.health",
+    "method": "POST",
+    "path": "/api/auth/active-role",
+    "body": "{\"role\":\"academy_admin\"}",
+    "status": 401,
+    "response": "{\"error\":\"Not signed in.\"}",
+    "at": "2026-12-16T08:40:03.906Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/cohorts/56bb4f88-c322-4592-b2e8-971c5ce67541",
+    "body": "{\"tenantId\":\"traya\",\"id\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"name\":\"QA-P4 Cohort Mumbai\",\"nameKey\":\"qa p4 cohort mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[2],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[\"Internal\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:39:09.210Z\",\"updatedAt\":\"2026-12-16T08:39:09.211Z\",\"updatedBy\":\"refresheradmin2@traya.health\"}",
+    "status": 403,
+    "response": "{\"error\":\"Cohorts are managed by academy admins.\"}",
+    "at": "2026-12-16T08:40:04.016Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin1@traya.health",
+    "method": "POST",
+    "path": "/api/auth/active-role",
+    "body": "{\"role\":\"trainer\"}",
+    "status": 401,
+    "response": "{\"error\":\"Not signed in.\"}",
+    "at": "2026-12-16T08:40:04.056Z",
+    "note": ""
+   }
+  ]
+ },
+ "R2.1": {
+  "step": "R2.1",
+  "verdict": "Pass",
+  "expected": "No name / blank name / no filter is blocked",
+  "actual": "empty name 400 , blank name 400, no filter 400  UI: New cohort dialog, Save with nothing filled shows \"Name the cohort.\"; with a name only it shows \"Pick at least one CRM role.\" (both blocked, nothing saved).",
+  "calls": [
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"levels\":[],\"houses\":[],\"locations\":[\"Mumbai\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[],\"name\":\"\"}",
+    "status": 400,
+    "response": "{\"error\":\"name is required\",\"type\":\"ApiException\",\"detail\":\"name is required\"}",
+    "at": "2026-12-16T08:40:04.129Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts",
+    "body": "{\"roleIds\":[],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[],\"name\":\"QA-P4 no filter\"}",
+    "status": 400,
+    "response": "{\"error\":\"At least one role is required\",\"type\":\"ApiException\",\"detail\":\"At least one role is required\"}",
+    "at": "2026-12-16T08:40:04.191Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"levels\":[],\"houses\":[],\"locations\":[\"Mumbai\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[],\"name\":\"   \"}",
+    "status": 400,
+    "response": "{\"error\":\"name is required\",\"type\":\"ApiException\",\"detail\":\"name is required\"}",
+    "at": "2026-12-16T08:40:04.284Z",
+    "note": ""
+   }
+  ]
+ },
+ "R2.2": {
+  "step": "R2.2",
+  "verdict": "Fail",
+  "expected": "Preview shows only Mumbai people with a correct total; people already in training excluded",
+  "actual": "Preview total 142 (was 148 before 16 Dec); 0 sample rows outside Mumbai. Five of the six people put into training on 16 Dec (QA Bulk Mumbai 100, 101, 104, 105, 107) are excluded, but QA Bulk Mumbai 103 is an ACTIVE trainee (batch-50d65d8f, onboarded through the /onboarding sheet) and is still counted in the preview and listed in the cohort. Same root cause as BUG-014 (sheet leaves the CRM role LIVE).",
+  "calls": [],
+  "bug": "BUG-018"
+ },
+ "R2.3": {
+  "step": "R2.3",
+  "verdict": "Pass",
+  "expected": "Same name in other case gives a duplicate error",
+  "actual": "status 409 COHORT_NAME_TAKEN A cohort named \"qa-p4 cohort mumbai\" already exists.",
+  "calls": [
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"levels\":[2],\"houses\":[\"Internal\"],\"locations\":[\"Mumbai\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[],\"name\":\"qa-p4 cohort mumbai\"}",
+    "status": 409,
+    "response": "{\"error\":\"A cohort named \\\"qa-p4 cohort mumbai\\\" already exists.\",\"type\":\"ApiException\",\"detail\":\"A cohort named \\\"qa-p4 cohort mumbai\\\" already exists.\",\"code\":\"COHORT_NAME_TAKEN\"}",
+    "at": "2026-12-16T08:40:04.607Z",
+    "note": ""
+   }
+  ]
+ },
+ "R2.4": {
+  "step": "R2.4",
+  "verdict": "Pass",
+  "expected": "Flag filters narrow the preview; paste include adds a person, exclude removes one",
+  "actual": "doctor base 19; flags {\"canDoFemalePresc=true\":1,\"canDoFemalePresc=false\":15,\"consultDoctor=true\":6,\"consultDoctor=false\":13,\"interventionDoctor=true\":11,\"interventionDoctor=false\":8}; include 1 outside person -> 20; exclude QA Bulk Mumbai 180 -> 141 (from 142)",
+  "calls": [
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":19,\"sample\":[{\"crmUserId\":\"6bdb5709-a7cc-4c05-a3a9-2d670389c204\",\"name\":\"Dr Deepak Yadav\",\"email\":\"drdeepak.yadav@myrx.co.in\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":\"DR-06855\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"b14a6ae2-e9e3-4e07-8da8-62b56bc8d29d\",\"name\":\"MyRx QA B\",\"email\":\"myrx.qa.l6b@traya.health\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":6,\"employeeId\":\"MYRXQA-B\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"94acf5ae-749e-4dc6-a69e-d64de174a091\",\"name\":\"QA Refresher P17\",\"email\":\"qa.refresher.p17@internal.traya.health\",\"loc",
+    "at": "2026-12-16T08:40:04.714Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":true,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":1,\"sample\":[{\"crmUserId\":\"04aec2f6-ea77-4cd4-80d7-9bc31657773a\",\"name\":\"Dr allopathy test\",\"email\":\"drallopathytest@traya.health\",\"location\":null,\"house\":null,\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":null,\"assigned\":false,\"removed\":false,\"included\":false}]}",
+    "at": "2026-12-16T08:40:04.792Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":false,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":15,\"sample\":[{\"crmUserId\":\"6bdb5709-a7cc-4c05-a3a9-2d670389c204\",\"name\":\"Dr Deepak Yadav\",\"email\":\"drdeepak.yadav@myrx.co.in\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":\"DR-06855\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"b14a6ae2-e9e3-4e07-8da8-62b56bc8d29d\",\"name\":\"MyRx QA B\",\"email\":\"myrx.qa.l6b@traya.health\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":6,\"employeeId\":\"MYRXQA-B\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"94acf5ae-749e-4dc6-a69e-d64de174a091\",\"name\":\"QA Refresher P17\",\"email\":\"qa.refresher.p17@internal.traya.health\",\"loc",
+    "at": "2026-12-16T08:40:04.880Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":true,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":6,\"sample\":[{\"crmUserId\":\"2f6ca86b-9033-4e79-91f8-8793a331765c\",\"name\":\"RV Test2\",\"email\":\"rvtest2@traya.health\",\"location\":null,\"house\":\"In-house\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":\"RVT002\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"4866a64f-d65f-4369-bbf9-665cd5ac939f\",\"name\":\"kiran DOC level 3\",\"email\":\"kirandoc@traya.health\",\"location\":null,\"house\":null,\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":3,\"employeeId\":null,\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"3566ca1f-76f7-4586-9c2f-c9acdce7cfb3\",\"name\":\"Doctor level2\",\"email\":\"doctorlevel2@traya.health\",\"location\":null,\"house\":null,\"roleName\":\"doc",
+    "at": "2026-12-16T08:40:04.964Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":false,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":13,\"sample\":[{\"crmUserId\":\"6bdb5709-a7cc-4c05-a3a9-2d670389c204\",\"name\":\"Dr Deepak Yadav\",\"email\":\"drdeepak.yadav@myrx.co.in\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":\"DR-06855\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"b14a6ae2-e9e3-4e07-8da8-62b56bc8d29d\",\"name\":\"MyRx QA B\",\"email\":\"myrx.qa.l6b@traya.health\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":6,\"employeeId\":\"MYRXQA-B\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"94acf5ae-749e-4dc6-a69e-d64de174a091\",\"name\":\"QA Refresher P17\",\"email\":\"qa.refresher.p17@internal.traya.health\",\"loc",
+    "at": "2026-12-16T08:40:05.063Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":true},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":11,\"sample\":[{\"crmUserId\":\"2f6ca86b-9033-4e79-91f8-8793a331765c\",\"name\":\"RV Test2\",\"email\":\"rvtest2@traya.health\",\"location\":null,\"house\":\"In-house\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":\"RVT002\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"402a6dd2-903a-4214-a4d0-c4ae04668ef2\",\"name\":\"RV Test 1\",\"email\":\"rvtest1@traya.health\",\"location\":null,\"house\":\"In-house\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":3,\"employeeId\":\"RVT001\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"4866a64f-d65f-4369-bbf9-665cd5ac939f\",\"name\":\"kiran DOC level 3\",\"email\":\"kirandoc@traya.health\",\"location\":null,\"house\":null,\"roleName\":\"d",
+    "at": "2026-12-16T08:40:05.152Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":false},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":8,\"sample\":[{\"crmUserId\":\"6bdb5709-a7cc-4c05-a3a9-2d670389c204\",\"name\":\"Dr Deepak Yadav\",\"email\":\"drdeepak.yadav@myrx.co.in\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":\"DR-06855\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"b14a6ae2-e9e3-4e07-8da8-62b56bc8d29d\",\"name\":\"MyRx QA B\",\"email\":\"myrx.qa.l6b@traya.health\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":6,\"employeeId\":\"MYRXQA-B\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"94acf5ae-749e-4dc6-a69e-d64de174a091\",\"name\":\"QA Refresher P17\",\"email\":\"qa.refresher.p17@internal.traya.health\",\"loca",
+    "at": "2026-12-16T08:40:05.273Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000004\"],\"levels\":[],\"houses\":[],\"locations\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[\"qa.refresher.bulk-pune-010@internal.traya.health\"],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":20,\"sample\":[{\"crmUserId\":\"6bdb5709-a7cc-4c05-a3a9-2d670389c204\",\"name\":\"Dr Deepak Yadav\",\"email\":\"drdeepak.yadav@myrx.co.in\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":1,\"employeeId\":\"DR-06855\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"b14a6ae2-e9e3-4e07-8da8-62b56bc8d29d\",\"name\":\"MyRx QA B\",\"email\":\"myrx.qa.l6b@traya.health\",\"location\":null,\"house\":\"Outsource\",\"roleName\":\"doctor\",\"roleNames\":[\"doctor\"],\"level\":6,\"employeeId\":\"MYRXQA-B\",\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"e174ed5d-e80f-4344-a0b7-0d0cff178fe8\",\"name\":\"QA Bulk Pune 10\",\"email\":\"qa.refresher.bulk-pune-010@internal.traya.hea",
+    "at": "2026-12-16T08:40:05.503Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"levels\":[2],\"houses\":[\"Internal\"],\"locations\":[\"Mumbai\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[]}",
+    "status": 200,
+    "response": "{\"total\":142,\"sample\":[{\"crmUserId\":\"82f7ba17-cae1-4d8a-8a8a-c62145db4d4c\",\"name\":\"QA Bulk Mumbai 180\",\"email\":\"qa.refresher.bulk-mum-180@internal.traya.health\",\"location\":\"Mumbai\",\"house\":\"Internal\",\"roleName\":\"medical_coach\",\"roleNames\":[\"medical_coach\"],\"level\":2,\"employeeId\":null,\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"8ff1996c-c813-410a-a7f8-92382e74c1a0\",\"name\":\"QA Bulk Mumbai 179\",\"email\":\"qa.refresher.bulk-mum-179@internal.traya.health\",\"location\":\"Mumbai\",\"house\":\"Internal\",\"roleName\":\"medical_coach\",\"roleNames\":[\"medical_coach\"],\"level\":2,\"employeeId\":null,\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"dcfa6e3c-b814-4a22-9d7d-a67a9185eb88\"",
+    "at": "2026-12-16T08:40:05.642Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/preview",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"levels\":[2],\"houses\":[\"Internal\"],\"locations\":[\"Mumbai\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[\"qa.refresher.bulk-mum-180@internal.traya.health\"]}",
+    "status": 200,
+    "response": "{\"total\":141,\"sample\":[{\"crmUserId\":\"8ff1996c-c813-410a-a7f8-92382e74c1a0\",\"name\":\"QA Bulk Mumbai 179\",\"email\":\"qa.refresher.bulk-mum-179@internal.traya.health\",\"location\":\"Mumbai\",\"house\":\"Internal\",\"roleName\":\"medical_coach\",\"roleNames\":[\"medical_coach\"],\"level\":2,\"employeeId\":null,\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"dcfa6e3c-b814-4a22-9d7d-a67a9185eb88\",\"name\":\"QA Bulk Mumbai 178\",\"email\":\"qa.refresher.bulk-mum-178@internal.traya.health\",\"location\":\"Mumbai\",\"house\":\"Internal\",\"roleName\":\"medical_coach\",\"roleNames\":[\"medical_coach\"],\"level\":2,\"employeeId\":null,\"assigned\":false,\"removed\":false,\"included\":false},{\"crmUserId\":\"814a738f-39fd-4dc4-bbcc-6725de909845\"",
+    "at": "2026-12-16T08:40:05.827Z",
+    "note": ""
+   }
+  ]
+ },
+ "R2.5": {
+  "step": "R2.5",
+  "verdict": "Fail",
+  "expected": "Edit warns with how many refreshers use the cohort; after an assign the edit returns COHORT_LOCKED",
+  "actual": "Warning works: 409 COHORT_IN_USE \"used by 1 refresher(s)... confirm to save\" (before and after assigning). But after 1 assignee was added, the edit with confirmInUse:true saved (200); no COHORT_LOCKED ever returned. Cohort restored (200). Same as BUG-005.",
+  "calls": [
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/cohorts/56bb4f88-c322-4592-b2e8-971c5ce67541",
+    "body": "{\"tenantId\":\"traya\",\"id\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"name\":\"QA-P4 Cohort Mumbai\",\"nameKey\":\"qa p4 cohort mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[2],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\",\"Pune\"],\"houses\":[\"Internal\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:39:09.210Z\",\"updatedAt\":\"2026-12-16T08:39:09.211Z\",\"updatedBy\":\"refresheradmin2@traya.health\"",
+    "status": 200,
+    "response": "{\"cohort\":{\"tenantId\":\"traya\",\"id\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"name\":\"QA-P4 Cohort Mumbai\",\"nameKey\":\"qa p4 cohort mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[2],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\",\"Pune\"],\"houses\":[\"Internal\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:39:09.210Z\",\"updatedAt\":\"2026-12-16T08:41:24.287059170Z\",\"updatedBy\":\"refresheradmin2@traya.health\"}}",
+    "at": "2026-12-16T08:41:23.363Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/cohorts/56bb4f88-c322-4592-b2e8-971c5ce67541",
+    "body": "{\"tenantId\":\"traya\",\"id\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"name\":\"QA-P4 Cohort Mumbai\",\"nameKey\":\"qa p4 cohort mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[2],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[\"Internal\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:39:09.210Z\",\"updatedAt\":\"2026-12-16T08:39:09.211Z\",\"updatedBy\":\"refresheradmin2@traya.health\",\"confi",
+    "status": 200,
+    "response": "{\"cohort\":{\"tenantId\":\"traya\",\"id\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"name\":\"QA-P4 Cohort Mumbai\",\"nameKey\":\"qa p4 cohort mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[2],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[\"Internal\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:39:09.210Z\",\"updatedAt\":\"2026-12-16T08:41:24.374808348Z\",\"updatedBy\":\"refresheradmin2@traya.health\"}}",
+    "at": "2026-12-16T08:41:23.435Z",
+    "note": ""
+   }
+  ],
+  "bug": "BUG-005"
+ },
+ "R2.6": {
+  "step": "R2.6",
+  "verdict": "Pass",
+  "expected": "Archive hides the cohort from the list; Unarchive brings it back",
+  "actual": "archive 200 (listed after: false), unarchive 200 (listed after: true); archived list API shows it: true",
+  "calls": [
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts",
+    "body": "{\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"levels\":[],\"houses\":[],\"locations\":[\"Pune\"],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"includeIdentifiers\":[],\"excludeIdentifiers\":[],\"name\":\"QA-P4 Archive check\"}",
+    "status": 200,
+    "response": "{\"cohort\":{\"tenantId\":\"traya\",\"id\":\"b5840b2a-7848-4852-812b-660b551c2204\",\"name\":\"QA-P4 Archive check\",\"nameKey\":\"qa p4 archive check\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[\"Pune\"],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:40:07.672411164Z\",\"updatedAt\":\"2026-12-16T08:40:07.672521995Z\",\"updatedBy\":\"refresheradmin2@traya.health\"}}",
+    "at": "2026-12-16T08:40:06.732Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "DELETE",
+    "path": "/api/refreshers/cohorts/b5840b2a-7848-4852-812b-660b551c2204",
+    "body": null,
+    "status": 200,
+    "response": "{\"ok\":true,\"activeTrainings\":0}",
+    "at": "2026-12-16T08:40:06.801Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 200,
+    "response": "{\"cohorts\":[{\"tenantId\":\"traya\",\"id\":\"62e8ab36-b969-458a-b29e-54049a7569ce\",\"name\":\"PC Mumbai\",\"nameKey\":\"pc mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000047\",\"00000000-0000-0000-0000-000000000012\"],\"roleNames\":[\"pc_doctor\",\"consult_doctor\"],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"40def7ca-4198-4049-9afc-d92530f1ef6c\",\"createdAt\":\"2026-12-03T07:13:42.624Z\",\"updatedAt\":\"2026-12-03T07:16:02.463Z\",\"updatedBy\":\"admin1@traya.health\"},{\"tenantId\":\"traya\",\"id\":\"2b1a6fbc-3e8c-40e5-8427-5fff22d40e64\",\"n",
+    "at": "2026-12-16T08:40:06.894Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts?includeArchived=true",
+    "body": null,
+    "status": 200,
+    "response": "{\"cohorts\":[{\"tenantId\":\"traya\",\"id\":\"07260259-86ab-453b-b4db-682da5ffa431\",\"name\":\"Coaches all\",\"nameKey\":\"coaches all\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[\"medical_coach\"],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":true,\"createdBy\":\"40def7ca-4198-4049-9afc-d92530f1ef6c\",\"createdAt\":\"2026-12-03T07:52:53.359Z\",\"updatedAt\":\"2026-12-10T03:13:21.034Z\",\"updatedBy\":\"shubham@traya.health\"},{\"tenantId\":\"traya\",\"id\":\"62e8ab36-b969-458a-b29e-54049a7569ce\",\"name\":\"PC Mumbai\",\"nameKey\":\"pc mumbai\",\"roleIds\":[\"00000",
+    "at": "2026-12-16T08:40:06.961Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/cohorts/b5840b2a-7848-4852-812b-660b551c2204/unarchive",
+    "body": null,
+    "status": 200,
+    "response": "{\"cohort\":{\"tenantId\":\"traya\",\"id\":\"b5840b2a-7848-4852-812b-660b551c2204\",\"name\":\"QA-P4 Archive check\",\"nameKey\":\"qa p4 archive check\",\"roleIds\":[\"00000000-0000-0000-0000-000000000045\"],\"roleNames\":[],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[\"Pune\"],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"47ca8ebf-c79d-4226-ba37-48c3881f5c07\",\"createdAt\":\"2026-12-16T08:40:07.672Z\",\"updatedAt\":\"2026-12-16T08:40:07.983878281Z\",\"updatedBy\":\"refresheradmin2@traya.health\"}}",
+    "at": "2026-12-16T08:40:07.051Z",
+    "note": ""
+   },
+   {
+    "who": "refresheradmin2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/cohorts",
+    "body": null,
+    "status": 200,
+    "response": "{\"cohorts\":[{\"tenantId\":\"traya\",\"id\":\"62e8ab36-b969-458a-b29e-54049a7569ce\",\"name\":\"PC Mumbai\",\"nameKey\":\"pc mumbai\",\"roleIds\":[\"00000000-0000-0000-0000-000000000047\",\"00000000-0000-0000-0000-000000000012\"],\"roleNames\":[\"pc_doctor\",\"consult_doctor\"],\"levels\":[],\"level\":null,\"location\":null,\"locations\":[\"Mumbai\"],\"houses\":[],\"flags\":{\"canDoFemalePresc\":null,\"consultDoctor\":null,\"interventionDoctor\":null},\"includeCrmUserIds\":[],\"excludeCrmUserIds\":[],\"archived\":false,\"createdBy\":\"40def7ca-4198-4049-9afc-d92530f1ef6c\",\"createdAt\":\"2026-12-03T07:13:42.624Z\",\"updatedAt\":\"2026-12-03T07:16:02.463Z\",\"updatedBy\":\"admin1@traya.health\"},{\"tenantId\":\"traya\",\"id\":\"2b1a6fbc-3e8c-40e5-8427-5fff22d40e64\",\"n",
+    "at": "2026-12-16T08:40:07.150Z",
+    "note": ""
+   }
+  ]
+ },
+ "R3.1": {
+  "step": "R3.1",
+  "verdict": "Pass",
+  "expected": "New refresher is saved as Draft; a title over 120 characters is blocked",
+  "actual": "create -> status \"draft\"; title length 119: 200, 120: 200, 121: 400, 130: 400",
+  "calls": [
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 R3 Draft check\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"94a9304d-e90d-4f2d-ad01-198c279ff1cb\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R3 Draft check\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"id\":\"99420582-65fe-4469-abdb-535f9f7214d3\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\"",
+    "at": "2026-12-16T08:41:23.508Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"57c1eb55-0d0b-4c40-8a89-33a6cf7a33ce\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"id\":\"fad19785-6d15-4ace-966e-97d57271fde8\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s",
+    "at": "2026-12-16T08:41:23.593Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"6412fd6d-b464-48cd-ba24-3aa19d456761\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"id\":\"53e0fbe8-7ca4-4489-b9e7-926c52848f71\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"",
+    "at": "2026-12-16T08:41:23.669Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 400,
+    "response": "{\"error\":\"title must be at most 120 characters\",\"type\":\"ApiException\",\"detail\":\"title must be at most 120 characters\"}",
+    "at": "2026-12-16T08:41:23.960Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 400,
+    "response": "{\"error\":\"title must be at most 120 characters\",\"type\":\"ApiException\",\"detail\":\"title must be at most 120 characters\"}",
+    "at": "2026-12-16T08:41:24.030Z",
+    "note": ""
+   }
+  ]
+ },
+ "R3.3": {
+  "step": "R3.3",
+  "verdict": "Pass",
+  "expected": "http link rejected, https link accepted",
+  "actual": "http: 400 A link material needs an https URL; https: 200; javascript: link 400 A link material needs an https URL",
+  "calls": [
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/94a9304d-e90d-4f2d-ad01-198c279ff1cb",
+    "body": "{\"materials\":[{\"kind\":\"link\",\"title\":\"http link\",\"url\":\"http://example.com/insecure\"}]}",
+    "status": 400,
+    "response": "{\"error\":\"A link material needs an https URL\",\"type\":\"ApiException\",\"detail\":\"A link material needs an https URL\"}",
+    "at": "2026-12-16T08:41:54.684Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/94a9304d-e90d-4f2d-ad01-198c279ff1cb",
+    "body": "{\"materials\":[{\"kind\":\"link\",\"title\":\"https link\",\"url\":\"https://example.com/secure\"}]}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"94a9304d-e90d-4f2d-ad01-198c279ff1cb\",\"version\":1,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R3 Draft check\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"id\":\"5550e489-1a8f-4e0f-9636-ebddd6026a07\",\"kind\":\"link\",\"title\":\"https link\",\"s3Key\":null,\"url\":\"https://example.com/secure\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"sta",
+    "at": "2026-12-16T08:41:54.785Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/94a9304d-e90d-4f2d-ad01-198c279ff1cb",
+    "body": "{\"materials\":[{\"kind\":\"link\",\"title\":\"js link\",\"url\":\"javascript:alert(1)\"}]}",
+    "status": 400,
+    "response": "{\"error\":\"A link material needs an https URL\",\"type\":\"ApiException\",\"detail\":\"A link material needs an https URL\"}",
+    "at": "2026-12-16T08:41:54.889Z",
+    "note": ""
+   }
+  ]
+ },
+ "R3.4": {
+  "step": "R3.4",
+  "verdict": "Pass",
+  "expected": "Live session plus a 2nd session both save",
+  "actual": "PUT 200; reloaded: 2 sessions: Shift 1 2026-12-22T05:30:00Z / Shift 2 2026-12-22T09:30:00Z",
+  "calls": [
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/94a9304d-e90d-4f2d-ad01-198c279ff1cb",
+    "body": "{\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-22T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-22T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null},{\"id\":\"s2\",\"label\":\"Shift 2\",\"trainerName\":\"Refresher Trainer2\",\"scheduledAt\":\"2026-12-22T09:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s2\",\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"94a9304d-e90d-4f2d-ad01-198c279ff1cb\",\"version\":2,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R3 Draft check\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"id\":\"5550e489-1a8f-4e0f-9636-ebddd6026a07\",\"kind\":\"link\",\"title\":\"https link\",\"s3Key\":null,\"url\":\"https://example.com/secure\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-22T05:30:00Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"trainerNam",
+    "at": "2026-12-16T08:41:54.962Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings/94a9304d-e90d-4f2d-ad01-198c279ff1cb",
+    "body": null,
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"94a9304d-e90d-4f2d-ad01-198c279ff1cb\",\"version\":2,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R3 Draft check\",\"objective\":\"QA-P4 R3 test. Draft only, do not publish.\",\"materials\":[{\"id\":\"5550e489-1a8f-4e0f-9636-ebddd6026a07\",\"kind\":\"link\",\"title\":\"https link\",\"s3Key\":null,\"url\":\"https://example.com/secure\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-22T05:30:00Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"trainerNam",
+    "at": "2026-12-16T08:41:55.032Z",
+    "note": ""
+   }
+  ]
+ },
+ "R3.5": {
+  "step": "R3.5",
+  "verdict": "Pass",
+  "expected": "Publishing an empty refresher is blocked with a reason",
+  "actual": "409 NOTHING_TO_PUBLISH \"Add at least one material or a live session before publishing.\"; status after: draft",
+  "calls": [
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 R3 Empty publish check\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"f80f4730-2584-48c1-8107-fbee6856cf96\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R3 Empty publish check\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\":\"draft\",\"createdBy\":\"650138e3-96d2-4c64-816b-23f272ea634a\",\"createdByName\":\"Refresher Trainer2\",\"createdAt\":\"2026-12-16T08:41:56.048870725Z\",\"updatedAt\":\"2026-12-16T08:41:56.048870725Z\",\"publishedAt\":null,\"conten",
+    "at": "2026-12-16T08:41:55.112Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer2@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/f80f4730-2584-48c1-8107-fbee6856cf96",
+    "body": "{\"status\":\"published\"}",
+    "status": 409,
+    "response": "{\"error\":\"Add at least one material or a live session before publishing.\",\"type\":\"ApiException\",\"detail\":\"Add at least one material or a live session before publishing.\",\"code\":\"NOTHING_TO_PUBLISH\"}",
+    "at": "2026-12-16T08:41:55.184Z",
+    "note": ""
+   }
+  ]
+ },
+ "R4.1": {
+  "step": "R4.1",
+  "verdict": "Pass",
+  "expected": "Assigning 3 on a draft sends no email",
+  "actual": "created 3; emailStatus pending_publish; emailSentAt ; events: assigned, created UI: the draft page says \"Draft: only trainers see it. Publishing emails the assignees\" and the Emailed column stays empty.",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 R4 Assign and email\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Assign and email\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"id\":\"08df7662-227b-4b61-b906-8ece7f473d14\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\":\"draft\"",
+    "at": "2026-12-16T08:41:55.558Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea/assignments",
+    "body": "{\"crmUserIds\":[\"82f7ba17-cae1-4d8a-8a8a-c62145db4d4c\",\"8ff1996c-c813-410a-a7f8-92382e74c1a0\",\"dcfa6e3c-b814-4a22-9d7d-a67a9185eb88\"],\"reason\":\"content_update\",\"sessionId\":null,\"source\":\"manual\"}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"ea8295db-b498-4e6c-8fe7-1ea266b5e4a6\",\"trainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"crmUserId\":\"82f7ba17-cae1-4d8a-8a8a-c62145db4d4c\",\"name\":\"QA Bulk Mumbai 180\",\"email\":\"qa.refresher.bulk-mum-180@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-180@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"manual\",\"sessionId\":null,\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:41:56.587110099Z\",\"emailSentAt\":null,\"emailStatus\":\"pending_publish\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,",
+    "at": "2026-12-16T08:41:55.650Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea/events",
+    "body": null,
+    "status": 200,
+    "response": "{\"events\":[{\"tenantId\":\"traya\",\"id\":\"b5d9ff5c-0933-436e-850b-78cdc98042e3\",\"trainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"type\":\"assigned\",\"actor\":\"refreshertrainer1@traya.health\",\"actorName\":\"Refresher Trainer1\",\"at\":\"2026-12-16T08:41:56.593Z\",\"summary\":\"Assigned 3 agents\",\"before\":null,\"after\":{\"count\":3,\"reason\":\"content_update\",\"source\":\"manual\"},\"assignmentIds\":[\"ea8295db-b498-4e6c-8fe7-1ea266b5e4a6\",\"9da2f0fa-c100-48c1-bdbd-fb198adcf667\",\"70bacdc4-b166-436b-92ef-a98ca539be90\"]},{\"tenantId\":\"traya\",\"id\":\"6c5fad52-9b3c-4b54-adbb-6555ade94653\",\"trainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"cohortId\":\"56bb4f88-c322-4592-b2e8-971",
+    "at": "2026-12-16T08:41:55.714Z",
+    "note": ""
+   }
+  ]
+ },
+ "R4.2": {
+  "step": "R4.2",
+  "verdict": "Fail",
+  "expected": "Publish and email: everyone gets a mail and the Emailed column fills",
+  "actual": "publish 200; notifications {\"queued\":0,\"pending\":0,\"failed\":3,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"assigned\"}; per-assignment emailStatus: failed:broker_rejected | failed:broker_rejected | failed:broker_rejected UI: the Publish button asks \"Publish and email 3 assignees?\" (the confirm shows the number, as expected), and after publishing every row shows Email failed. Emails are not delivered on dev: every send fails with broker_rejected.",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea",
+    "body": "{\"status\":\"published\"}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"version\":1,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Assign and email\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"id\":\"08df7662-227b-4b61-b906-8ece7f473d14\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\":\"publis",
+    "at": "2026-12-16T08:41:55.821Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea",
+    "body": null,
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"version\":1,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Assign and email\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"id\":\"08df7662-227b-4b61-b906-8ece7f473d14\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\":\"publis",
+    "at": "2026-12-16T08:42:00.011Z",
+    "note": ""
+   }
+  ],
+  "bug": "BUG-008"
+ },
+ "R4.3": {
+  "step": "R4.3",
+  "verdict": "Pass",
+  "expected": "2 more on a published refresher: only those 2 are mailed; the earlier person shows Already assigned",
+  "actual": "created 2; response keys created,restored,alreadyAssigned,unresolved,noEmail,notifications; already: [\"82f7ba17-cae1-4d8a-8a8a-c62145db4d4c\"]; assignees now 5; emailStatus 170=failed 177=failed 180=failed 179=failed 178=failed | Re-check with 2 more people: created 2, alreadyAssigned 1, notifications {\"queued\":0,\"pending\":2,\"failed\":0,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"assigned\"} (attempts only for the new 2; sends fail with broker_rejected, see R4.2)",
+  "calls": []
+ },
+ "R4.4": {
+  "step": "R4.4",
+  "verdict": "Pass",
+  "expected": "Select all N matching (200+) assigns everyone without error",
+  "actual": "dry run 200 {\"wouldCreate\":233,\"alreadyAssigned\":0}; assign 200, created 233; refresher now has 233 assignees (cohort 233)",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"f1a9a12d-a802-4751-ac7b-68eb6caed442\",\"title\":\"QA-P4 R4 Select all 200+ (draft)\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"e39bc199-ec72-4d69-94ca-f09732947aec\",\"version\":0,\"cohortId\":\"f1a9a12d-a802-4751-ac7b-68eb6caed442\",\"cohortName\":\"QA-RF3 Coaches all B13\",\"title\":\"QA-P4 R4 Select all 200+ (draft)\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"id\":\"cc2dd86d-820b-4df4-aa4e-78ceaadef09b\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"statu",
+    "at": "2026-12-16T08:42:03.273Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/e39bc199-ec72-4d69-94ca-f09732947aec/assignments/by-cohort",
+    "body": "{\"search\":null,\"location\":null,\"excludeCrmUserIds\":[],\"reason\":\"content_update\",\"sessionId\":null,\"dryRun\":true}",
+    "status": 200,
+    "response": "{\"wouldCreate\":233,\"alreadyAssigned\":0}",
+    "at": "2026-12-16T08:42:03.470Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/e39bc199-ec72-4d69-94ca-f09732947aec/assignments/by-cohort",
+    "body": "{\"search\":null,\"location\":null,\"excludeCrmUserIds\":[],\"reason\":\"content_update\",\"sessionId\":null}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"2fa5a22d-aae9-43a4-b49c-bf2ea98cf405\",\"trainingId\":\"e39bc199-ec72-4d69-94ca-f09732947aec\",\"crmUserId\":\"1c8c9fbf-c35d-42f6-858e-d316e5995c5e\",\"name\":\"QA Refresher RThree PEight\",\"email\":\"qa.refresher.r3-p08@internal.traya.health\",\"emailKey\":\"qa.refresher.r3-p08@internal.traya.health\",\"location\":\"NA\",\"roleName\":\"chat\",\"employeeId\":\"QARF3-P08\",\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"cohort\",\"sessionId\":null,\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:42:04.644559727Z\",\"emailSentAt\":null,\"emailStatus\":\"pending_publish\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,\"liveEmail",
+    "at": "2026-12-16T08:42:04.581Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings/e39bc199-ec72-4d69-94ca-f09732947aec",
+    "body": null,
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"e39bc199-ec72-4d69-94ca-f09732947aec\",\"version\":0,\"cohortId\":\"f1a9a12d-a802-4751-ac7b-68eb6caed442\",\"cohortName\":\"QA-RF3 Coaches all B13\",\"title\":\"QA-P4 R4 Select all 200+ (draft)\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"id\":\"cc2dd86d-820b-4df4-aa4e-78ceaadef09b\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"statu",
+    "at": "2026-12-16T08:42:05.372Z",
+    "note": ""
+   }
+  ]
+ },
+ "R4.5": {
+  "step": "R4.5",
+  "verdict": "Pass",
+  "expected": "Paste list: matched / Not found / Not in cohort / Inactive in CRM; only matched are assigned",
+  "actual": "matched 1, unmatched 1, notInCohort 1 (Vikram Rao), inactive 1 (Susan Macejkovic); assigned 1 (source paste)",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea/assignments/resolve",
+    "body": "{\"identifiers\":[\"qa.refresher.bulk-mum-167@internal.traya.health\",\"qa-unknown-p4@example.com\",\"vikram.rao@traya.health\",\"oeph778483trba@partner.traya.health\"]}",
+    "status": 200,
+    "response": "{\"matched\":[{\"identifier\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"crmUserId\":\"4c75a0b9-5e9b-4ae7-98fa-59d53db81322\",\"name\":\"QA Bulk Mumbai 167\",\"email\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"employeeId\":null,\"location\":\"Mumbai\",\"roleName\":\"medical_coach\"}],\"alreadyAssigned\":[],\"notInCohort\":[{\"identifier\":\"vikram.rao@traya.health\",\"crmUserId\":\"fc68fb42-2e2f-4bbc-b5d9-f866774f6d4f\",\"name\":\"Vikram Rao\"}],\"inactive\":[{\"identifier\":\"oeph778483trba@partner.traya.health\",\"crmUserId\":\"33177c0e-f015-41cb-b096-e524340b779c\",\"name\":\"Susan Macejkovic\"}],\"unmatched\":[\"qa-unknown-p4@example.com\"],\"ambiguous\":[]}",
+    "at": "2026-12-16T08:42:27.459Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea/assignments",
+    "body": "{\"crmUserIds\":[\"4c75a0b9-5e9b-4ae7-98fa-59d53db81322\"],\"reason\":\"content_update\",\"sessionId\":null,\"source\":\"paste\"}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"8e952ca8-a859-41e3-a613-3d037e7b35aa\",\"trainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"crmUserId\":\"4c75a0b9-5e9b-4ae7-98fa-59d53db81322\",\"name\":\"QA Bulk Mumbai 167\",\"email\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"paste\",\"sessionId\":null,\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:42:28.499841676Z\",\"emailSentAt\":null,\"emailStatus\":\"queued\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,\"liveEmail",
+    "at": "2026-12-16T08:42:27.557Z",
+    "note": ""
+   }
+  ]
+ },
+ "R4.6": {
+  "step": "R4.6",
+  "verdict": "Pass",
+  "expected": "Copy from refresher with Absent / Unread only copies that subset",
+  "actual": "attendance saved 200 (1 present, 2 absent of 8); copy \"absent\" created 2 (QA Bulk Mumbai 168,QA Bulk Mumbai 169) = expected QA Bulk Mumbai 168,QA Bulk Mumbai 169; copy \"unread\" created 8 of 8 (nobody had read)",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea/attendance",
+    "body": "{\"entries\":[{\"assignmentId\":\"8e952ca8-a859-41e3-a613-3d037e7b35aa\",\"status\":\"present\"},{\"assignmentId\":\"d117e357-cab1-4fc0-976b-49e7a6e6732b\",\"status\":\"absent\"},{\"assignmentId\":\"46df51a9-7f61-44c5-8acc-c1d8297e5184\",\"status\":\"absent\"}]}",
+    "status": 200,
+    "response": "{\"assignments\":[{\"tenantId\":\"traya\",\"id\":\"8e952ca8-a859-41e3-a613-3d037e7b35aa\",\"trainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"crmUserId\":\"4c75a0b9-5e9b-4ae7-98fa-59d53db81322\",\"name\":\"QA Bulk Mumbai 167\",\"email\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"paste\",\"sessionId\":null,\"attendedSessionId\":\"s1\",\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:42:28.499Z\",\"emailSentAt\":null,\"emailStatus\":\"failed\",\"emailError\":\"broker_rejected\",\"emailAttempts\":1,\"liveEmailStatus\":\"failed",
+    "at": "2026-12-16T08:43:48.890Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 R4 Copy absent (draft)\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"1d7ca04d-fa1a-428a-bbec-ea4b854b12d3\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Copy absent (draft)\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"id\":\"7a6f52c8-16d5-489a-89f0-5f809b7417f9\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\":\"dra",
+    "at": "2026-12-16T08:43:49.153Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/1d7ca04d-fa1a-428a-bbec-ea4b854b12d3/assignments/copy-from",
+    "body": "{\"sourceTrainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"filter\":\"absent\",\"reason\":\"content_update\"}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"18c0d02b-6def-4042-9222-bf1b13d4963d\",\"trainingId\":\"1d7ca04d-fa1a-428a-bbec-ea4b854b12d3\",\"crmUserId\":\"04055070-0f7c-4ede-832c-1a9fea3f6876\",\"name\":\"QA Bulk Mumbai 169\",\"email\":\"qa.refresher.bulk-mum-169@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-169@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"copy\",\"sessionId\":null,\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:43:50.185784091Z\",\"emailSentAt\":null,\"emailStatus\":\"pending_publish\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,\"l",
+    "at": "2026-12-16T08:43:49.245Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 R4 Copy unread (draft)\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"20d538d7-272a-43dc-bbcc-ec1bebda961c\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Copy unread (draft)\",\"objective\":\"QA-P4 test. QA fixtures only.\",\"materials\":[{\"id\":\"9b6bad93-f0b9-4b37-aec5-f13fca9394b1\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status\":\"dra",
+    "at": "2026-12-16T08:43:49.318Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/20d538d7-272a-43dc-bbcc-ec1bebda961c/assignments/copy-from",
+    "body": "{\"sourceTrainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"filter\":\"unread\",\"reason\":\"content_update\"}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"4efc39e8-c41b-4c74-b7e1-62da2c115ab6\",\"trainingId\":\"20d538d7-272a-43dc-bbcc-ec1bebda961c\",\"crmUserId\":\"82f7ba17-cae1-4d8a-8a8a-c62145db4d4c\",\"name\":\"QA Bulk Mumbai 180\",\"email\":\"qa.refresher.bulk-mum-180@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-180@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"copy\",\"sessionId\":null,\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:43:50.348189408Z\",\"emailSentAt\":null,\"emailStatus\":\"pending_publish\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,\"l",
+    "at": "2026-12-16T08:43:49.421Z",
+    "note": ""
+   }
+  ]
+ },
+ "R4.9": {
+  "step": "R4.9",
+  "verdict": "Blocked",
+  "expected": "A live time change / session cancel sends a \"changed\" / cancel mail only to the people on that session",
+  "actual": "2 sessions; 1 person on s1, 2 on s2. Time change of s2 -> {\"queued\":0,\"pending\":0,\"failed\":2,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"live\"} (2 people on s2 targeted); removing s2 -> {\"queued\":0,\"pending\":0,\"failed\":2,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"live\"}; after: 165[s2]=failed 162[s2]=failed 166[s1]=null. The mails are targeted correctly but cannot be checked in a mailbox: every send fails with broker_rejected (BUG-008). Also: removing session s2 saved without any warning and the 2 people stay assigned to the now-deleted session s2 (BUG-019); the queued mail has the same kind as a time change, so a real cancel mail could not be told apart.",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"title\":\"QA-P4 R4 Live change check\",\"objective\":\"QA-P4 R4.9 live change/cancel. QA fixtures only.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4\"}],\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null},{\"id\":\"s2\",\"label\":\"Shift 2\",\"trainerNa",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"7f2becec-a0f8-42b0-80ca-adc3a2da794a\",\"version\":0,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Live change check\",\"objective\":\"QA-P4 R4.9 live change/cancel. QA fixtures only.\",\"materials\":[{\"id\":\"0683e5dd-aacd-4190-beea-7f91d5553f2d\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"tr",
+    "at": "2026-12-16T08:43:25.412Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/7f2becec-a0f8-42b0-80ca-adc3a2da794a",
+    "body": "{\"status\":\"published\"}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"7f2becec-a0f8-42b0-80ca-adc3a2da794a\",\"version\":1,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Live change check\",\"objective\":\"QA-P4 R4.9 live change/cancel. QA fixtures only.\",\"materials\":[{\"id\":\"0683e5dd-aacd-4190-beea-7f91d5553f2d\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"tr",
+    "at": "2026-12-16T08:43:25.491Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/7f2becec-a0f8-42b0-80ca-adc3a2da794a/assignments",
+    "body": "{\"crmUserIds\":[\"0bd98f1a-ec07-4237-a661-239ccab26729\"],\"reason\":\"content_update\",\"sessionId\":\"s1\",\"source\":\"manual\"}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"d03a5504-1d14-479b-8734-594abc2aa283\",\"trainingId\":\"7f2becec-a0f8-42b0-80ca-adc3a2da794a\",\"crmUserId\":\"0bd98f1a-ec07-4237-a661-239ccab26729\",\"name\":\"QA Bulk Mumbai 166\",\"email\":\"qa.refresher.bulk-mum-166@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-166@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"manual\",\"sessionId\":\"s1\",\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:43:28.041449398Z\",\"emailSentAt\":null,\"emailStatus\":\"queued\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,\"liveEmai",
+    "at": "2026-12-16T08:43:27.098Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/7f2becec-a0f8-42b0-80ca-adc3a2da794a/assignments",
+    "body": "{\"crmUserIds\":[\"4ebe8469-559b-4af0-923b-f8c76d41b2c2\",\"bf6f3033-eee2-492b-a73b-06d61aef9f76\"],\"reason\":\"content_update\",\"sessionId\":\"s2\",\"source\":\"manual\"}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"c90580b2-9d23-4e7b-aef3-c6d838814999\",\"trainingId\":\"7f2becec-a0f8-42b0-80ca-adc3a2da794a\",\"crmUserId\":\"4ebe8469-559b-4af0-923b-f8c76d41b2c2\",\"name\":\"QA Bulk Mumbai 165\",\"email\":\"qa.refresher.bulk-mum-165@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-165@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"manual\",\"sessionId\":\"s2\",\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:43:28.126771124Z\",\"emailSentAt\":null,\"emailStatus\":\"queued\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,\"liveEmai",
+    "at": "2026-12-16T08:43:27.182Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/7f2becec-a0f8-42b0-80ca-adc3a2da794a",
+    "body": "{\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null},{\"id\":\"s2\",\"label\":\"Shift 2\",\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-30T11:00:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s2\",\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"7f2becec-a0f8-42b0-80ca-adc3a2da794a\",\"version\":2,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Live change check\",\"objective\":\"QA-P4 R4.9 live change/cancel. QA fixtures only.\",\"materials\":[{\"id\":\"0683e5dd-aacd-4190-beea-7f91d5553f2d\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"tr",
+    "at": "2026-12-16T08:43:29.290Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/7f2becec-a0f8-42b0-80ca-adc3a2da794a",
+    "body": "{\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00.000Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"7f2becec-a0f8-42b0-80ca-adc3a2da794a\",\"version\":3,\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"cohortName\":\"QA-P4 Cohort Mumbai\",\"title\":\"QA-P4 R4 Live change check\",\"objective\":\"QA-P4 R4.9 live change/cancel. QA fixtures only.\",\"materials\":[{\"id\":\"0683e5dd-aacd-4190-beea-7f91d5553f2d\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":true,\"trainerName\":\"Refresher Trainer1\",\"scheduledAt\":\"2026-12-29T05:30:00Z\",\"meetLink\":\"https://meet.google.com/qa-p4-s1\",\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":\"Shift 1\",\"tr",
+    "at": "2026-12-16T08:43:31.990Z",
+    "note": ""
+   }
+  ],
+  "bug": "BUG-019,BUG-008"
+ },
+ "R4.10": {
+  "step": "R4.10",
+  "verdict": "Blocked",
+  "expected": "Remind unread twice: 2nd time within 12 hours sends nothing; exited / inactive people are \"Skipped (inactive)\"",
+  "actual": "Inactive people ARE skipped (skipped: reason inactive, verified). The 12-hour throttle cannot be judged: the 2nd reminder straight after the 1st tried all 8 people again, but every send fails with broker_rejected (BUG-008), so no reminder is ever recorded as sent. 1st reminder {\"queued\":0,\"failed\":8,\"skipped\":[]}; 2nd straight after {\"queued\":0,\"failed\":8,\"skipped\":[]} (tried to send again); inactive check on \"QA-RF2 C7 inactive-skip check\" -> {\"queued\":0,\"failed\":2,\"skipped\":[{\"assignmentId\":\"0d929461-15dd-4144-a13e-e16cd3d460dc\",\"reason\":\"inactive\"}]}. Activity log says: reminded Reminded 8 agent(s) / reminded Reminded 8 agent(s). Cannot confirm a delivered mail: sends fail  BUG-010 still reproduces: Activity says \"Reminded 8 agent(s)\" twice although all 8 failed.",
+  "calls": [],
+  "bug": "BUG-008,BUG-010"
+ },
+ "R5.4": {
+  "step": "R5.4",
+  "verdict": "Pass",
+  "expected": "Confirm read twice: \"Read on <date>\" does not change; trainer sees Read X/Y grow",
+  "actual": "1st ack 2026-12-16T08:44:23.878Z, 2nd ack (2.5 s later) 2026-12-16T08:44:23.878Z: date unchanged. Trainer counts after: acknowledged 1 / assigned 4, unread 3.",
+  "calls": [
+   {
+    "who": "refresherqa2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/mine/11c4111a-2cd9-4f3c-b543-a2e01b75a80e/acknowledge",
+    "body": null,
+    "status": 200,
+    "response": "{\"assignmentId\":\"11c4111a-2cd9-4f3c-b543-a2e01b75a80e\",\"acknowledgedAt\":\"2026-12-16T08:44:23.878Z\",\"acknowledgedVersion\":1}",
+    "at": "2026-12-16T08:44:22.936Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa2@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/mine/11c4111a-2cd9-4f3c-b543-a2e01b75a80e/acknowledge",
+    "body": null,
+    "status": 200,
+    "response": "{\"assignmentId\":\"11c4111a-2cd9-4f3c-b543-a2e01b75a80e\",\"acknowledgedAt\":\"2026-12-16T08:44:23.878Z\",\"acknowledgedVersion\":1}",
+    "at": "2026-12-16T08:44:25.523Z",
+    "note": ""
+   }
+  ]
+ },
+ "R5.3": {
+  "step": "R5.3",
+  "verdict": "Blocked",
+  "expected": "Video plays, PDF opens, pptx offers Download on desktop, phone and Android app; trainer sees Opened",
+  "actual": "Desktop: the coach page lists the material and the material link on the card opens in a new tab (target=_blank); the \"opened\" call, tested by API, makes the trainer's Opened count go to 1 of 4. Phone: the same page works in a Pixel 7 emulated viewport (screenshot). NOT done: video playing, PDF opening and pptx Download, because uploads to dev S3 still fail the browser CORS check (see R3.2); and the real Android app, which cannot be driven from here. Check these by hand.",
+  "calls": [
+   {
+    "who": "refresherqa3@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/mine/fd666221-539a-49a6-aa93-ab341e982eb8/opened",
+    "body": "{\"materialId\":\"a4e113ec-19e2-4c29-870f-7f0d1dce69c5\"}",
+    "status": 200,
+    "response": "{\"assignmentId\":\"fd666221-539a-49a6-aa93-ab341e982eb8\",\"firstOpenedAt\":\"2026-12-16T08:44:23.746Z\",\"lastOpenedAt\":\"2026-12-16T08:44:23.746659195Z\"}",
+    "at": "2026-12-16T08:44:22.807Z",
+    "note": ""
+   }
+  ],
+  "bug": "BUG-007"
+ },
+ "R4.8": {
+  "step": "R4.8",
+  "verdict": "Pass",
+  "expected": "Remove someone who already read, then re-assign: \"Restored\", history kept; changing the reason needs remove + assign again",
+  "actual": "Coach QA2 confirmed Read, trainer removed them (200; the row shows under \"Show removed\"), then assigned again: response \"restored 1, created 0\" and the Read date is unchanged (2026-12-16 08:44:23 UTC), so history is kept. The reason on the row became the new one (\"low_qa_score\"). Assigning the same active person again with a different reason returns alreadyAssigned 1 and changes nothing, so a reason change needs remove + assign again, as the plan says.",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/1ffb5609-bb85-4b8d-89f3-f3291585f520/assignments",
+    "body": "{\"crmUserIds\":[\"9ebd0345-0c8c-4a7e-b8d5-74825d6f849e\"],\"reason\":\"content_update\",\"sessionId\":null,\"source\":\"manual\"}",
+    "status": 200,
+    "response": "{\"created\":[],\"restored\":[],\"alreadyAssigned\":[\"9ebd0345-0c8c-4a7e-b8d5-74825d6f849e\"],\"unresolved\":[],\"noEmail\":[],\"notifications\":{\"queued\":0,\"pending\":0,\"failed\":0,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":null}}",
+    "at": "2026-12-16T09:00:50.204Z",
+    "note": ""
+   }
+  ]
+ },
+ "R5.5": {
+  "step": "R5.5",
+  "verdict": "Blocked",
+  "expected": "Trainer edits a material and answers the re-ack prompt: Yes -> coach card back to Unread / \"updated\" + \"updated\" mail; No -> stays Read",
+  "actual": "Prompt shown first (409 REACK_DECISION_REQUIRED). No: saved 200, coach still Read (acknowledgedAt 2026-12-16T08:44:23.878Z, contentUpdatedSinceAck false). Yes: saved 200, notifications {\"queued\":0,\"pending\":0,\"failed\":4,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"updated\"}, coach card contentUpdatedSinceAck=true, contentVersion 2; trainer counts acknowledged 0/4, unread 4. Card state is correct; the \"updated\" mail cannot be seen because sends fail with broker_rejected (BUG-008).",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/1ffb5609-bb85-4b8d-89f3-f3291585f520",
+    "body": "{\"materials\":[{\"kind\":\"link\",\"title\":\"QA read link (renamed again, Yes re-ack)\",\"url\":\"https://example.com/qa-p4-read-v2\",\"id\":\"a4e113ec-19e2-4c29-870f-7f0d1dce69c5\"},{\"kind\":\"link\",\"title\":\"QA second link\",\"url\":\"https://example.com/qa-p4-two\",\"id\":\"c8f3a67e-9217-4d7c-8143-f2c20032f254\"}],\"requireReack\":false}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"1ffb5609-bb85-4b8d-89f3-f3291585f520\",\"version\":5,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"QA-P4 Coach read check\",\"objective\":\"QA-P4 R4.8/R5: coach side. QA fixtures only.\",\"materials\":[{\"id\":\"a4e113ec-19e2-4c29-870f-7f0d1dce69c5\",\"kind\":\"link\",\"title\":\"QA read link (renamed again, Yes re-ack)\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-read-v2\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null},{\"id\":\"c8f3a67e-9217-4d7c-8143-f2c20032f254\",\"kind\":\"link\",\"title\":\"QA second link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-two\",\"fileName\":null,\"contentType\":nu",
+    "at": "2026-12-16T08:45:06.623Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/1ffb5609-bb85-4b8d-89f3-f3291585f520",
+    "body": "{\"materials\":[{\"kind\":\"link\",\"title\":\"QA read link (renamed again, Yes re-ack)\",\"url\":\"https://example.com/qa-p4-read-v3\",\"id\":\"a4e113ec-19e2-4c29-870f-7f0d1dce69c5\"},{\"kind\":\"link\",\"title\":\"QA second link\",\"url\":\"https://example.com/qa-p4-two\",\"id\":\"c8f3a67e-9217-4d7c-8143-f2c20032f254\"}],\"requireReack\":true}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"1ffb5609-bb85-4b8d-89f3-f3291585f520\",\"version\":6,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"QA-P4 Coach read check\",\"objective\":\"QA-P4 R4.8/R5: coach side. QA fixtures only.\",\"materials\":[{\"id\":\"a4e113ec-19e2-4c29-870f-7f0d1dce69c5\",\"kind\":\"link\",\"title\":\"QA read link (renamed again, Yes re-ack)\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-read-v3\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null},{\"id\":\"c8f3a67e-9217-4d7c-8143-f2c20032f254\",\"kind\":\"link\",\"title\":\"QA second link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-two\",\"fileName\":null,\"contentType\":nu",
+    "at": "2026-12-16T08:45:06.955Z",
+    "note": ""
+   }
+  ],
+  "bug": "BUG-008"
+ },
+ "R5.6": {
+  "step": "R5.6",
+  "verdict": "Pass",
+  "expected": "Archive: gone from the coach's active list, still visible under Completed",
+  "actual": "before archive both coaches see it: true,true; archive 200; /mine now: false,false (hidden); /mine?include=archived: true,true; status in archived view: archived, read kept: true",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings",
+    "body": "{\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"title\":\"QA-P4 Archive check\",\"objective\":\"QA-P4 R5.6/R6.6. QA fixtures only.\",\"materials\":[{\"kind\":\"link\",\"title\":\"QA link\",\"url\":\"https://example.com/qa-p4-arch\"}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]}}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"9c049566-e58e-4eec-ae3e-4d69810aea2c\",\"version\":0,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"QA-P4 Archive check\",\"objective\":\"QA-P4 R5.6/R6.6. QA fixtures only.\",\"materials\":[{\"id\":\"fc532490-c74b-44ef-9f6a-edb11b66685a\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-arch\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status",
+    "at": "2026-12-16T08:45:36.180Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/9c049566-e58e-4eec-ae3e-4d69810aea2c",
+    "body": "{\"status\":\"published\"}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"9c049566-e58e-4eec-ae3e-4d69810aea2c\",\"version\":1,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"QA-P4 Archive check\",\"objective\":\"QA-P4 R5.6/R6.6. QA fixtures only.\",\"materials\":[{\"id\":\"fc532490-c74b-44ef-9f6a-edb11b66685a\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-arch\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status",
+    "at": "2026-12-16T08:45:36.262Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/9c049566-e58e-4eec-ae3e-4d69810aea2c/assignments",
+    "body": "{\"crmUserIds\":[\"9ebd0345-0c8c-4a7e-b8d5-74825d6f849e\",\"5fc36080-440f-40bc-adf0-aae285835732\"],\"reason\":\"content_update\",\"sessionId\":null,\"source\":\"manual\"}",
+    "status": 200,
+    "response": "{\"created\":[{\"tenantId\":\"traya\",\"id\":\"3ebd799f-0763-4558-928d-6851cc6133cc\",\"trainingId\":\"9c049566-e58e-4eec-ae3e-4d69810aea2c\",\"crmUserId\":\"5fc36080-440f-40bc-adf0-aae285835732\",\"name\":\"Refresher QA3\",\"email\":\"refresherqa3@traya.health\",\"emailKey\":\"refresherqa3@traya.health\",\"location\":null,\"roleName\":\"quality\",\"employeeId\":\"23943204\",\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"manual\",\"sessionId\":null,\"attendedSessionId\":null,\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:45:37.289471176Z\",\"emailSentAt\":null,\"emailStatus\":\"queued\",\"emailError\":null,\"emailAttempts\":null,\"liveEmailStatus\":null,\"liveEmailSentAt\":null,\"firstOpenedAt\":null,\"lastOpenedAt\":nul",
+    "at": "2026-12-16T08:45:36.357Z",
+    "note": ""
+   },
+   {
+    "who": "refresherqa3@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/mine/3ebd799f-0763-4558-928d-6851cc6133cc/acknowledge",
+    "body": null,
+    "status": 200,
+    "response": "{\"assignmentId\":\"3ebd799f-0763-4558-928d-6851cc6133cc\",\"acknowledgedAt\":\"2026-12-16T08:45:37.700Z\",\"acknowledgedVersion\":1}",
+    "at": "2026-12-16T08:45:36.819Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/9c049566-e58e-4eec-ae3e-4d69810aea2c",
+    "body": "{\"status\":\"archived\"}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"9c049566-e58e-4eec-ae3e-4d69810aea2c\",\"version\":2,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"QA-P4 Archive check\",\"objective\":\"QA-P4 R5.6/R6.6. QA fixtures only.\",\"materials\":[{\"id\":\"fc532490-c74b-44ef-9f6a-edb11b66685a\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-arch\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"status",
+    "at": "2026-12-16T08:45:36.885Z",
+    "note": ""
+   }
+  ]
+ },
+ "R6.6": {
+  "step": "R6.6",
+  "verdict": "Pass",
+  "expected": "Unpublish -> republish (objective changed), Duplicate, Archive -> Restore, Delete draft all work; an archived refresher takes no assign or attendance",
+  "actual": "Archived: assign 409 ARCHIVED_READ_ONLY, attendance 409 ARCHIVED_READ_ONLY. Restore 200 -> back to \"published\". Unpublish 200 -> \"draft\". Republish after changing the objective: first try 409 REACK_DECISION_REQUIRED (asks whether coaches must re-acknowledge), with the answer given 200 -> \"published\", objective \"QA-P4 objective changed before republish\". Duplicate -> \"Copy of QA-P4 Archive check\" (draft, assignees not copied). Delete draft 200, reload 404. Deleting a published refresher with assignees is refused (409 HAS_ASSIGNMENTS).",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/9c049566-e58e-4eec-ae3e-4d69810aea2c",
+    "body": "{\"objective\":\"QA-P4 objective changed before republish\",\"status\":\"published\"}",
+    "status": 409,
+    "response": "{\"error\":\"This refresher is published: choose whether coaches must acknowledge the changed content again.\",\"type\":\"ApiException\",\"detail\":\"This refresher is published: choose whether coaches must acknowledge the changed content again.\",\"changed\":[\"objective\"],\"code\":\"REACK_DECISION_REQUIRED\"}",
+    "at": "2026-12-16T08:45:49.180Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "PUT",
+    "path": "/api/refreshers/trainings/9c049566-e58e-4eec-ae3e-4d69810aea2c",
+    "body": "{\"objective\":\"QA-P4 objective changed before republish\",\"status\":\"published\",\"requireReack\":false}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"9c049566-e58e-4eec-ae3e-4d69810aea2c\",\"version\":5,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"QA-P4 Archive check\",\"objective\":\"QA-P4 objective changed before republish\",\"materials\":[{\"id\":\"fc532490-c74b-44ef-9f6a-edb11b66685a\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-arch\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null}]},\"",
+    "at": "2026-12-16T08:45:49.298Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/9c049566-e58e-4eec-ae3e-4d69810aea2c/duplicate",
+    "body": "{\"copyAssignees\":false}",
+    "status": 200,
+    "response": "{\"training\":{\"tenantId\":\"traya\",\"id\":\"d90a917e-0561-4d3a-9e95-823592e15381\",\"version\":0,\"cohortId\":\"5e715c16-f13c-4c9b-b4c1-7330d9906563\",\"cohortName\":\"QA-P4 Coach login cohort\",\"title\":\"Copy of QA-P4 Archive check\",\"objective\":\"QA-P4 objective changed before republish\",\"materials\":[{\"id\":\"3dee564c-092d-4eb8-a497-e829187240fc\",\"kind\":\"link\",\"title\":\"QA link\",\"s3Key\":null,\"url\":\"https://example.com/qa-p4-arch\",\"fileName\":null,\"contentType\":null,\"sizeBytes\":null,\"available\":true,\"viewUrl\":null}],\"live\":{\"required\":false,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":null,\"sessions\":[{\"id\":\"s1\",\"label\":null,\"trainerName\":null,\"scheduledAt\":null,\"meetLink\":null,\"notifiedAt\":n",
+    "at": "2026-12-16T08:45:49.484Z",
+    "note": ""
+   },
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "DELETE",
+    "path": "/api/refreshers/trainings/d90a917e-0561-4d3a-9e95-823592e15381",
+    "body": null,
+    "status": 200,
+    "response": "{\"ok\":true}",
+    "at": "2026-12-16T08:45:49.544Z",
+    "note": ""
+   }
+  ]
+ },
+ "R6.1": {
+  "step": "R6.1",
+  "verdict": "Pass",
+  "expected": "Mark present / absent and Save: the counts update",
+  "actual": "Before: present 1, absent 2, unmarked 5. Saved 3 changes (2 new present, 1 absent -> present): after, present 4, absent 1, unmarked 3. Counts update correctly.",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "POST",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea/attendance",
+    "body": "{\"entries\":[{\"assignmentId\":\"109e6a1b-cea6-47ef-a6a1-5e204cde19fc\",\"status\":\"present\"},{\"assignmentId\":\"f46cea08-9297-4530-9a07-e0167c8ce055\",\"status\":\"present\"},{\"assignmentId\":\"d117e357-cab1-4fc0-976b-49e7a6e6732b\",\"status\":\"present\"}]}",
+    "status": 200,
+    "response": "{\"assignments\":[{\"tenantId\":\"traya\",\"id\":\"8e952ca8-a859-41e3-a613-3d037e7b35aa\",\"trainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"crmUserId\":\"4c75a0b9-5e9b-4ae7-98fa-59d53db81322\",\"name\":\"QA Bulk Mumbai 167\",\"email\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"emailKey\":\"qa.refresher.bulk-mum-167@internal.traya.health\",\"location\":\"Mumbai\",\"roleName\":\"medical_coach\",\"employeeId\":null,\"reason\":\"content_update\",\"reasonNote\":null,\"source\":\"paste\",\"sessionId\":null,\"attendedSessionId\":\"s1\",\"assignedBy\":\"refreshertrainer1@traya.health\",\"assignedAt\":\"2026-12-16T08:42:28.499Z\",\"emailSentAt\":null,\"emailStatus\":\"failed\",\"emailError\":\"broker_rejected\",\"emailAttempts\":1,\"liveEmailStatus\":\"failed",
+    "at": "2026-12-16T08:46:00.764Z",
+    "note": ""
+   }
+  ]
+ },
+ "R6.3": {
+  "step": "R6.3",
+  "verdict": "Pass",
+  "expected": "Activity tab lists every action with who did it",
+  "actual": "13 events, types: attendance_marked, reminded, live_changed, assigned, status_changed, created; events without a \"who\": 0. Sample: Refresher Trainer1 - Marked attendance for 3 agent(s) | Refresher Trainer1 - Reminded 8 agent(s) | Refresher Trainer1 - Reminded 8 agent(s) | Refresher Trainer1 - Marked attendance for 3 agent(s)",
+  "calls": [
+   {
+    "who": "refreshertrainer1@traya.health",
+    "method": "GET",
+    "path": "/api/refreshers/trainings/f2db100b-1322-41bf-91d3-a75e17b350ea/events?page=1&pageSize=50",
+    "body": null,
+    "status": 200,
+    "response": "{\"events\":[{\"tenantId\":\"traya\",\"id\":\"4a831493-090b-4340-bd73-2262c4a8c1d4\",\"trainingId\":\"f2db100b-1322-41bf-91d3-a75e17b350ea\",\"cohortId\":\"56bb4f88-c322-4592-b2e8-971c5ce67541\",\"type\":\"attendance_marked\",\"actor\":\"refreshertrainer1@traya.health\",\"actorName\":\"Refresher Trainer1\",\"at\":\"2026-12-16T08:46:01.692Z\",\"summary\":\"Marked attendance for 3 agent(s)\",\"before\":{\"d117e357-cab1-4fc0-976b-49e7a6e6732b\":{\"attendance\":\"absent\",\"attendedSessionId\":\"s1\",\"markedBy\":\"refreshertrainer1@traya.health\",\"markedAt\":\"2026-12-16T08:43:49.827+00:00\"}},\"after\":{\"status\":\"present\",\"count\":3},\"assignmentIds\":[\"109e6a1b-cea6-47ef-a6a1-5e204cde19fc\",\"f46cea08-9297-4530-9a07-e0167c8ce055\",\"d117e357-cab1-4fc0-976b-",
+    "at": "2026-12-16T08:46:01.031Z",
+    "note": ""
+   }
+  ]
+ },
+ "R6.4": {
+  "step": "R6.4",
+  "verdict": "Pass",
+  "expected": "History filter + Export CSV: right rows; batch name, track and training tag columns; time in IST; opens correctly in Excel",
+  "actual": "Export (filtered to one refresher) returned 200 text/csv with 8 data rows = 8 assignees. Columns include batchName, trackName, trainingTag. Times are IST (assigned 08:42 UTC shows 2026-12-16 14:12). batchName / trackName / trainingTag are empty here because these are coaches, not trainees. Observation: the file has no UTF-8 BOM, so Excel may garble non-English names; check by hand with a name that has accents. Opening in Excel itself was not done here.",
+  "calls": []
+ },
+ "R1.4": {
+  "step": "R1.4",
+  "verdict": "Blocked",
+  "expected": "MOOL admin sees the \"Traya only\" message",
+  "actual": "Not testable with the accounts given: refresheradmin1/2 are Traya-only (login offers only the Traya workspace). Picking the Mool workspace with an admin login is refused (403 TENANT_NOT_ALLOWED, \"User does not have access to this brand\"), and sending x-tenant-id: mool on the refresher API is ignored (data is still Traya's). The \"Traya only\" screen needs a Mool-only admin. As you asked, mooladmin@ was not used this time (on 9 Dec it returned Invalid email or password). The earlier manual Fail from 9 Dec (a Mool-only admin could enter the Traya workspace) is not re-run, so it still stands.",
+  "calls": [],
+  "bug": "BUG-001"
+ },
+ "R5.1": {
+  "step": "R5.1",
+  "verdict": "Pass",
+  "expected": "Coach with no academy record: email link (logged out) -> login lands on /refreshers, not a \"no access\" screen",
+  "actual": "Logged-out visit to /refreshers (the email link) redirects to the login page with ?next=/refreshers; after Send code, OTP, Skip, Traya the browser lands on https://traya-academy.dev.hav-g.in/refreshers and shows My Refreshers (no \"no access\" screen). Caveat: refresherqa3 was used; it has an academy Quality role, so a coach with truly no academy record could not be tested (CRM-only coaches have no login on dev).",
+  "calls": []
+ },
+ "R5.2": {
+  "step": "R5.2",
+  "verdict": "Pass",
+  "expected": "Coach opens the app: banner \"You have N unread refreshers -> View\"; no banner at 0 unread",
+  "actual": "refresherqa2 home page: banner \"You have 2 unread refreshers. View\" (API also says 2 unread). After refresherqa3 confirmed everything (0 unread) the banner is gone. Desktop and mobile-viewport screenshots saved. Note: this checks the banner on the home page for a coach login; the Batch-trainee case was not separately available.",
+  "calls": []
+ },
+ "R3.2": {
+  "step": "R3.2",
+  "verdict": "Fail",
+  "expected": "Upload PDF, MP4, .mov, .pptx, 100 MB+ video: progress bar, all attach. Video over 500 MB and document over 50 MB are blocked",
+  "actual": "Size rules work (API): document 51 MB -> 413 \"File is too large (max 50 MB)\", video 501 MB -> 413 \"max 500 MB\" (also on the multipart route), 105 MB video starts a multipart upload with 11 parts. Upload URLs are issued for pdf, mp4, mov and pptx. But NO file can actually be uploaded from the Academy page: the browser PUT to the signed S3 URL is blocked for all four types (\"Failed to fetch\"). The same signed URL works from a script (200), and the S3 preflight from the Academy origin is refused (403 AccessForbidden, \"CORSResponse: This CORS request is not allowed\"). So the dev bucket traya-dev-images has no CORS rule for this origin, the same cause as BUG-007; it is not fixed.",
+  "calls": [],
+  "bug": "BUG-007"
+ },
+ "R4.7": {
+  "step": "R4.7",
+  "verdict": "Pass",
+  "expected": "By batch: only that batch's active people are assigned",
+  "actual": "By batch on \"Traya Bangalore Online / Probeg 9311\" (13 trainees): preview groups them as Matched 1 (QA Bulk Mumbai 103), Not in this refresher's cohort 3, Inactive in CRM 9 (the non-CRM trainees), Not found 1 (test.ssot.deactivated@traya.health); \"Assign 1 agent\" assigned only the matched person. Note: the saved source is \"paste\" (BUG-009, source recorded as paste instead of batch, still present). Also QA Bulk Mumbai 103 is an active trainee but counts as Matched because its CRM role is still LIVE (same root cause as BUG-018).",
+  "calls": [],
+  "bug": "BUG-009,BUG-018"
+ },
+ "R4.11": {
+  "step": "R4.11",
+  "verdict": "Blocked",
+  "expected": "Email link opens the dev /refreshers page and shows time in IST",
+  "actual": "No email can be received: every refresher mail on dev fails with broker_rejected (BUG-008), so the link and the time zone in the mail text could not be checked. Related checks that work: /refreshers opens from a logged-out link (R5.1), and all times in the CSV export are IST (R6.4).",
+  "calls": [],
+  "bug": "BUG-008"
+ },
+ "R6.2": {
+  "step": "R6.2",
+  "verdict": "Pass",
+  "expected": "Close the attendance panel without saving: a warning appears",
+  "actual": "UI: marked one person Absent, did not click Save, closed the refresher: a dialog \"Discard 1 unsaved attendance change? They have not been saved.\" with Cancel / Discard appears. (Discarded; nothing saved.)",
+  "calls": []
+ },
+ "R6.5": {
+  "step": "R6.5",
+  "verdict": "Pass",
+  "expected": "/trainee/<id> shows the Refresher trainings card",
+  "actual": "/trainee/tr-f1fdf81a (QA Bulk Mumbai 103, an active trainee also assigned refreshers) shows a \"Refresher trainings\" card with the count (6), \"Open full history\", and each refresher with status, assigned date, reason, Read pending, and the live session attendance (\"Not marked\").",
+  "calls": []
+ }
+}

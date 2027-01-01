@@ -1,0 +1,1 @@
+const L=require('./lib3');(async()=>{await L.init(['ADM']);const b=await L.H.batch('batch-e0f8551e');const a=b.qaAssignments.buddy_up;const c={};for(const s of a.slots)c[s.qaEmail]=(c[s.qaEmail]||0)+1;console.log('QAs',Object.keys(c).length,'max/QA',Math.max(...Object.values(c)),JSON.stringify(c),'slots',a.slots.length,'callsPerQa',a.callsPerQa);})();

@@ -1,0 +1,10 @@
+const {L,reenter}=require('../ids');
+(async()=>{await L.init();
+ const Y='tr-d75e3125';
+ const show=async(l)=>{const t=(await L.api('ADM','GET','/api/trainees/'+Y,undefined,'rt-g')).j;const x=t.trainee||t;console.log(l,JSON.stringify({st:x.academyStatus,batch:x.batchId,tag:x.trainingTag,cert:x.certification&&x.certification.status,done:(x.completedSessionIds||[]).length,prev:(x.previousBatches||[]).map(p=>p.status)}));};
+ await show('before');
+ let r=await reenter('ONB',Y,9314,{},'RT-G4-W7-ONB');console.log('ONB',r.status,r.text.slice(0,200));
+ r=await reenter('TRN1',Y,9314,{},'RT-G4-W7-TRN1');console.log('TRN1',r.status,r.text.slice(0,300));
+ await show('after');
+ r=await reenter('TRN1',Y,9314,{},'RT-G4-W7-again');console.log('again',r.status,r.text.slice(0,200));
+})();

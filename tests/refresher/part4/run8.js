@@ -1,0 +1,24 @@
+const {login,call,rec,fx,saveFx,Sleep}=require('./h');
+const base='/api/refreshers/trainings/';
+(async()=>{
+ const A2=await login('refresheradmin2@traya.health'),T1=await login('refreshertrainer1@traya.health');
+ const pool=fx.pool;
+ const sess=(id,at,label)=>({id,label,trainerName:'Refresher Trainer1',scheduledAt:at,meetLink:'https://meet.google.com/qa-p4-'+id,notifiedAt:null});
+ const S1=sess('s1','2026-12-29T05:30:00.000Z','Shift 1'),S2=sess('s2','2026-12-30T09:30:00.000Z','Shift 2');
+ const t=(await call('R4.9',T1,'POST',base.slice(0,-1),{cohortId:fx.cohort,title:'QA-P4 R4 Live change check',objective:'QA-P4 R4.9 live change/cancel. QA fixtures only.',materials:[{kind:'link',title:'QA link',url:'https://example.com/qa-p4'}],live:{required:true,trainerName:S1.trainerName,scheduledAt:S1.scheduledAt,meetLink:S1.meetLink,sessions:[S1,S2]}})).json.training;fx.r49=t.id;
+ await call('R4.9',T1,'PUT',base+t.id,{status:'published'});await Sleep(1500);
+ const a=await call('R4.9',T1,'POST',base+t.id+'/assignments',{crmUserIds:[pool[8]],reason:'content_update',sessionId:'s1',source:'manual'});
+ const b=await call('R4.9',T1,'POST',base+t.id+'/assignments',{crmUserIds:[pool[9],pool[10]],reason:'content_update',sessionId:'s2',source:'manual'});await Sleep(2000);
+ const S2b={...S2,scheduledAt:'2026-12-30T11:00:00.000Z'};
+ const live=(ss)=>({live:{required:true,trainerName:S1.trainerName,scheduledAt:S1.scheduledAt,meetLink:S1.meetLink,sessions:ss}});
+ const ch=await call('R4.9',T1,'PUT',base+t.id,live([S1,S2b]));await Sleep(2500);
+ const d1=(await A2.call('GET',base+t.id)).json;
+ const rm=await call('R4.9',T1,'PUT',base+t.id,live([S1]));await Sleep(2500);
+ const d2=(await A2.call('GET',base+t.id)).json;
+ const show=d=>d.assignments.map(x=>x.name.slice(-3)+'['+x.sessionId+']='+x.liveEmailStatus+(x.liveEmailError?':'+x.liveEmailError:'')).join(' ');
+ console.log('change',JSON.stringify(ch.json.notifications),'\ncancel',JSON.stringify(rm.json.notifications),'\n',show(d1),'\n',show(d2));
+ const ev=(await A2.call('GET',base+t.id+'/events')).json.events.map(e=>e.type+' '+e.summary);console.log(ev.join('\n'));
+ fx.r49res={ch:ch.json.notifications,rm:rm.json.notifications,after:show(d2)};saveFx();
+ const okQ=ch.json.notifications?.failed+ch.json.notifications?.queued===2&&rm.json.notifications?.failed+rm.json.notifications?.queued===2;
+ rec('R4.9',okQ?'Blocked':'Fail','A live time change / session cancel sends a "changed" / cancel mail only to the people on that session',`2 sessions; 1 person on s1, 2 on s2. Time change of s2 -> ${JSON.stringify(ch.json.notifications)} (2 people on s2 targeted); removing s2 -> ${JSON.stringify(rm.json.notifications)}; after: ${show(d2)}. The mails are targeted correctly but cannot be checked in a mailbox: every send fails with broker_rejected (BUG-008).`);
+})();

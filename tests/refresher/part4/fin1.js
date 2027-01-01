@@ -1,0 +1,11 @@
+const {rec,res,fx}=require("./h");
+const adj=(k,extra,v)=>{const o=res[k];rec(k,v||o.verdict,o.expected,o.actual+" "+extra,o.bug?{bug:o.bug}:{});};
+adj("R2.1",'UI: New cohort dialog, Save with nothing filled shows "Name the cohort."; with a name only it shows "Pick at least one CRM role." (both blocked, nothing saved).');
+adj("R4.1",'UI: the draft page says "Draft: only trainers see it. Publishing emails the assignees" and the Emailed column stays empty.');
+adj("R4.2",'UI: the Publish button asks "Publish and email 3 assignees?" (the confirm shows the number, as expected), and after publishing every row shows Email failed. Emails are not delivered on dev: every send fails with broker_rejected.');
+rec("R4.11","Blocked","Email link opens the dev /refreshers page and shows time in IST","No email can be received: every refresher mail on dev fails with broker_rejected (BUG-008), so the link and the time zone in the mail text could not be checked. Related checks that work: /refreshers opens from a logged-out link (R5.1), and all times in the CSV export are IST (R6.4).",{bug:"BUG-008"});
+rec("R6.2","Pass","Close the attendance panel without saving: a warning appears",'UI: marked one person Absent, did not click Save, closed the refresher: a dialog "Discard 1 unsaved attendance change? They have not been saved." with Cancel / Discard appears. (Discarded; nothing saved.)');
+rec("R6.5","Pass","/trainee/<id> shows the Refresher trainings card","/trainee/tr-f1fdf81a (QA Bulk Mumbai 103, an active trainee also assigned refreshers) shows a \"Refresher trainings\" card with the count (6), \"Open full history\", and each refresher with status, assigned date, reason, Read pending, and the live session attendance (\"Not marked\").");
+const ids=["R1.1","R1.2","R1.3","R1.4","R1.5","R2.1","R2.2","R2.3","R2.4","R2.5","R2.6","R3.1","R3.2","R3.3","R3.4","R3.5","R4.1","R4.2","R4.3","R4.4","R4.5","R4.6","R4.7","R4.8","R4.9","R4.10","R4.11","R5.1","R5.2","R5.3","R5.4","R5.5","R5.6","R6.1","R6.2","R6.3","R6.4","R6.5","R6.6"];
+const c={};ids.filter(k=>res[k]).forEach(k=>c[res[k].verdict]=(c[res[k].verdict]||0)+1);console.log(JSON.stringify(c));
+console.log(ids.filter(k=>res[k]&&res[k].verdict!=="Pass").map(k=>k+":"+res[k].verdict).join(" "));console.log("missing",ids.filter(k=>!res[k]).join(","));

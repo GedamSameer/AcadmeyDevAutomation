@@ -1,0 +1,42 @@
+{
+ "R1.4": {
+  "verdict": "Blocked",
+  "actual": "login 401 {\"error\":\"INVALID_CREDENTIALS\"}"
+ },
+ "R2.2": {
+  "verdict": "Pass",
+  "actual": "preview total undefined; cohort agents listed 0; ACTIVE trainees still in the list: 0 (); QA Bulk Mumbai 103 in list: false; trainees fetched 100"
+ },
+ "R2.5": {
+  "verdict": "Error",
+  "actual": "Cannot read properties of undefined (reading '0')"
+ },
+ "R3.2": {
+  "verdict": "Fail",
+  "actual": "qa.pdf: preflight 403 allow-origin=null ; qa.mp4: preflight 403 allow-origin=null ; qa.mov: preflight 403 allow-origin=null ; qa.pptx: preflight 403 allow-origin=null ; 105MB multipart 200 parts=11 ; 51MB pdf 413 ; 501MB mp4 413"
+ },
+ "R4.2": {
+  "verdict": "Pass",
+  "actual": "publish 200; notifications {\"queued\":0,\"pending\":0,\"failed\":0,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"assigned\"}; per-assignment: ; emailSentAt: "
+ },
+ "R4.9": {
+  "verdict": "NeedsMailbox",
+  "actual": "change 200 {\"queued\":0,\"pending\":0,\"failed\":0,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"live\"}; after change: ; cancel s2 200 {\"queued\":0,\"pending\":0,\"failed\":0,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":null}  ; after cancel: "
+ },
+ "R4.10": {
+  "verdict": "Pass",
+  "actual": "1st {\"queued\":0,\"failed\":0,\"skipped\":[]}; 2nd {\"queued\":0,\"failed\":0,\"skipped\":[]}; inactive-check 200 {\"queued\":0,\"failed\":2,\"skipped\":[{\"assignmentId\":\"0d929461-15dd-4144-a13e-e16cd3d460dc\",\"reason\":\"inactive\"}]}; activity: "
+ },
+ "R4.11": {
+  "verdict": "NeedsMailbox",
+  "actual": "Sends now succeed but the mailbox cannot be read from here."
+ },
+ "R5.5": {
+  "verdict": "Fail",
+  "actual": "ack 404; prompt 409 REACK_DECISION_REQUIRED; No 200 stillRead=false updatedSinceAck=undefined; Yes 200 notifications {\"queued\":0,\"pending\":0,\"failed\":0,\"skippedNoEmail\":0,\"skippedInactive\":0,\"kind\":\"updated\"} updatedSinceAck=undefined counts {\"assigned\":0,\"acknowledged\":0,\"unread\":0,\"present\":0,\"absent\":0,\"unmarked\":0,\"opened\":0,\"removed\":0,\"emailFailed\":0,\"remindable\":0}; email statuses: "
+ },
+ "R5.3": {
+  "verdict": "Blocked",
+  "actual": "Uploads still blocked by S3 CORS (R3.2), so no file material exists to play/open/download."
+ }
+}

@@ -1,0 +1,60 @@
+[
+ {
+  "role": "TRN2",
+  "detail": 403,
+  "detailEmail": false,
+  "detailPhone": false,
+  "search": 200,
+  "searchRows": 0,
+  "searchWithPhone": 0,
+  "searchBatches": [],
+  "members": 403,
+  "at": "2026-12-16T11:49:14.367Z"
+ },
+ {
+  "role": "QA2",
+  "detail": 200,
+  "detailEmail": false,
+  "detailPhone": false,
+  "search": 200,
+  "searchRows": 19,
+  "searchWithPhone": 0,
+  "searchBatches": [
+   "Traya Bangalore Online / Probeg 9311",
+   "Traya Bangalore Offline 9203",
+   "Traya Bangalore Offline 9204",
+   "Traya Bangalore Offline 9205"
+  ],
+  "members": 200,
+  "at": "2026-12-16T11:49:15.688Z"
+ },
+ {
+  "role": "ONB",
+  "detail": 200,
+  "detailEmail": true,
+  "detailPhone": true,
+  "search": 200,
+  "searchRows": 19,
+  "searchWithPhone": 7,
+  "searchBatches": [
+   "Traya Bangalore Online / Probeg 9311",
+   "Traya Bangalore Offline 9203",
+   "Traya Bangalore Offline 9204",
+   "Traya Bangalore Offline 9205"
+  ],
+  "members": 200,
+  "at": "2026-12-16T11:49:19.229Z"
+ },
+ {
+  "role": "TRAINEE",
+  "detail": 403,
+  "detailEmail": false,
+  "detailPhone": false,
+  "search": 403,
+  "searchRows": 0,
+  "searchWithPhone": 0,
+  "searchBatches": [],
+  "members": 403,
+  "at": "2026-12-16T11:49:21.265Z"
+ }
+]

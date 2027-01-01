@@ -1,0 +1,1 @@
+const L=require('./lib3');(async()=>{await L.init(['ADM']);const bs=await L.H.batchList();const o={};for(const n of [9401,9404,9405,9406,9407,9408]){const b=bs.find(x=>x.name.endsWith(' '+n));o[n]=b&&b.id;}console.log(JSON.stringify(o));require('fs').writeFileSync('ids.json',JSON.stringify(o));})();

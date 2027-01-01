@@ -1,0 +1,101 @@
+<body>
+<header class="band top"><div class="wrap">
+<h1>Phase 5 · PART 4: Refreshers module, full re-run</h1>
+<p>All 39 steps R1.1 to R6.6 were run again on 16 Dec 2026 against dev, with the admin, trainer, onboarding and QA logins you gave. <b>29 pass, 4 fail, 6 blocked.</b> The two biggest problems are the same as before: no refresher email is delivered (BUG-008) and files cannot be uploaded (BUG-007). One new bug in cohort preview (BUG-018) and one new in live sessions (BUG-019).</p>
+<div class="crumbs"><span>Env: <a href="https://traya-academy.dev.hav-g.in">traya-academy.dev.hav-g.in</a></span><span><a href="https://docs.google.com/document/d/1d1h4JEv5PYT1j-_5DLREwYNySekMIrteuiScYinekMc/edit?tab=t.0">Dev test plan, PART 4</a></span><span>Run: 16 Dec 2026, IST</span></div>
+</div></header>
+
+<section class="band tally"><div class="wrap">
+<div><div class="big" id="pct"></div><div class="counts" id="counts"></div></div>
+<div><div class="strip" id="strip" style="grid-template-columns:repeat(13,minmax(0,1fr))"></div><div class="sig" id="sig"></div></div>
+</div></section>
+
+<main class="band"><div class="wrap">
+<nav class="tabs" role="tablist">
+<a href="#cases" id="t-cases" role="tab">Test cases</a>
+<a href="#bugs" id="t-bugs" role="tab">Bug report</a>
+<a href="#shots" id="t-shots" role="tab">Screenshots</a>
+<a href="#log" id="t-log" role="tab">API call log</a>
+<a href="#method" id="t-method" role="tab">Method &amp; fixtures</a>
+</nav>
+
+<section id="p-cases" role="tabpanel">
+<div class="bar"><h2>Test cases R1.1–R6.6</h2><div class="filters"><select id="fg" aria-label="Filter by result"><option value="">All results</option><option>Pass</option><option>Fail</option><option>Blocked</option></select><button class="pri" id="copyCases">Copy test cases</button></div></div>
+<table class="stack"><thead><tr><th>#</th><th>Step</th><th>Expected</th><th>Actual</th><th>Result</th><th>Bug</th></tr></thead><tbody id="cases"></tbody></table>
+</section>
+
+<section id="p-bugs" role="tabpanel" hidden>
+<div class="bar"><h2>Bug report</h2><button class="pri" id="copyBugs">Copy bug report</button></div>
+<p class="resp" style="max-width:80ch">IDs match the shared bug sheet. BUG-018 and BUG-019 are new from this run. The others are bugs already on the sheet that I reproduced again on 16 Dec. These new two are not on the sheet yet.</p>
+<div id="bugs"></div>
+</section>
+
+<section id="p-shots" role="tabpanel" hidden>
+<div class="bar"><h2>Screenshots</h2></div>
+<div id="shotlist"></div>
+</section>
+
+<section id="p-log" role="tabpanel" hidden>
+<div class="bar"><h2>API calls behind the steps (<span id="logn"></span>)</h2>
+<div class="filters"><select id="fx" aria-label="Filter by step"><option value="">All steps</option></select><button id="copyLog">Copy log</button></div></div>
+<table class="stack"><thead><tr><th>#</th><th>Step</th><th>Who</th><th>Call</th><th>Status</th><th>Response</th><th>Time (IST)</th></tr></thead><tbody id="log"></tbody></table>
+</section>
+
+<section id="p-method" role="tabpanel" hidden>
+<div class="panels">
+<div class="panel"><h3>Accounts (password "password")</h3><ul>
+<li><b>Admin</b> refresheradmin2@ (opens as Academy Admin); refresheradmin1@ (admin + trainer, opens in Trainer view, used for R1.5)</li>
+<li><b>Trainer</b> refreshertrainer1@ (also holds admin, so it did the trainer actions in R4); refreshertrainer2@ is trainer only (R1.2, R3)</li>
+<li><b>Onboarding</b> refresheronboarding@</li>
+<li><b>QA</b> refresherqa2@, qa3@, qa4@. refresherqa1@ still says "INVALID_CREDENTIALS".</li>
+<li><b>Coach side (R5)</b>: refresherqa2@, qa3@, qa4@ and refreshertrainer2@ were put in a cohort, so they could log in as coaches. A coach with no academy record at all cannot log in on dev, so R5.1 used qa3.</li>
+<li>mooladmin@ was not used, as you asked. The NEW / GRAD / LIVE lists and batch 9203 (35 people) are not needed for Part 4.</li></ul></div>
+<div class="panel"><h3>How it was run</h3><ul>
+<li>Setup and checks by API, signed in as each role (login → OTP → Traya workspace; every call sends x-tenant-id: traya). Each API call is in the call log.</li>
+<li>Screens (access, cohort form, publish dialog, By batch, coach page, banner, attendance warning, trainee card) driven in Chromium; screenshots in the Screenshots tab.</li>
+<li>Email: no mail can be received on dev (BUG-008), so any step that needs a real mailbox is Blocked, with the queued / failed counts as evidence.</li>
+<li>Not done: Android app and a real phone (R5.3), opening the CSV in Excel (R6.4). Check these by hand.</li>
+<li>Scripts: tests/refresher/part4/ (run1–run17.js, u1–u12.js, build.js).</li></ul></div>
+<div class="panel"><h3>Fixtures left on dev (all QA-P4)</h3><ul>
+<li>Cohorts: QA-P4 Cohort Mumbai, QA-P4 Coach login cohort, QA-P4 Archive check (cohort).</li>
+<li>Published (people were assigned; emails failed): QA-P4 R4 Assign and email (9 people), QA-P4 Coach read check (4), QA-P4 R4 Live change check (3), QA-P4 Archive check (2).</li>
+<li>Drafts: QA-P4 R2 cohort lock check, QA-P4 R3 Draft check, QA-P4 R3 Empty publish check, QA-P4 R4 Select all 200+ (draft, 233 people), QA-P4 R4 Copy absent / Copy unread (draft), QA-P4 R4 By batch check (draft), QA-P4 R4 Publish dialog (draft). Never publish the drafts.</li>
+<li>One archived: QA-P4 route probe. Nothing real was touched; all assignees are QA fixtures or the refresher test logins.</li></ul></div>
+</div>
+</section>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=D.cases;
+document.getElementById('pct').innerHTML=`${D.cnt.Pass||0}<small>/${C.length} pass</small>`;
+document.getElementById('counts').innerHTML=`<span><b>${D.cnt.Fail||0}</b> fail</span><span><b>${D.cnt.Blocked||0}</b> blocked</span><span><b>${D.bugs.length}</b> bugs (2 new)</span><span><b>${D.log.length}</b> API calls</span>`;
+document.getElementById('strip').innerHTML=C.map(c=>`<button class="cell ${c.verdict}" data-id="${c.id}" title="${esc(c.id+' '+c.step+': '+c.verdict)}" style="min-height:62px">${c.id.slice(1)}</button>`).join('');
+document.getElementById('sig').textContent='Each box is a step (1.1 = R1.1). Green pass, red fail, amber blocked. Click one to jump to it.';
+const fg=document.getElementById('fg');
+function drawCases(){let last='';document.getElementById('cases').innerHTML=C.filter(c=>!fg.value||c.verdict===fg.value).map(c=>{let h='';if(c.group!==last){last=c.group;h=`<tr><td colspan="6" style="padding:18px 0 4px;border:0"><h3 style="margin:0;font-size:18px">${esc(c.group)}</h3></td></tr>`;}
+ return h+`<tr id="c-${c.id}"><td class="sid">${c.id}</td><td>${esc(c.step)}</td><td>${esc(c.expected)}</td><td class="resp" style="max-width:62ch;color:var(--ink)">${esc(c.actual)}</td><td><span class="v ${c.verdict}">${c.verdict}</span></td><td>${esc(c.bug.replace(/,/g,', '))}</td></tr>`}).join('');}
+fg.onchange=drawCases;drawCases();
+document.getElementById('bugs').innerHTML=D.bugs.map(b=>`<article class="bug ${b.sev==='Low'?'P3':''}"><h3>${b.id} · ${esc(b.title)}</h3><div class="meta"><span>Severity <b>${b.sev}</b></span><span>${b.isNew?'<b>New</b> from this run':'Already on the bug sheet, seen again'}</span><span>Steps <b>${b.steps.join(', ')}</b></span></div><dl><dt>Steps to reproduce</dt><dd><ol>${b.repro.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></dd><dt>Expected</dt><dd>${esc(b.expected)}</dd><dt>Actual</dt><dd>${esc(b.actual)}</dd><dt>Evidence</dt><dd>${esc(b.evidence)}</dd></dl></article>`).join('');
+document.getElementById('shotlist').innerHTML=Object.entries(D.shots).filter(([k,v])=>v.length).map(([k,v])=>{const c=C.find(x=>x.id===k);return `<h3 style="margin:22px 0 8px;font-size:18px">${k} · ${esc(c.step)} <span class="v ${c.verdict}">${c.verdict}</span></h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">${v.map(f=>`<figure style="margin:0"><img alt="${esc(k+' '+f)}" src="${D.files[f]}" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px"><figcaption class="resp">${esc(f.replace(/^R\d\.\d-/,'').replace(/-/g,' '))}</figcaption></figure>`).join('')}</div>`}).join('');
+const fx=document.getElementById('fx');fx.innerHTML+=[...new Set(D.log.map(r=>r.step))].map(s=>`<option>${s}</option>`).join('');
+const shown=()=>D.log.filter(r=>!fx.value||r.step===fx.value);
+function drawLog(){const s=shown();document.getElementById('logn').textContent=s.length;document.getElementById('log').innerHTML=s.map(r=>`<tr><td class="sid">${r.n}</td><td>${r.step}</td><td>${esc(r.who)}</td><td><code>${esc(r.call)}</code>${r.body?`<br><span class="resp">${esc(r.body.slice(0,160))}</span>`:''}</td><td>${r.status}</td><td class="resp">${esc((r.resp||'').slice(0,200))}</td><td>${esc(r.time)}</td></tr>`).join('');}
+fx.onchange=drawLog;drawLog();
+const tabs=['cases','bugs','shots','log','method'];
+function show(){const h=location.hash.slice(1);const t=tabs.includes(h)?h:'cases';for(const k of tabs){document.getElementById('p-'+k).hidden=k!==t;document.getElementById('t-'+k).setAttribute('aria-selected',k===t)}}
+addEventListener('hashchange',show);show();
+document.getElementById('strip').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;fg.value='';drawCases();location.hash='cases';setTimeout(()=>document.getElementById('c-'+b.dataset.id)?.scrollIntoView({block:'center'}),50);};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast('Copied')}catch{toast('Copy was blocked by the browser')}};
+document.getElementById('copyCases').onclick=()=>copy('PART 4 Refreshers, re-run 16 Dec 2026: '+D.cnt.Pass+' pass, '+(D.cnt.Fail||0)+' fail, '+(D.cnt.Blocked||0)+' blocked\n'+C.map(c=>`${c.id} | ${c.step} | Expected: ${c.expected} | Actual: ${c.actual} | ${c.verdict}${c.bug?' | '+c.bug:''}`).join('\n'));
+document.getElementById('copyBugs').onclick=()=>copy(D.bugs.map(b=>`${b.id} [${b.sev}] ${b.title}\nSteps: ${b.steps.join(', ')}\nTo reproduce:\n${b.repro.map((s,i)=>`  ${i+1}. ${s}`).join('\n')}\nExpected: ${b.expected}\nActual: ${b.actual}\nEvidence: ${b.evidence}`).join('\n\n'));
+document.getElementById('copyLog').onclick=()=>copy(shown().map(r=>`${r.n}\t${r.step}\t${r.who}\t${r.call}\t${r.status}\t${r.time}\t${(r.resp||'').slice(0,160)}`).join('\n'));
+}
+</script>
+</body>
+</html>

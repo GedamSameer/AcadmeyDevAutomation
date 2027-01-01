@@ -1,0 +1,723 @@
+[
+ {
+  "id": "S1.1",
+  "verdict": "Pass",
+  "title": "Induction batch from master sheet with 0 rows",
+  "evidence": "Master sheet validate and onboard with 0 rows are both refused with 400 \"No rows to validate.\" / \"No rows to onboard.\" No batch is created (matches the dev note \"You can't create a batch with no rows\").",
+  "batch": "—",
+  "shots": [
+   "api"
+  ]
+ },
+ {
+  "id": "S1.2",
+  "verdict": "Pass",
+  "title": "Start batch on an empty batch",
+  "evidence": "Empty batch 9407 (its only person was moved out): Start wizard shows \"Please upload a CSV or add refresher agents above before starting.\" and \"Proceed to Launch\" is disabled, so \"Confirm & Start Batch\" cannot be reached.",
+  "batch": "9407",
+  "shots": [
+   "s12_02_wizard.png"
+  ]
+ },
+ {
+  "id": "S1.3",
+  "verdict": "Pass",
+  "title": "2 people via Add trainee + 6 via CSV land in the same batch",
+  "evidence": "Batch 9401 created with 2 people (sheet), then CSV job job-291000b4 added 6 (successCount 6, failed 0). Roster shows 8 in one batch; no second batch was created.",
+  "batch": "9401"
+ },
+ {
+  "id": "S1.4",
+  "verdict": "Pass",
+  "title": "Start wizard step 1 counts",
+  "evidence": "Wizard shows \"(8 trainees) 8 Induction / 0 Refresher batch\". Note: the \"Restart from Day 1\" box is ticked by default.",
+  "batch": "9401",
+  "shots": [
+   "s14_02_wizard.png"
+  ]
+ },
+ {
+  "id": "S1.5",
+  "verdict": "Pass",
+  "title": "Confirm & Start Batch (8)",
+  "evidence": "Button text \"Confirm & Start Batch (8)\"; POST /start 200 {emailed:8,total:8}; dialog \"Batch Started Successfully — 8/8 welcome notification emails dispatched.\"; Start button gone; only Day 1 unlocked.",
+  "batch": "9401",
+  "shots": [
+   "s15_05_after-start.png"
+  ]
+ },
+ {
+  "id": "S1.6",
+  "verdict": "Out of Scope",
+  "title": "Welcome email content in the inbox",
+  "evidence": "No mailbox on dev (agreed with the user). The start API reports emailed 8/8.",
+  "batch": "9401"
+ },
+ {
+  "id": "S1.7",
+  "verdict": "Pass",
+  "title": "Unlock Day 2, 3, 4 without reload, then reload",
+  "evidence": "Unlock day clicked 3 times; after a fresh read of the batch Day 1-4 are unlocked.",
+  "batch": "9401",
+  "shots": [
+   "s17b_04_Unlock_day.png"
+  ]
+ },
+ {
+  "id": "S1.8",
+  "verdict": "Pass",
+  "title": "Same batch in 2 tabs: unlock in tab 1, change a setting in tab 2",
+  "evidence": "Tab 2 batch-type change returned 409 \"Conflict: batch was modified by another session. Please reload and try again.\" and the UI showed \"Reloaded the latest version. Please redo your last change.\" The unlocked days from tab 1 stayed, type stayed Induction.",
+  "batch": "9401",
+  "shots": [
+   "s18_tab2-after.png"
+  ]
+ },
+ {
+  "id": "S1.9",
+  "verdict": "Pass",
+  "title": "Assign QA for Buddy Up and Certification",
+  "evidence": "Offline-track batch 9404 (UI): Buddy Up 8 calls (2 QAs), Certificate 6 calls scheduled; slots show 10:00 AM / 10:30 AM ... with scheduled date. On the QA - Refresher Probeg track the same assignment works only by API (the Assign QA tab does not list it, see BUG-P3-01). Meetings are not created by sync-slots, so the real call time in IST could not be read from a meeting object.",
+  "batch": "9404 (Offline), 9401 (API)",
+  "shots": [
+   "s19d_03_picked.png",
+   "s19e_04_picked.png"
+  ]
+ },
+ {
+  "id": "S1.10",
+  "verdict": "Fail",
+  "title": "QA fails one trainee; recert round opens after recert day unlock",
+  "evidence": "On \"QA - Refresher Probeg\" (9401): the failed trainee gets certification \"failed\" and recertification round1_in_progress, but Settings → Unlock recert day is disabled: \"No recert program is configured for this track — add its round forms in the CMS first.\" (BUG-P3-02). On the Offline track (9410) the flow works: fail → Unlock recert day (POST /recert-day 200) → recert slot assigned (POST /qa-assignment 200).",
+  "batch": "9401, 9410",
+  "bug": "BUG-P3-02",
+  "shots": [
+   "s110d_02_tab_Schedule.png",
+   "s110j_03_Unlock_recert_day.png"
+  ]
+ },
+ {
+  "id": "S1.11",
+  "verdict": "Pass",
+  "title": "Activate in CRM on a certified trainee",
+  "evidence": "Certified trainee (certifiedAt set after content + test gates) → Actions → Activate in CRM → POST /activate-crm 200 {activeInCrm:true}; CRM user is_active false → true; profile shows the \"Active in CRM\" chip. The CRM all-day break flag could not be read from the CRM API.",
+  "batch": "9401",
+  "shots": [
+   "s111d_04_last_Activate_in_CRM.png"
+  ]
+ },
+ {
+  "id": "S1.12",
+  "verdict": "Pass",
+  "title": "Activate in CRM refused for uncertified / exited / on-hold; trainer has no button",
+  "evidence": "Admin: uncertified 409 NOT_CERTIFIED; on-hold (exit request pending) 409 ON_HOLD \"on hold for a pending review\"; exited (performance) 409 TRAINEE_EXITED \"has exited training and cannot be activated\". Trainer and Onboarding: 403 \"belongs to academy admins\". Trainer UI Actions menu has no \"Activate in CRM\".",
+  "batch": "9401, 9410, 9414"
+ },
+ {
+  "id": "S2.1",
+  "verdict": "Pass",
+  "title": "One new trainee → Start",
+  "evidence": "Wizard button \"Confirm & Start Batch (1)\"; POST /start 200 {emailed:1,total:1}; dialog \"1/1 welcome notification emails dispatched.\"",
+  "batch": "9405",
+  "shots": [
+   "s21_05_after-start.png"
+  ]
+ },
+ {
+  "id": "S2.2",
+  "verdict": "Pass",
+  "title": "Assign QA on a 1-trainee batch",
+  "evidence": "Buddy Up: 1 QA, 1 slot (10:00 AM); Certificate: 1 QA, 1 slot (10:30 AM). Roster/slots show the real name \"QA P3 S2 Vikram866\", not \"Trainee 1\". The same QA is disabled for Certificate (\"Booked in Slot 1 (Buddy Up Review: …)\") so a second QA had to be picked.",
+  "batch": "9405",
+  "shots": [
+   "s22_Certificate_04_picked.png"
+  ]
+ },
+ {
+  "id": "S3.1",
+  "verdict": "Pass",
+  "title": "30 people → Start",
+  "evidence": "Wizard shows \"Confirm & Start Batch (30)\"; POST /start emailed 30/30; dialog \"30/30 welcome notification emails dispatched.\" (30 people were onboarded by master sheet, not CSV.)",
+  "batch": "9406",
+  "shots": [
+   "s31_05_after-start.png"
+  ]
+ },
+ {
+  "id": "S3.2",
+  "verdict": "Pass",
+  "title": "Assign QA, Calls per QA = 4",
+  "evidence": "Dialog: \"30 Members – 8 QAs Required (Max 30 Allowed)\". 8 QAs were auto-picked; saved slots: 30, max 4 per QA per day (4,4,4,4,4,4,3,3).",
+  "batch": "9406",
+  "shots": [
+   "s32_02_auto.png"
+  ]
+ },
+ {
+  "id": "S3.3",
+  "verdict": "Pass",
+  "title": "QA with 4 calls already in another batch",
+  "evidence": "In the 9406 dropdown refresherqa1 shows \"Fully booked (4/4 calls in other batches)\" and is disabled (4 calls in 9404).",
+  "batch": "9406",
+  "shots": [
+   "s33_02_dropdown.png"
+  ]
+ },
+ {
+  "id": "S3.4",
+  "verdict": "Pass",
+  "title": "Calls per QA = 2 and \"50m + 10m Break\"",
+  "evidence": "Dialog: \"15 QAs Required\"; text \"Configured: 1 QA can take up to 2 calls.\" 15 QAs auto-selected and saved (15 calls, \"15 trainees deferred (no free slot today)\" shown). Not seen: the Settings text \"1 QA takes up to 2 calls a day (50m…)\". The Settings card is for Buddy Up and still said 4 calls / 25m because I changed Certificate; re-saving Buddy Up with 2/50m stayed disabled.",
+  "batch": "9406",
+  "shots": [
+   "s34_04_auto.png"
+  ]
+ },
+ {
+  "id": "S3.5",
+  "verdict": "Pass",
+  "title": "Same QA at 4 PM in batch A, then 4 PM in batch B",
+  "evidence": "Batch A (9409) saved QA6 at 04:00 PM. In batch B (9410) at 04:00 PM QA6 shows \"Booked in Slot 1 (Traya Bangalore Offline 9409)\" and is disabled; at 07:00 PM the same QA is \"Available\".",
+  "batch": "9409, 9410",
+  "shots": [
+   "s35b_04_dropdown.png",
+   "s35b_07_dropdown.png"
+  ]
+ },
+ {
+  "id": "S4.1",
+  "verdict": "Pass",
+  "title": "Refresher batch, Start wizard, search \"Include existing staff\"",
+  "evidence": "Batch 9407 (type switched to Refresher, 0 people). Searching \"QA\" (2 chars) shows no result; \"QA Bulk Mumbai 1\" (3+ chars) shows exactly 8 results (cap 8). A batch cannot be created with 0 people, so the empty batch was made by moving the only person out.",
+  "batch": "9407",
+  "shots": [
+   "s41b_03_search.png"
+  ]
+ },
+ {
+  "id": "S4.2",
+  "verdict": "Pass",
+  "title": "Add 4 GRAD + 2 LIVE to the refresher batch",
+  "evidence": "4 certified trainees from running batch 9401 and 2 LIVE agents (QA Bulk Mumbai 112, 113) added from the wizard; dialog \"Added to refresher batch\"; the 4 GRAD in a running batch first got the confirm \"Pull them out of a running batch?\".",
+  "batch": "9407",
+  "shots": [
+   "s42_01_confirm_QA_P3_S1c_Rohan268.png"
+  ]
+ },
+ {
+  "id": "S4.3",
+  "verdict": "Pass",
+  "title": "Add the same GRAD again",
+  "evidence": "Searching the same GRAD shows an \"Enrolled\" badge and no Add button; roster stays at 6 trainees.",
+  "batch": "9407",
+  "shots": [
+   "s43_02_noadd_QA_P3_S1c_Rohan268.png"
+  ]
+ },
+ {
+  "id": "S4.4",
+  "verdict": "Pass",
+  "title": "Wizard counts",
+  "evidence": "\"(6 trainees) 0 Induction / 6 Refresher batch\".",
+  "batch": "9407",
+  "shots": [
+   "s43_03_final.png"
+  ]
+ },
+ {
+  "id": "S4.5",
+  "verdict": "Out of Scope",
+  "title": "Refreshers get the refresher email (no password), no welcome mail",
+  "evidence": "No mailbox on dev. Start returned emailed 6/6 and the wizard says: \"Refresher batch and others who already have a login (6): will receive the batch code and the portal link, told to use their existing login. No password is sent.\"",
+  "batch": "9407",
+  "shots": [
+   "s45_03_step2.png"
+  ]
+ },
+ {
+  "id": "S4.6",
+  "verdict": "Pass",
+  "title": "Badges",
+  "evidence": "All 6 show \"Refresher batch (1)\" including the two LIVE agents.",
+  "batch": "9407",
+  "shots": [
+   "s43_03_final.png"
+  ]
+ },
+ {
+  "id": "S4.7",
+  "verdict": "Pass",
+  "title": "Old batch no longer shows them, nor Assign QA",
+  "evidence": "9401 now lists only 4 members; its Buddy Up and Certificate QA slots were trimmed from 8 to 4 and name only the remaining people.",
+  "batch": "9401"
+ },
+ {
+  "id": "S4.8",
+  "verdict": "Pass",
+  "title": "S4a same track, \"Restart from Day 1\" unticked",
+  "evidence": "Progress (12/12 sessions) and certification \"passed\" + certifiedAt are kept; previousBatches records 9401 as COMPLETED.",
+  "batch": "9407"
+ },
+ {
+  "id": "S4.9",
+  "verdict": "Pass",
+  "title": "S4b new track (Offline) with restart",
+  "evidence": "GRAD moved from the QA track to Offline batch 9411: \"different module, so progress restarted from Day 1 (earlier progress and certification are archived)\". Trainee now has no certification, 0 sessions done; previousBatches and trackArchive hold the old record. Note: the trainee id changes (new record).",
+  "batch": "9411"
+ },
+ {
+  "id": "S4.10",
+  "verdict": "Pass",
+  "title": "GRAD cert call qa-meet-<id>-cert",
+  "evidence": "After the move the cert meeting for the new trainee record (qa-meet-tr-7854e856-cert) is issued: token 200 for the assigned QA, no 410. The first pass on it gives certification \"in_progress\" with only the new result, so the old passed result is not counted. (The slot was added by API because the Assign QA dialog deferred 2 of 3 trainees, \"no free slot today\".)",
+  "batch": "9411"
+ },
+ {
+  "id": "S4.11",
+  "verdict": "Pass",
+  "title": "CRM after refresher",
+  "evidence": "LIVE agent 112 stays active (is_active true) with role chat; GRAD moved to the Offline track has CRM role medical_rep (the Offline track role).",
+  "batch": "9407, 9411"
+ },
+ {
+  "id": "S5.1",
+  "verdict": "Pass",
+  "title": "PIP batch with 5 LIVE + 1 cert-fail person",
+  "evidence": "PIP batch 9412 (1 new hire + QA Bulk Mumbai 114-118 as LIVE + the cert-failed trainee added from the Start wizard). Roster badges show \"PIP\" pills.",
+  "batch": "9412",
+  "shots": [
+   "s51_final.png"
+  ]
+ },
+ {
+  "id": "S5.2",
+  "verdict": "Pass",
+  "title": "Wizard counts",
+  "evidence": "\"(7 trainees) 1 Induction / 6 Refresher batch\": people with an existing login count as Refresher batch, the new hire as Induction.",
+  "batch": "9412"
+ },
+ {
+  "id": "S5.3",
+  "verdict": "Pass",
+  "title": "Cert-fail person: no recert slot from Day 1; old recert state archived",
+  "evidence": "Adding the cert-failed trainee returned progressReset true, qaOutcomeCleared true, clearedRecertRounds 1 (\"Progress restarted from Day 1 (earlier progress and certification are archived)\").",
+  "batch": "9412"
+ },
+ {
+  "id": "S5.4",
+  "verdict": "Out of Scope",
+  "title": "Start: PIP people get refresher mail, new hire welcome mail",
+  "evidence": "No mailbox on dev. Start emailed 7/7; wizard step 2 lists \"Induction Trainees (1): login email, default password…\" and \"Refresher batch and others who already have a login (6): … No password is sent.\"",
+  "batch": "9412",
+  "shots": [
+   "s54_03_step2.png"
+  ]
+ },
+ {
+  "id": "S5.5",
+  "verdict": "Blocked",
+  "title": "Refreshers → Assign agents → By batch → this PIP batch",
+  "evidence": "\"Check batch members\" fails with 503 DIRECTORY_UNAVAILABLE \"Could not reach the user directory\" (GET /api/refreshers/cohorts/:id/agents and POST /assignments/resolve), so the preview cannot be shown. Retry when the CRM directory is back.",
+  "batch": "9412",
+  "shots": [
+   "s55_01_preview.png"
+  ]
+ },
+ {
+  "id": "S5.6",
+  "verdict": "Pass",
+  "title": "Assign with reason \"Low QA score\", note over 280 characters",
+  "evidence": "The \"Reason note\" box has maxlength 280: typing 300 characters keeps only 280, so a longer note cannot be entered. (The assign itself could not be completed, see S5.5.)",
+  "batch": "9412",
+  "shots": [
+   "s55_02_longnote.png"
+  ]
+ },
+ {
+  "id": "S5.7",
+  "verdict": "Blocked",
+  "title": "Trainee batch, progress, role unchanged after a refresher assign",
+  "evidence": "Not run: the refresher assign needs the directory service (see S5.5).",
+  "batch": "9412"
+ },
+ {
+  "id": "S6.1",
+  "verdict": "Pass",
+  "title": "Mixed batch: 2 new + 2 CSV + wizard GRAD, PIP person, LIVE",
+  "evidence": "Mixed batch 9413: 2 by sheet, 2 by CSV (job ok 2, failed 0), then Rohan268 (GRAD), Bulk Mumbai 114 (from the PIP batch) and 119 (LIVE) from the wizard. Counts \"(7 trainees) 4 Induction / 3 Refresher batch\".",
+  "batch": "9413",
+  "shots": [
+   "s61_final.png"
+  ]
+ },
+ {
+  "id": "S6.2",
+  "verdict": "Out of Scope",
+  "title": "Start: welcome mail to new, refresher mail to refreshers, one mail each",
+  "evidence": "No mailbox on dev. Wizard step 2 splits Induction Trainees (4) / Refresher batch (3); start returned emailed 7 of total 7, which is one mail per person.",
+  "batch": "9413",
+  "shots": [
+   "s62_03_step2.png"
+  ]
+ },
+ {
+  "id": "S6.3",
+  "verdict": "Pass",
+  "title": "GRAD in a 2nd refresher batch",
+  "evidence": "Rohan268 shows \"Refresher batch (2)\" and previousBatches lists both 9401 and 9407 (COMPLETED).",
+  "batch": "9413"
+ },
+ {
+  "id": "S6.4",
+  "verdict": "Pass",
+  "title": "Person from the PIP batch",
+  "evidence": "Bulk Mumbai 114 shows \"Refresher batch (1)\" with previous batch 9412 (TRANSFERRED). Not checked: that the old refresher assignment is kept (needs the refresher assign, blocked, see S5.5).",
+  "batch": "9413"
+ },
+ {
+  "id": "S7.1",
+  "verdict": "Pass",
+  "title": "Started batch: Start wizard",
+  "evidence": "\"Start batch\" button is not shown on the started batch 9413; Add existing is the only way.",
+  "batch": "9413"
+ },
+ {
+  "id": "S7.2",
+  "verdict": "Pass",
+  "title": "Inside the window: Add existing 1 PIP, 1 GRAD, 1 LIVE",
+  "evidence": "All three added; the two people in running batches got a confirm (409 IN_LIVE_BATCH, then confirmMove). Responses carry emailQueued true. CRM role of the added LIVE/PIP people = chat (the track role).",
+  "batch": "9413"
+ },
+ {
+  "id": "S7.3",
+  "verdict": "Pass",
+  "title": "GRAD same track, restart not ticked",
+  "evidence": "\"Progress and certification were kept\": 12 of 12 sessions still done and cert still passed after the move.",
+  "batch": "9413"
+ },
+ {
+  "id": "S7.4",
+  "verdict": "Pass",
+  "title": "Restart ticked",
+  "evidence": "\"Progress restarted from Day 1 (earlier progress and certification are archived)\": 0 sessions done, no certification, previous batches kept.",
+  "batch": "9413"
+ },
+ {
+  "id": "S7.5",
+  "verdict": "Blocked",
+  "title": "New person added on Day 3+, seen from their own login",
+  "evidence": "Added a new hire to 9413 after Day 4 was unlocked; the trainee has its own startedAt (16:24), so per-person pacing exists. The learner view could not be opened: the default password only goes out by email (no mailbox) and \"password\" is rejected.",
+  "batch": "9413"
+ },
+ {
+  "id": "S7.6",
+  "verdict": "Pass",
+  "title": "After the window: trainer vs admin",
+  "evidence": "Same rules as PART 2 cases 2.1-A/F/C/R (trainer and onboarding refused) and 2.2-A/F/C/R (admin allowed with confirm). Covered by the PART 2 run (all 8 Pass, same day); not re-run here because it needs the window set to 0 in the CMS.",
+  "batch": "9413"
+ },
+ {
+  "id": "S7.7",
+  "verdict": "Pass",
+  "title": "Notify / Resend onboarding emails",
+  "evidence": "Settings → Resend onboarding emails: POST /notify 200, dialog \"12 member(s) notified\"; the list includes the CSV people and the Add-existing people. No \"No matching members\" error.",
+  "batch": "9413",
+  "shots": [
+   "s77_03_Resend_onboarding_emails.png"
+  ]
+ },
+ {
+  "id": "S8.1",
+  "verdict": "Pass",
+  "title": "Admin: Change batch, same-track batch",
+  "evidence": "Meera267 moved 9413 → 9407 (both on QA - Refresher Probeg). \"Progress and certification were kept\": 12 of 12 sessions and cert passed. Previous batches list 9401, 9407, 9413; badge Refresher batch (3). The move first returned 409 IN_LIVE_BATCH (target running) and went through with confirm.",
+  "batch": "9413 → 9407"
+ },
+ {
+  "id": "S8.2",
+  "verdict": "Pass",
+  "title": "Different-track batch",
+  "evidence": "UI: Aarav264 (9407) → Offline 9411. Dialog 1: '\"Traya Bangalore Offline 9411\" is a DIFFERENT cohort … progress will be archived'. Dialog 2: \"Pull them out of a running batch?\". API: progressReset true, 0 sessions done. API: Diya265 (9401, with Buddy and Certificate slots) → Offline 9405: archived, slots in 9401 went from 1/1 to 0/0, gone from 9401.",
+  "batch": "9407 → 9411, 9401 → 9405",
+  "shots": [
+   "s82b_02_picked.png",
+   "s82b_03_done0.png",
+   "s82b_04_done1.png"
+  ]
+ },
+ {
+  "id": "S8.3",
+  "verdict": "Pass",
+  "title": "Current batch is not in the Change batch list",
+  "evidence": "Dropdown for a trainee in 9413 has no 9413 option (330 other options). For a trainee in 9407 the 9407 option is also absent.",
+  "batch": "9413",
+  "shots": [
+   "s83b_01_options.png"
+  ]
+ },
+ {
+  "id": "S8.4",
+  "verdict": "Pass",
+  "title": "Trainer cannot move",
+  "evidence": "Trainer (API as refreshertrainer1 in trainer view): move-batch 403 \"Moving trainees between batches belongs to admin roles.\" The trainer UI Actions menu has no Change batch.",
+  "batch": "9413"
+ },
+ {
+  "id": "S8.5",
+  "verdict": "Pass",
+  "title": "On-hold trainee, cross-track move",
+  "evidence": "Move to a batch on another track: 409 \"Trainee is on hold\".",
+  "batch": "9410"
+ },
+ {
+  "id": "S8.6",
+  "verdict": "Pass",
+  "title": "Moved person with open QA / Buddy Up meeting",
+  "evidence": "Diya265 had 1 Buddy Up and 1 Certificate slot in 9401. After the cross-track move the old batch has 0 and 0 slots for them.",
+  "batch": "9401"
+ },
+ {
+  "id": "S8.7",
+  "verdict": "Pass",
+  "title": "New hire moved between unstarted batches, then B started",
+  "evidence": "Moved Isha303 (new hire) from another unstarted batch into unstarted 9408; started 9408: emailed 2 of total 2, so the moved hire is in the welcome mailing (mail content is out of scope on dev).",
+  "batch": "9408"
+ },
+ {
+  "id": "S8.8",
+  "verdict": "Pass",
+  "title": "Stale tab save does not undo a move",
+  "evidence": "Read batch 9413, moved Rohan268 out in another call, then saved the old copy: 409 \"Conflict: batch was modified by another session…\". Rohan268 stayed in the new batch. A fresh copy saved OK (200) and the move still held.",
+  "batch": "9413, 9407"
+ },
+ {
+  "id": "S8.9",
+  "verdict": "Pass",
+  "title": "Person in 2 batches is not possible",
+  "evidence": "Adding Bulk Mumbai 119 (in 9413) to 9407: 409 IN_LIVE_BATCH, then confirm moved them. After: in 9407 only. (v1 limit, Pass per plan.)",
+  "batch": "9413 → 9407"
+ },
+ {
+  "id": "S9.1",
+  "verdict": "Pass",
+  "title": "Same GRAD in a 3rd refresher batch",
+  "evidence": "Meera267: \"Refresher (3)\"; previous batches 9401, 9407, 9413 in that order, all COMPLETED.",
+  "batch": "9407"
+ },
+ {
+  "id": "S9.2",
+  "verdict": "Pass",
+  "title": "Add existing again to the same batch",
+  "evidence": "\"QA P3 S1c Meera267 is already in this batch. Nothing was changed.\"; count and tag unchanged.",
+  "batch": "9407"
+ },
+ {
+  "id": "S9.3",
+  "verdict": "Pass",
+  "title": "Open full history",
+  "evidence": "History shows the batch name (e.g. \"Traya Bangalore Online / Probeg 9407 Refresher batch (3) … current\"), no raw id.",
+  "batch": "9407",
+  "shots": [
+   "s93_02_Open_full_history.png"
+  ]
+ },
+ {
+  "id": "S9.4",
+  "verdict": "Pass",
+  "title": "Reset cohort on the old batch does not reset the person",
+  "evidence": "Settings → Reset cohort on 9413 (an earlier batch of Meera267 and Rohan268): confirm \"Reset ALL 8 trainees\" (8 = active members). After: members 0 sessions; Meera267 and Rohan268 (moved out) keep 12 sessions and cert passed.",
+  "batch": "9413",
+  "shots": [
+   "s143adm_02_after.png"
+  ]
+ },
+ {
+  "id": "S10.1",
+  "verdict": "Pass",
+  "title": "Trainer raises Exit (BREAK)",
+  "evidence": "Trainer: POST /maker-checker TRAINEE_EXIT 201, trainee isFrozen true \"Exit requested - awaiting admin approval\". Direct exit: 409 EXIT_REQUIRES_APPROVAL \"needs maker-checker approval\".",
+  "batch": "9410"
+ },
+ {
+  "id": "S10.2",
+  "verdict": "Pass",
+  "title": "On-hold trainee cert submit",
+  "evidence": "QA submits cert form for the on-hold trainee: 409 \"Trainee is on hold\". (Buddy Up submit not separately run; same hold check.)",
+  "batch": "9410"
+ },
+ {
+  "id": "S10.3",
+  "verdict": "Pass",
+  "title": "ADM2 approves → Exited (break); visible in batch Exited tab and in pool",
+  "evidence": "Approving as the requester (trainer, who is also an admin) is refused: 403 \"Academy admins only.\" ADM2 approve 200 → EXITED_BREAK. Batch page shows tab \"Exited (1)\"; pool lists the trainee with exitState EXIT_COMPLETED.",
+  "batch": "9410",
+  "shots": [
+   "s103_01_batch.png"
+  ]
+ },
+ {
+  "id": "S10.4",
+  "verdict": "Pass",
+  "title": "PERFORMANCE exit with deactivate → progress deleted, CRM deactivated, AI report",
+  "evidence": "Trainee with 3 sessions + 1 viewed resource: after approve → EXITED_PERFORMANCE, 0 sessions, 0 viewed, pool accountStatus DEACTIVATED, exitSummary text generated (names modules passed and failed).",
+  "batch": "9412"
+ },
+ {
+  "id": "S10.5",
+  "verdict": "Pass",
+  "title": "Re-enter while deactivated",
+  "evidence": "409 \"Reactivate this trainee before assigning a batch\".",
+  "batch": "9413"
+ },
+ {
+  "id": "S10.6",
+  "verdict": "Fail",
+  "title": "Pool → Activate → Re-enter into a new-track batch",
+  "evidence": "Activate 200 (POOL) → Re-enter into Offline 9405 (QA track → Offline): ACTIVE, track imp-offline, certification empty, history EXIT → ACTIVATE → REENTER → ASSIGN_BATCH. But the badge is \"Induction\", not \"Refresher batch (n)\". The person was a new hire who never certified, so it may be by design; raise with dev.",
+  "batch": "9413 → 9405",
+  "bug": "BUG-P3-05"
+ },
+ {
+  "id": "S10.7",
+  "verdict": "Pass",
+  "title": "Activate on a break exit changes nothing",
+  "evidence": "POST /activate on EXITED_BREAK: 200 but status stays EXITED_BREAK and batch unchanged.",
+  "batch": "9413"
+ },
+ {
+  "id": "S10.8",
+  "verdict": "Fail",
+  "title": "Re-enter someone who is not in the pool",
+  "evidence": "400, but the text is \"No exit record — nothing to re-enter\", not \"Trainee is not in the pool\". Status code matches; message differs from the plan.",
+  "batch": "9407",
+  "bug": "BUG-P3-06"
+ },
+ {
+  "id": "S10.9",
+  "verdict": "Pass",
+  "title": "Exit again after a completed exit",
+  "evidence": "Direct exit: 409 EXIT_NOT_RETRYABLE \"This exit is already complete\". New request: 409 \"Trainee has already exited\".",
+  "batch": "9413"
+ },
+ {
+  "id": "S11.1",
+  "verdict": "Pass",
+  "title": "Recert slot before recert day is unlocked",
+  "evidence": "POST /qa-assignment 409 \"Unlock the recertification day first.\" (via UI-captured call).",
+  "batch": "9410"
+ },
+ {
+  "id": "S11.2",
+  "verdict": "Pass",
+  "title": "Round 2 slot while round 1 is open",
+  "evidence": "422 \"Recertification round 2 is not open for this trainee.\"",
+  "batch": "9414"
+ },
+ {
+  "id": "S11.3",
+  "verdict": "Pass",
+  "title": "New hire and refresher both fail all recert rounds → auto exit",
+  "evidence": "9414 (Offline): new hire Rohan880 and LIVE agent Mumbai 122 failed cert, recert day unlocked, failed round 1 (admin ALLOW_NEXT), failed round 2. Both became EXITED_PERFORMANCE (\"Failed recertification round 2 (the last round)\"), appear in the pool, exit summary generated, and the batch has 0 certificate and 0 recert slots left. CRM stays active (no deactivate).",
+  "batch": "9414"
+ },
+ {
+  "id": "S11.4",
+  "verdict": "Pass",
+  "title": "Form \"passed\" ticked but fail answers",
+  "evidence": "Submit with passed:true and fail answers: server saved passed=false, score 0/98 and counted a fail.",
+  "batch": "9414"
+ },
+ {
+  "id": "S11.5",
+  "verdict": "Pass",
+  "title": "Cert day locked and QA submits",
+  "evidence": "Cert session still locked, slot assigned: 409 \"The certification day is still locked for this batch.\"; certification stays empty.",
+  "batch": "9415"
+ },
+ {
+  "id": "S12.1",
+  "verdict": "Pass",
+  "title": "Certified trainee row with another batch no.",
+  "evidence": "Validate offers only Move / Skip. With no decision (or decision \"update\") the row is skipped with \"Needs a decision…\"; Meera267 still 12 sessions, cert passed. Nothing wiped.",
+  "batch": "9413"
+ },
+ {
+  "id": "S12.2",
+  "verdict": "Pass",
+  "title": "LIVE agent row",
+  "evidence": "Added as Refresher (1); CRM stays active and role chat (the module role).",
+  "batch": "9413"
+ },
+ {
+  "id": "S12.3",
+  "verdict": "Pass",
+  "title": "Running-batch trainee row: admin vs onboarding",
+  "evidence": "Admin sees Move / Skip. Onboarding and trainer see only Skip; move attempt 403 \"Only academy admins can pull someone out of a running batch…\".",
+  "batch": "9413"
+ },
+ {
+  "id": "S12.4",
+  "verdict": "Pass",
+  "title": "CRM name in other case / spacing",
+  "evidence": "Row \"  qa  BULK   mumbai 125 \" matched the CRM account by phone and was onboarded. Note: the academy record keeps the messy spelling from the sheet while the CRM keeps the clean name.",
+  "batch": "9413",
+  "bug": "BUG-P3-07"
+ },
+ {
+  "id": "S12.5",
+  "verdict": "Pass",
+  "title": "Update details of a running trainee from the sheet",
+  "evidence": "Decision update: \"Already a trainee — details merged (progress kept)\". DOB, employee id and versant score changed; sessions (12) and cert (passed) unchanged. Notes: the name edit was not applied, and the roster email was rewritten from the new employee id (differs from the account email).",
+  "batch": "9407",
+  "bug": "BUG-P3-07"
+ },
+ {
+  "id": "S13.1",
+  "verdict": "Pass",
+  "title": "Admin: Change Track / Module",
+  "evidence": "Offline 9415 → QA - Refresher Probeg: confirm warns it archives progress of all 1 trainees; result \"changed\", name now \"Traya Bangalore QA - Refresher Probeg 9415\", unlocked days cleared, trainee track new, 0 sessions, old progress in trackArchive, CRM role chat. Not verified: that Day 1 opens immediately (no trainee login on dev).",
+  "batch": "9415",
+  "shots": [
+   "s131_02_after-select.png",
+   "s131_03_done.png"
+  ]
+ },
+ {
+  "id": "S13.2",
+  "verdict": "Pass",
+  "title": "Same track",
+  "evidence": "changed false, trainees 0, progress and unlocked days unchanged.",
+  "batch": "9415"
+ },
+ {
+  "id": "S13.3",
+  "verdict": "Pass",
+  "title": "Trainer / Onboarding",
+  "evidence": "API: 403 \"Changing a batch's track belongs to academy admins.\" for both. Trainer UI: no Change Track section.",
+  "batch": "9415"
+ },
+ {
+  "id": "S14.1",
+  "verdict": "Pass",
+  "title": "Trainer deletes batch with active trainees",
+  "evidence": "403 \"Deleting a batch belongs to academy admins.\" (trainer, trainer 2, onboarding).",
+  "batch": "9413"
+ },
+ {
+  "id": "S14.2",
+  "verdict": "Pass",
+  "title": "Admin deletes the same batch",
+  "evidence": "409 BATCH_HAS_ACTIVE_TRAINEES \"9 trainee(s) in this batch have not exited…\". Batch and members unchanged.",
+  "batch": "9413"
+ },
+ {
+  "id": "S14.3",
+  "verdict": "Pass",
+  "title": "Reset cohort to Day 1: admin only",
+  "evidence": "Admin sees Reset; confirm says \"Reset ALL 8 trainees\" (active count only). Exited and moved-out people not reset. Trainer view has no Reset and no Delete Batch.",
+  "batch": "9413",
+  "shots": [
+   "s143adm_02_after.png"
+  ]
+ }
+]

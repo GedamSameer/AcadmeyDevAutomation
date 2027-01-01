@@ -1,0 +1,75 @@
+[
+ {
+  "role": "ADM (control)",
+  "field": "name",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "persisted": false,
+  "at": "2026-12-14T05:24:40.108Z"
+ },
+ {
+  "role": "ADM (control)",
+  "field": "viewedResourceIds",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "persisted": true,
+  "at": "2026-12-14T05:24:40.426Z"
+ },
+ {
+  "role": "ADM restore",
+  "status": 200,
+  "restored": true
+ },
+ {
+  "role": "QA2",
+  "field": "viewedResourceIds",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "persisted": true,
+  "at": "2026-12-14T05:24:41.188Z"
+ },
+ {
+  "role": "ADM restore",
+  "status": 200,
+  "restored": true
+ },
+ {
+  "role": "QA2",
+  "field": "spokenTest",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "persisted": true,
+  "at": "2026-12-14T05:24:42.082Z"
+ },
+ {
+  "role": "ADM restore",
+  "status": 200,
+  "restored": true
+ },
+ {
+  "role": "ONB",
+  "field": "spokenTest",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "persisted": true,
+  "at": "2026-12-14T05:24:43.346Z"
+ },
+ {
+  "role": "ADM restore",
+  "status": 200,
+  "restored": true
+ },
+ {
+  "role": "ONB",
+  "field": "completedSessionIds",
+  "status": 200,
+  "resp": "{\"ok\":true}",
+  "persisted": true,
+  "at": "2026-12-14T05:24:44.053Z"
+ },
+ {
+  "role": "ADM restore",
+  "status": 200,
+  "restored": true
+ }
+]

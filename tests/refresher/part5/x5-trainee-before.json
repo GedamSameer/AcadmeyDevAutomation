@@ -1,0 +1,49 @@
+{
+ "id": "tr-b582ccea",
+ "tenantId": "traya",
+ "userId": "e5c68504-1c63-458b-8532-193b3c0fecf5",
+ "batchId": "batch-fc05e163",
+ "createdAt": "2026-12-04T14:37:14.055887Z",
+ "trackId": "imp-offline-male",
+ "name": "QA Bulk Mumbai 202",
+ "completedSessionIds": [],
+ "viewedResourceIds": [],
+ "attempts": {},
+ "history": [],
+ "surveyResponses": {},
+ "trainingTag": "Refresher (1)",
+ "refresherCount": 1,
+ "previousBatches": [],
+ "kind": "refresher",
+ "email": "qa.refresher.bulk-mum-202@internal.traya.health",
+ "roster": {
+  "kind": "refresher",
+  "teamLeader": "qa.refresher.s-adm@internal.traya.health",
+  "accountEmail": "qa.refresher.bulk-mum-202@internal.traya.health",
+  "phone_number": "+911098701202",
+  "trainingRole": "trainee",
+  "existingAccount": true,
+  "reportingManager": "qa.refresher.s-trn@internal.traya.health",
+  "reporting_manager": "qa.refresher.s-trn@internal.traya.health"
+ },
+ "status": "ACTIVE",
+ "checkIns": [],
+ "startedAt": "2026-12-04T14:37:14.075754133Z",
+ "onboarding": {
+  "trainingRole": "trainee"
+ },
+ "presentDays": [],
+ "trainingRole": "trainee",
+ "academyStatus": "ACTIVE",
+ "training_role": "trainee",
+ "auditHistory": [
+  {
+   "action": "BATCH_ASSIGN",
+   "toBatch": "batch-fc05e163",
+   "toTrack": "imp-offline-male",
+   "assignedAt": "2026-12-04T14:37:14.075754133Z",
+   "assignedBy": "admin2@traya.health",
+   "toBatchName": "QA-EVIL-CC A 9185"
+  }
+ ]
+}

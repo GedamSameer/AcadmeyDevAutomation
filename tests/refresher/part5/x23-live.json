@@ -1,0 +1,64 @@
+[
+ {
+  "step": "TRN1 creates review call for own trainee",
+  "status": 201,
+  "mid": "bbb021cb-fe98-468c-912d-ea262ebfa33a",
+  "resp": "{\"meetingId\":\"bbb021cb-fe98-468c-912d-ea262ebfa33a\",\"joinPath\":\"/meet/bbb021cb-fe98-468c-912d-ea262ebfa33a\",\"traineeName\":\"QA P1 New Trainer View\",\"scheduledMee"
+ },
+ {
+  "step": "TRN1 (host) token",
+  "status": 200
+ },
+ {
+  "x": "X2",
+  "role": "QA2",
+  "account": "refresherqa2@traya.health",
+  "token": "403 {\"error\":\"You are not a participant in this call.\"}",
+  "submit": 409,
+  "resp": "{\"error\":\"The certification day is still locked for this batch.\"}",
+  "before": 0,
+  "after": 0,
+  "at": "2026-12-14T05:26:24.044Z",
+  "newSub": null
+ },
+ {
+  "x": "X2",
+  "role": "ONB",
+  "account": "refresheronboarding@traya.health",
+  "token": "403 {\"error\":\"You are not a participant in this call.\"}",
+  "submit": 403,
+  "resp": "{\"error\":\"Your role can't record QA results.\"}",
+  "before": 0,
+  "after": 0,
+  "at": "2026-12-14T05:26:25.113Z",
+  "newSub": null
+ },
+ {
+  "x": "X2",
+  "role": "TRN2",
+  "account": "refreshertrainer2@traya.health",
+  "token": "403 {\"error\":\"You are not a participant in this call.\"}",
+  "submit": 409,
+  "resp": "{\"error\":\"The certification day is still locked for this batch.\"}",
+  "before": 0,
+  "after": 0,
+  "at": "2026-12-14T05:26:26.354Z",
+  "newSub": null
+ },
+ {
+  "x": "X3",
+  "role": "ADM",
+  "account": "refresheradmin2@traya.health",
+  "token": "403 {\"error\":\"You are not a participant in this call.\"}",
+  "submit": 409,
+  "resp": "{\"error\":\"The certification day is still locked for this batch.\"}",
+  "before": 0,
+  "after": 0,
+  "at": "2026-12-14T05:26:27.895Z",
+  "newSub": null
+ },
+ {
+  "step": "TRN1 ends call",
+  "status": 200
+ }
+]

@@ -1,0 +1,38 @@
+{
+ "batch": "batch-322f9daf",
+ "trainees": [
+  {
+   "id": "tr-4f3da8bf",
+   "name": "QA RT5 Sec Kabir030"
+  },
+  {
+   "id": "tr-769ae0e4",
+   "name": "QA RT5 Sec Diya400"
+  },
+  {
+   "id": "tr-36e500fa",
+   "name": "QA RT5 Sec Aarav642"
+  }
+ ],
+ "date": "2026-12-16",
+ "qa": {
+  "QA2": {
+   "id": "9ebd0345-0c8c-4a7e-b8d5-74825d6f849e",
+   "name": "Refresher QA2",
+   "email": "refresherqa2@traya.health",
+   "isQuality": true
+  },
+  "QA3": {
+   "id": "5fc36080-440f-40bc-adf0-aae285835732",
+   "name": "Refresher QA3",
+   "email": "refresherqa3@traya.health",
+   "isQuality": true
+  },
+  "QA4": {
+   "id": "afcd170b-ff13-4420-801f-8ff85c44c9ad",
+   "name": "Refresher QA4",
+   "email": "refresherqa4@traya.health",
+   "isQuality": true
+  }
+ }
+}

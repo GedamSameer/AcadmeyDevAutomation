@@ -1,0 +1,132 @@
+[
+ {
+  "id": "BUG-018",
+  "sev": "Medium",
+  "isNew": true,
+  "title": "Cohort preview and the agents list include a person who is already an ACTIVE trainee",
+  "steps": [
+   "R2.2",
+   "R4.7",
+   "R6.5"
+  ],
+  "repro": [
+   "Onboard a LIVE CRM person into a batch through the /onboarding sheet (QA Bulk Mumbai 103 was done this way on 16 Dec, batch Traya Bangalore Online / Probeg 9311).",
+   "Admin → Refreshers → Cohorts → open a cohort that matches that person (QA-P4 Cohort Mumbai: medical_coach, Level 2, Mumbai, Internal) and Preview agents, or in a refresher use Assign agents → By batch and pick that batch."
+  ],
+  "expected": "People who are in training are inactive in the CRM and are left out of the cohort total and the agent list (R2.2: \"Training wale (inactive) log exclude\").",
+  "actual": "QA Bulk Mumbai 100, 101, 104, 105 and 107 (put in training the same day) are left out, but QA Bulk Mumbai 103 (status ACTIVE, batch-50d65d8f) is still counted in the 142-person preview and is listed as Matched by By batch; it could also be assigned a refresher. Same root cause as BUG-014 (the sheet path leaves the CRM role LIVE).",
+  "evidence": "API: cohort agents list contains \"QA Bulk Mumbai 103\"; GET /api/trainees shows it ACTIVE. UI: By batch preview, screenshot under R4.7."
+ },
+ {
+  "id": "BUG-019",
+  "sev": "Low",
+  "isNew": true,
+  "title": "A live session can be removed while people are assigned to it, and they stay on the deleted session",
+  "steps": [
+   "R4.9"
+  ],
+  "repro": [
+   "Publish a refresher with two live sessions (s1, s2), assign 1 person to s1 and 2 people to s2.",
+   "Edit the refresher and remove session 2, then save (API: PUT /api/refreshers/trainings/:id with only s1 in live.sessions)."
+  ],
+  "expected": "The two people on session 2 get a cancel notice and are either moved or the save asks what to do with them (R4.9: \"session cancel → affected log ko cancel mail\").",
+  "actual": "Save returns 200 with no warning. The two people are still assigned to \"s2\", a session that no longer exists, and the mail queued for them is the same \"live\" kind that a time change uses (2 queued, both failed on dev), so nothing marks it as a cancellation. Mail content could not be read because of BUG-008.",
+  "evidence": "API calls under R4.9 in the call log; after the removal the assignments still show sessionId s2."
+ },
+ {
+  "id": "BUG-005",
+  "sev": "Medium",
+  "isNew": false,
+  "title": "Cohort used by a refresher is never locked after people are assigned (COHORT_LOCKED not returned)",
+  "steps": [
+   "R2.5"
+  ],
+  "repro": [
+   "Create a refresher on a cohort and assign one person.",
+   "Edit the cohort (change its locations) and confirm the in-use warning."
+  ],
+  "expected": "A warning with the number of refreshers using the cohort, then after an assign the edit is refused with COHORT_LOCKED.",
+  "actual": "The warning works (409 COHORT_IN_USE, \"used by 1 refresher(s)... confirm to save\"), but with the confirmation the edit saves, before and after assigning. COHORT_LOCKED never appears. Reproduced again on 16 Dec. If the plan changed, this is a plan update, not a bug.",
+  "evidence": "API calls under R2.5."
+ },
+ {
+  "id": "BUG-007",
+  "sev": "High",
+  "isNew": false,
+  "title": "Files cannot be uploaded from the Academy page: the S3 bucket rejects the origin (CORS)",
+  "steps": [
+   "R3.2",
+   "R5.3"
+  ],
+  "repro": [
+   "Open any draft refresher as a trainer and attach a PDF, MP4, .mov or .pptx (or run the browser upload from the Academy origin)."
+  ],
+  "expected": "The file uploads with a progress bar and attaches.",
+  "actual": "The signed-URL PUT from the Academy page fails (\"Failed to fetch\") for all four types. The same signed URL works from a script (200). The S3 preflight from https://traya-academy.dev.hav-g.in answers 403 AccessForbidden \"CORSResponse: This CORS request is not allowed\", so bucket traya-dev-images has no CORS rule for the dev origin. Not fixed since 10 Dec.",
+  "evidence": "Browser check and preflight under R3.2."
+ },
+ {
+  "id": "BUG-008",
+  "sev": "High",
+  "isNew": false,
+  "title": "Every refresher email on dev fails with broker_rejected",
+  "steps": [
+   "R4.2",
+   "R4.9",
+   "R4.10",
+   "R4.11",
+   "R5.5"
+  ],
+  "repro": [
+   "Publish a refresher with assignees and choose Publish and email, or assign people to a published refresher, or press Remind unread."
+  ],
+  "expected": "Mails are sent and the Emailed column fills.",
+  "actual": "Each assignment ends as Email failed (emailError broker_rejected) on publish, assign, live change, content update and reminder. Reproduced on 16 Dec. Blocks every mailbox check in R4 and R5.5.",
+  "evidence": "notifications {\"failed\":N} on every call under R4.2, R4.3, R4.9, R4.10, R5.5."
+ },
+ {
+  "id": "BUG-009",
+  "sev": "Low",
+  "isNew": false,
+  "title": "Assign by batch is saved with source \"paste\"",
+  "steps": [
+   "R4.7"
+  ],
+  "repro": [
+   "Assign agents → By batch → pick a batch → Check batch members → Assign."
+  ],
+  "expected": "The assignment source records that it came from a batch.",
+  "actual": "The saved assignment has source \"paste\". Still the case on 16 Dec.",
+  "evidence": "API GET of the refresher: QA Bulk Mumbai 103 source=paste."
+ },
+ {
+  "id": "BUG-010",
+  "sev": "Low",
+  "isNew": false,
+  "title": "Activity says \"Reminded N\" when every reminder failed",
+  "steps": [
+   "R4.10"
+  ],
+  "repro": [
+   "Press Remind unread on a refresher whose mails fail (see BUG-008), twice."
+  ],
+  "expected": "The log says how many were sent and how many failed.",
+  "actual": "Activity shows \"Reminded 8 agent(s)\" twice although the response was queued 0, failed 8 each time. Also the second reminder straight after the first tries all people again (the 12-hour rule cannot be judged because nothing is ever recorded as sent).",
+  "evidence": "API calls under R4.10 and the Activity events."
+ },
+ {
+  "id": "BUG-001",
+  "sev": "High",
+  "isNew": false,
+  "title": "A Mool-only admin can enter the Traya workspace",
+  "steps": [
+   "R1.4"
+  ],
+  "repro": [
+   "Log in with a Mool-only Academy Admin and choose Traya on the workspace picker."
+  ],
+  "expected": "Access to Traya is refused with the \"Traya only\" message.",
+  "actual": "Not re-run this time: no Mool-only admin login is available (the Traya admins you gave are refused for Mool with 403 TENANT_NOT_ALLOWED, which is the opposite direction). Your manual result from 9 Dec stands and the bug stays open.",
+  "evidence": "R1.4 call log."
+ }
+]

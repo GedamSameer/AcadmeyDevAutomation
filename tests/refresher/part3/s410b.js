@@ -1,0 +1,12 @@
+const L=require('./lib3');const {H}=L;(async()=>{await L.init(['ADM','TRN1','QA2']);
+ const B='batch-3e1d9e28';const ms=await H.members(B);const y=ms.find(x=>x.name.includes('Yash942'));const q2=await H.crmId('ADM','refresherqa2@traya.health');const qa={id:q2.id,name:'Refresher QA2',email:q2.email};
+ const cur=await H.batch(B);const prev=cur.qaAssignments.certificate;
+ const a=await H.assign(B,'certificate',qa,[y],'2026-12-17',0,['01:00 PM']);
+ a.slots=[...prev.slots,...a.slots.map(s=>({...s,id:s.id+'-yash'}))];a.assignedQas=[...prev.assignedQas,qa];a.assignedQaIds=[...prev.assignedQaIds,qa.id];
+ let r=await L.api('TRN1','PATCH','/api/batches/'+B,{qaAssignments:{...cur.qaAssignments,certificate:a}},'S4.10-assign-cert-GRAD');console.log('patch',r.status,r.text.slice(0,200));
+ r=await L.api('TRN1','POST','/api/buddy-up/sync-slots',{tenantId:'traya',batchId:B,slots:a.slots},'S4.10-sync');console.log('sync',r.status,r.text.slice(0,150));
+ const mid='qa-meet-'+y.id+'-cert';
+ r=await L.api('QA2','GET','/api/meetings/'+mid+'/token',undefined,'S4.10-token');console.log('token',r.status,r.text.slice(0,300));
+ const f='form_month1_v2_cert';const body=await H.certBody('QA2',f,y,mid,0,B,true);r=await L.api('QA2','POST','/api/cms/forms/'+f+'/submissions',body,'S4.10-submit-1');console.log('submit',r.status,r.text.slice(0,120));
+ const t=(await L.api('ADM','GET','/api/trainees/'+y.id)).j.trainee;console.log('cert after 1 pass',JSON.stringify(t.certification).slice(0,300));
+})();
